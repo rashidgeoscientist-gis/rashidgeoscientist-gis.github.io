@@ -675,7 +675,7 @@
                 </div>
                 <div class="project-body">
                     <h3>Historic Waterfront Map Georeferencing</h3>
-                    <p>Georeferencing historic Newport maps (1850–1950) with KML overlay and AutoCAD guidance videos to trace waterfront and shipyard development.</p>
+                    <p>Georeferencing historic Newport maps (1850–1950) with KMZ overlays, ECW & PPTX files, plus KML overlay and AutoCAD guidance videos.</p>
                     <div class="inspect-hint"><span>Click to Inspect Map & Data</span><span>+ Zoom View</span></div>
                 </div>
             </div>
@@ -1004,7 +1004,9 @@
                     { label: "1876", src: "1876.jpg" },
                     { label: "1883", src: "1883.jpg" },
                     { label: "1893", src: "1893.jpg" },
+                    { label: "1893-1883", src: "1893-1883.jpg" },
                     { label: "1907", src: "1907.jpg" },
+                    { label: "1907-21", src: "1907-21.jpg" },
                     { label: "1921", src: "1921.jpg" },
                     { label: "1950", src: "1950.png" }
                 ],
@@ -1012,8 +1014,19 @@
                     { label: "Georef KML File Image Overlay (.mov)", src: "Georef_KML file Image overlay.mov" },
                     { label: "AutoCAD Guidance (.mov)", src: "AutoCad guidance.mov" }
                 ],
-                scope: "Georeferenced historic maps of Newport (1850–1950) to trace chronological waterfront and shipyard development, supported by KML image overlay and AutoCAD guidance walkthroughs.",
-                formats: "Historical Maps (.JPG / .PNG), Walkthrough Videos (.MOV), KML & CAD Workflows."
+                extraFiles: [
+                    { label: "Download Georef_1850.kmz", href: "Georef_1850.kmz" },
+                    { label: "Download Georef_1860.kmz", href: "Georef_1860.kmz" },
+                    { label: "Download Georef_1876.kmz", href: "Georef_1876.kmz" },
+                    { label: "Download Georef_1883.kmz", href: "Georef_1883.kmz" },
+                    { label: "Download Georef_1893.kmz", href: "Georef_1893.kmz" },
+                    { label: "Download Georef_1907.kmz", href: "Georef_1907.kmz" },
+                    { label: "Download Georef_1921.kmz", href: "Georef_1921.kmz" },
+                    { label: "Download Presentation (.pptx)", href: "New Microsoft PowerPoint Presentation.pptx" },
+                    { label: "Download ECW Files (.zip)", href: "ECW Files.zip" }
+                ],
+                scope: "Georeferenced historic maps of Newport (1850–1950) to trace chronological waterfront and shipyard development, supported by KMZ layers, ECW files, PPTX presentation, plus KML image overlay and AutoCAD guidance walkthrough videos.",
+                formats: "Historical Maps (.JPG / .PNG), KMZ Layers, ECW Archive (.ZIP), PPTX, Walkthrough Videos (.MOV)."
             },
             p8: { title: "Mineral Mapping Analysis for Addis Ababa", meta: "Addis Ababa, Ethiopia (1 sq km) | Mineral Exploration", img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80", scope: "Conducted high-resolution remote sensing and GIS-based mineral identification analysis for 1 sq km AOI in Addis Ababa.", formats: "Mineral Alteration Maps, Vector Shapefiles." },
             p9: { title: "Hands-On Remote Sensing & Mineral Exploration Training", meta: "Global Academic & Professional Training", img: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80", scope: "Delivered structured hands-on learning on fundamentals of remote sensing, preprocessing, band ratios, PCA, Crosta technique, spectral analysis using ArcGIS, QGIS, and ENVI.", formats: "Training Curricula, Case Studies, Datasets." },
