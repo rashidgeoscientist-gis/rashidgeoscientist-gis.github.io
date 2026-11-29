@@ -471,6 +471,30 @@
             margin-top: 8px;
         }
 
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .video-card {
+            background: rgba(2, 6, 23, 0.85);
+            border: 1px solid var(--border-glow);
+            border-radius: 10px;
+            padding: 12px;
+        }
+        .video-card p {
+            font-size: 0.82rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .video-card video {
+            width: 100%;
+            border-radius: 6px;
+            background: #000;
+        }
+
         /* Experience & Skills */
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; }
         .card { background: var(--bg-card); border: 1px solid var(--border-glow); padding: 30px; border-radius: 14px; }
@@ -644,13 +668,14 @@
                 </div>
             </div>
 
+            <!-- Card 7 -->
             <div class="project-card" data-category="terrain" onclick="openModal('p7')">
-                <div class="project-banner">
+                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('1860_map of Newport.jpg') center/cover no-repeat;">
                     <span class="project-loc">Newport, Rhode Island (USA)</span>
                 </div>
                 <div class="project-body">
                     <h3>Historic Waterfront Map Georeferencing</h3>
-                    <p>Georeferencing historic maps of Newport onto modern basemaps to illustrate the chronological development of waterfront and shipyard areas over time.</p>
+                    <p>Georeferencing historic Newport maps (1850–1950) with KML overlay and AutoCAD guidance videos to trace waterfront and shipyard development.</p>
                     <div class="inspect-hint"><span>Click to Inspect Map & Data</span><span>+ Zoom View</span></div>
                 </div>
             </div>
@@ -817,7 +842,7 @@
             <div class="map-switcher" id="mMapSwitcher"></div>
             
             <div class="map-viewport">
-                <img id="mImg" src="Hail Events Location.jpg" alt="Map Preview" onerror="handleMapError()">
+                <img id="mImg" src="1860_map of Newport.jpg" alt="Map Preview" onerror="handleMapError()">
                 <div class="missing-file-note" id="mMissingNote">
                     File not found at: <strong id="mMissingPath"></strong><br>
                     Check that this exact filename & extension (.jpg / .png / .jpeg) is uploaded in the repository root.
@@ -828,6 +853,8 @@
                     <button class="zoom-btn" onclick="resetZoom()" style="width:auto; padding:0 8px; font-size:0.8rem;">Reset</button>
                 </div>
             </div>
+
+            <div id="mVideosWrap" class="videos-grid" style="display:none;"></div>
 
             <div class="modal-details-grid">
                 <div class="detail-box">
@@ -967,7 +994,27 @@
                 scope: "6-year spatiotemporal and trend analysis of hail and high-wind severe weather events across New Mexico, including event distribution maps, yearly spatial patterns, magnitude-based trends, statistical graphs, Kernel Density Estimation (KDE) hotspots, and storm dataset.",
                 formats: "Thematic Maps (.JPG / .JPEG), CSV Storm Dataset (Strom Data.csv)."
             },
-            p7: { title: "Historic Waterfront Map Georeferencing", meta: "Newport, Rhode Island (USA) | Historical GIS", img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80", scope: "Georeferenced historic maps of Newport onto modern basemaps to illustrate the chronological development of waterfront and shipyard areas over time.", formats: "Georeferenced GeoTIFFs, Comparison Overlays." },
+            p7: {
+                title: "Historic Waterfront Map Georeferencing",
+                meta: "Newport, Rhode Island (USA) | Historical GIS",
+                img: "1860_map of Newport.jpg",
+                maps: [
+                    { label: "1860 Map of Newport", src: "1860_map of Newport.jpg" },
+                    { label: "1850", src: "1850.jpg" },
+                    { label: "1876", src: "1876.jpg" },
+                    { label: "1883", src: "1883.jpg" },
+                    { label: "1893", src: "1893.jpg" },
+                    { label: "1907", src: "1907.jpg" },
+                    { label: "1921", src: "1921.jpg" },
+                    { label: "1950", src: "1950.png" }
+                ],
+                videos: [
+                    { label: "Georef KML File Image Overlay (.mov)", src: "Georef_KML file Image overlay.mov" },
+                    { label: "AutoCAD Guidance (.mov)", src: "AutoCad guidance.mov" }
+                ],
+                scope: "Georeferenced historic maps of Newport (1850–1950) to trace chronological waterfront and shipyard development, supported by KML image overlay and AutoCAD guidance walkthroughs.",
+                formats: "Historical Maps (.JPG / .PNG), Walkthrough Videos (.MOV), KML & CAD Workflows."
+            },
             p8: { title: "Mineral Mapping Analysis for Addis Ababa", meta: "Addis Ababa, Ethiopia (1 sq km) | Mineral Exploration", img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80", scope: "Conducted high-resolution remote sensing and GIS-based mineral identification analysis for 1 sq km AOI in Addis Ababa.", formats: "Mineral Alteration Maps, Vector Shapefiles." },
             p9: { title: "Hands-On Remote Sensing & Mineral Exploration Training", meta: "Global Academic & Professional Training", img: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80", scope: "Delivered structured hands-on learning on fundamentals of remote sensing, preprocessing, band ratios, PCA, Crosta technique, spectral analysis using ArcGIS, QGIS, and ENVI.", formats: "Training Curricula, Case Studies, Datasets." },
             p10: { title: "Hydrothermal Alteration & Mineral Identification", meta: "Sharmarke & Stedsmarkering Uten Navn (27.06 km²)", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80", scope: "Executed PCA, Crosta technique, band ratios, and USGS spectral library matching for hydrothermal alteration mapping across 27.06 km².", formats: "Alteration Maps, GIS Shapefiles, Spectral Report." },
@@ -1112,6 +1159,27 @@
                 });
             }
 
+            const videosWrap = document.getElementById('mVideosWrap');
+            videosWrap.innerHTML = '';
+            if (p.videos && p.videos.length > 0) {
+                p.videos.forEach(v => {
+                    const card = document.createElement('div');
+                    card.className = 'video-card';
+                    const cap = document.createElement('p');
+                    cap.innerText = v.label;
+                    const vid = document.createElement('video');
+                    vid.controls = true;
+                    vid.preload = 'metadata';
+                    vid.src = v.src;
+                    card.appendChild(cap);
+                    card.appendChild(vid);
+                    videosWrap.appendChild(card);
+                });
+                videosWrap.style.display = 'grid';
+            } else {
+                videosWrap.style.display = 'none';
+            }
+
             const extraWrap = document.getElementById('mExtraFiles');
             extraWrap.innerHTML = '';
             if (p.extraFiles && p.extraFiles.length > 0) {
@@ -1142,7 +1210,10 @@
             resetZoom();
             document.getElementById('projectModal').style.display = 'flex';
         }
-        function closeModal() { document.getElementById('projectModal').style.display = 'none'; }
+        function closeModal() {
+            document.querySelectorAll('#mVideosWrap video').forEach(v => v.pause());
+            document.getElementById('projectModal').style.display = 'none';
+        }
         function closeModalOnBg(e) { if (e.target.id === 'projectModal') closeModal(); }
         function zoomMap(step) {
             currentZoom = Math.min(Math.max(0.75, currentZoom + step), 3);
