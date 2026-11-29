@@ -702,13 +702,14 @@
                 </div>
             </div>
 
+            <!-- Card 10 -->
             <div class="project-card" data-category="mineral" onclick="openModal('p10')">
-                <div class="project-banner">
+                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Band Ratios_Alteration.jpg') center/cover no-repeat;">
                     <span class="project-loc">Sharmarke & Stedsmarkering Uten Navn (27.06 km²)</span>
                 </div>
                 <div class="project-body">
                     <h3>Hydrothermal Alteration & Mineral Identification</h3>
-                    <p>Conducted remote sensing and GIS-based mineral identification (PCA, Crosta, band ratios, USGS spectral library) for 27.06 km² area of interest.</p>
+                    <p>Remote sensing & GIS mineral identification (PCA, band ratios, Landsat-8 & Sentinel-2, Li pegmatites, DEM, geology, KMZ layers & PDF report) for 27.06 km² AOI.</p>
                     <div class="inspect-hint"><span>Click to Inspect Map & Data</span><span>+ Zoom View</span></div>
                 </div>
             </div>
@@ -1030,7 +1031,40 @@
             },
             p8: { title: "Mineral Mapping Analysis for Addis Ababa", meta: "Addis Ababa, Ethiopia (1 sq km) | Mineral Exploration", img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80", scope: "Conducted high-resolution remote sensing and GIS-based mineral identification analysis for 1 sq km AOI in Addis Ababa.", formats: "Mineral Alteration Maps, Vector Shapefiles." },
             p9: { title: "Hands-On Remote Sensing & Mineral Exploration Training", meta: "Global Academic & Professional Training", img: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80", scope: "Delivered structured hands-on learning on fundamentals of remote sensing, preprocessing, band ratios, PCA, Crosta technique, spectral analysis using ArcGIS, QGIS, and ENVI.", formats: "Training Curricula, Case Studies, Datasets." },
-            p10: { title: "Hydrothermal Alteration & Mineral Identification", meta: "Sharmarke & Stedsmarkering Uten Navn (27.06 km²)", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80", scope: "Executed PCA, Crosta technique, band ratios, and USGS spectral library matching for hydrothermal alteration mapping across 27.06 km².", formats: "Alteration Maps, GIS Shapefiles, Spectral Report." },
+            p10: {
+                title: "Hydrothermal Alteration & Mineral Identification",
+                meta: "Sharmarke & Stedsmarkering Uten Navn (27.06 km²) | Mineral Exploration",
+                img: "Band Ratios_Alteration.jpg",
+                maps: [
+                    { label: "Band Ratios: Alteration", src: "Band Ratios_Alteration.jpg" },
+                    { label: "Band Ratios: Gold Deposits", src: "Band Ratios_Gold Deposits.jpg" },
+                    { label: "Band Ratios: Kaolinite, Alunite & Carbonate", src: "Band Ratios_Kaolinite, Alunite & Carbonate.jpg" },
+                    { label: "Band Ratios: Lepidolite & Spodumene", src: "Band Ratios_Lepidolite _Spodumene.jpg" },
+                    { label: "Band Ratios: Lepidolite", src: "Band_Ratios_Lepidolite.jpg" },
+                    { label: "DEM", src: "DEM.jpg" },
+                    { label: "Geographical Location", src: "Geographical Location.jpg" },
+                    { label: "Geology", src: "Geology.jpg" },
+                    { label: "Golis Range Mountains Map", src: "Golis Range Mountains Map.jpg" },
+                    { label: "Landsat-8 Mineralogical Interpretation", src: "Landsat-8 Mineralogical Interpretation.jpg" },
+                    { label: "Li Pegmatites", src: "Li Pegmatites.jpg" },
+                    { label: "PCA Hydrothermal Alteration (Landsat-8)", src: "PCA Hydrothermal Alteration Landsat-8 Multiband.jpg" },
+                    { label: "RGB Composite Spodumene (LS8)", src: "RGB Composite Spodumene_LS8.jpg" },
+                    { label: "RGB Granite & Hydrothermal Alteration", src: "RGB Granite & Hydrothermal alteration.jpg" },
+                    { label: "RGB S2 Copper", src: "RGB_S2_Copper.jpg" },
+                    { label: "RGB S2 Limestone, Basalt, Meta-Tuff", src: "RGB_S2_limestone,basalt,meta-tuf.jpg" },
+                    { label: "Sentinel-2 Mineralogical Interpretation", src: "Sentinel-2 Mineralogical Interpretation.jpg" }
+                ],
+                extraFiles: [
+                    { label: "Download Project Report.pdf", href: "Project Report.pdf" },
+                    { label: "Download Copper.kmz", href: "Copper.kmz" },
+                    { label: "Download Different_Minerals.kmz", href: "Different_Minerals.kmz" },
+                    { label: "Download Gold_Deposits.kmz", href: "Gold_Deposits.kmz" },
+                    { label: "Download Important lithology.kmz", href: "Important lithology.kmz" },
+                    { label: "Download Project_Boundary.kmz", href: "Project_Boundary.kmz" }
+                ],
+                scope: "Conducted remote sensing and GIS-based hydrothermal alteration, mineral exploration, and lithological mapping (band ratios, PCA, Landsat-8 & Sentinel-2 composites, Li pegmatites, gold/copper/lepidolite/spodumene targets, DEM, and geology) for the 27.06 km² AOI, complete with KMZ layers and project report.",
+                formats: "Thematic Maps (.JPG), Google Earth Layers (.KMZ), Technical Report (.PDF)."
+            },
             p11: { title: "Google Earth Engine: Snow Cover & Hydrology", meta: "British Columbia, Canada (100–200 km²) | GEE", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80", scope: "Executed GEE code utilizing MOD10A1, CHIRPS, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).", formats: "GEE Script, GeoTIFFs, Hydrographs." },
             p12: {
                 title: "Natural Resource Identification (Granite, Marble, Quartzite)",
