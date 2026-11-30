@@ -680,13 +680,14 @@
                 </div>
             </div>
 
+            <!-- Card 8 -->
             <div class="project-card" data-category="mineral" onclick="openModal('p8')">
-                <div class="project-banner">
-                    <span class="project-loc">Addis Ababa, Ethiopia (1 sq km)</span>
+                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Central African Republic.jpg') center/cover no-repeat;">
+                    <span class="project-loc">Central African Republic | Gold Placer & Mineral GIS</span>
                 </div>
                 <div class="project-body">
-                    <h3>Mineral Mapping Analysis for Addis Ababa</h3>
-                    <p>High-resolution remote sensing mineral identification and spectral anomaly delineation across 1 sq km of Addis Ababa AOI.</p>
+                    <h3>Gold Placer Searching Points & Regional Mapping</h3>
+                    <p>Geospatial mapping for Central African Republic including gold placer points, deep searching points KMZ layers, and regional/AOI maps.</p>
                     <div class="inspect-hint"><span>Click to Inspect Map & Data</span><span>+ Zoom View</span></div>
                 </div>
             </div>
@@ -1029,7 +1030,22 @@
                 scope: "Georeferenced historic maps of Newport (1850–1950) to trace chronological waterfront and shipyard development, supported by KMZ layers, ECW files, PPTX presentation, plus KML image overlay and AutoCAD guidance walkthrough videos.",
                 formats: "Historical Maps (.JPG / .PNG), KMZ Layers, ECW Archive (.ZIP), PPTX, Walkthrough Videos (.MOV)."
             },
-            p8: { title: "Mineral Mapping Analysis for Addis Ababa", meta: "Addis Ababa, Ethiopia (1 sq km) | Mineral Exploration", img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80", scope: "Conducted high-resolution remote sensing and GIS-based mineral identification analysis for 1 sq km AOI in Addis Ababa.", formats: "Mineral Alteration Maps, Vector Shapefiles." },
+            p8: {
+                title: "Gold Placer Searching Points & Regional Mapping",
+                meta: "Central African Republic | Mineral Exploration & GIS",
+                img: "Central African Republic.jpg",
+                maps: [
+                    { label: "Central African Republic", src: "Central African Republic.jpg" },
+                    { label: "Central African Republic (PNG)", src: "Central African Republic.png" },
+                    { label: "Central African Republic AOI", src: "Central African Republic_Ao.jpg" }
+                ],
+                extraFiles: [
+                    { label: "Download GOLD Placer_Deep searching Points.kmz", href: "GOLD Placer_Deep searching Points.kmz" },
+                    { label: "Download GOLD Placer_Points.kmz", href: "GOLD Placer_Points.kmz" }
+                ],
+                scope: "Geospatial and mineral exploration mapping for Central African Republic including regional and area-of-interest (AOI) maps along with Google Earth KMZ layers for gold placer points and deep searching targets.",
+                formats: "Thematic Maps (.JPG / .PNG), Google Earth Layers (.KMZ)."
+            },
             p9: { title: "Hands-On Remote Sensing & Mineral Exploration Training", meta: "Global Academic & Professional Training", img: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80", scope: "Delivered structured hands-on learning on fundamentals of remote sensing, preprocessing, band ratios, PCA, Crosta technique, spectral analysis using ArcGIS, QGIS, and ENVI.", formats: "Training Curricula, Case Studies, Datasets." },
             p10: {
                 title: "Hydrothermal Alteration & Mineral Identification",
