@@ -1,0 +1,311 @@
+/****  
+Snow Cover Duration and Hydrological Impacts  
+Study Area: User-defined AOI in British Columbia (~1000 km²)  
+Timeframe: 2015–2020 
+Author: https://www.fiverr.com/users/sufyanullah03/
+Data Sources: MOD10A1 (Snow Cover), SRTM (Elevation), CHIRPS (Rainfall), MODIS NDVI  
+Purpose: Detect first snow and melt dates, compute duration, analyze correlation with rainfall & vegetation.  
+****/
+
+// ------------------ 1. USER SETTINGS ------------------ //
+var aoi = ee.Geometry.Polygon([
+  [
+    [-123.5437740251, 50.737299785361756],
+    [-123.5437740251, 50.95753733291786],
+    [-124.0106929704125, 50.95753733291786],
+    [-124.0106929704125, 50.737299785361756]
+  ]
+]);
+
+var startYear = 2015;
+var endYear = 2020;
+var snowThresh = 10; // % snow cover threshold
+var meltPostWindowDays = 14; // days after melt to check rainfall/NDVI
+
+Map.centerObject(aoi,9)
+
+// ------------------ 2. LOAD DATASETS ------------------ //
+var modSnow = ee.ImageCollection("MODIS/006/MOD10A1")
+  .filterBounds(aoi)
+  .select("NDSI_Snow_Cover");
+
+var chirps = ee.ImageCollection("UCSB-CHG/CHIRPS/DAILY")
+  .filterBounds(aoi);
+
+var modNDVI = ee.ImageCollection("MODIS/006/MOD13Q1")
+  .filterBounds(aoi)
+  .select("NDVI")
+  .map(function(img) {
+    return img.multiply(0.0001).copyProperties(img, img.propertyNames());
+  });
+
+// ------------------ 3. FUNCTIONS ------------------ //
+function findFirstSnowDate(ic) {
+  var snowDays = ic.map(function(img) {
+    return img.updateMask(img.gt(snowThresh));
+  });
+  var first = snowDays.sort('system:time_start').first();
+  return ee.Algorithms.If(first, ee.Date(first.get('system:time_start')), null);
+}
+
+function findLastSnowDate(ic) {
+  var snowDays = ic.map(function(img) {
+    return img.updateMask(img.gt(snowThresh));
+  });
+  var last = snowDays.sort('system:time_start', false).first();
+  return ee.Algorithms.If(last, ee.Date(last.get('system:time_start')), null);
+}
+
+// ------------------ 4. YEARLY LOOP ------------------ //
+var yearList = ee.List.sequence(startYear, endYear);
+
+var results = yearList.map(function(year) {
+  year = ee.Number(year);
+
+  var start = ee.Date.fromYMD(year, 9, 1);
+  var end = ee.Date.fromYMD(year.add(1), 8, 31);
+  var snowYear = modSnow.filterDate(start, end);
+
+  var firstSnowDate = findFirstSnowDate(snowYear);
+  var lastSnowDate = findLastSnowDate(snowYear);
+
+  var duration = ee.Algorithms.If(
+    firstSnowDate && lastSnowDate,
+    ee.Date(lastSnowDate).difference(ee.Date(firstSnowDate), 'day').round(),
+    null
+  );
+
+  var meltDate = ee.Algorithms.If(lastSnowDate, ee.Date(lastSnowDate), null);
+
+  // Post melt rainfall
+  var postMeltRain = ee.Algorithms.If(
+    meltDate,
+    (function() {
+      var s = ee.Date(meltDate);
+      var chirpsWindow = chirps.filterDate(s, s.advance(meltPostWindowDays, 'day'));
+      return ee.Algorithms.If(
+        chirpsWindow.size().gt(0),
+        chirpsWindow.select('precipitation').sum()
+          .reduceRegion({
+            reducer: ee.Reducer.mean(),
+            geometry: aoi,
+            scale: 5000,
+            maxPixels: 1e13
+          }).get('precipitation'),
+        null
+      );
+    })(),
+    null
+  );
+
+  // Post melt NDVI change
+  var postMeltNDVI = ee.Algorithms.If(
+    meltDate,
+    (function() {
+      var s = ee.Date(meltDate);
+      var ndviBeforeCol = modNDVI.filterDate(s.advance(-meltPostWindowDays, 'day'), s);
+      var ndviAfterCol = modNDVI.filterDate(s, s.advance(meltPostWindowDays, 'day'));
+
+      return ee.Algorithms.If(
+        ndviBeforeCol.size().gt(0).and(ndviAfterCol.size().gt(0)),
+        ee.Number(
+          ndviAfterCol.mean().reduceRegion({
+            reducer: ee.Reducer.mean(),
+            geometry: aoi,
+            scale: 250,
+            maxPixels: 1e13
+          }).get('NDVI')
+        ).subtract(
+          ee.Number(
+            ndviBeforeCol.mean().reduceRegion({
+              reducer: ee.Reducer.mean(),
+              geometry: aoi,
+              scale: 250,
+              maxPixels: 1e13
+            }).get('NDVI')
+          )
+        ),
+        null
+      );
+    })(),
+    null
+  );
+
+  return ee.Feature(null, {
+    'Year': year,
+    'FirstSnow': firstSnowDate,
+    'LastSnow': lastSnowDate,
+    'Duration_days': duration,
+    'PostMeltRain_mm': postMeltRain,
+    'NDVI_change': postMeltNDVI
+  });
+});
+
+var resultsFC = ee.FeatureCollection(results);
+print("Results table", resultsFC);
+
+// ------------------ VISUALIZATIONS ------------------ //
+
+// 1) Average annual snow cover (2015–2020)
+var meanSnow = modSnow
+  .filterDate(startYear + '-09-01', endYear + '-08-31')
+  .mean()
+  .clip(aoi);
+
+Map.addLayer(meanSnow,
+  {min: 0, max: 100, palette: ['blue', 'white']},
+  "Average Annual Snow Cover (%)"
+);
+
+// Loop through years safely
+yearList.getInfo().forEach(function(y) {
+  var start = ee.Date.fromYMD(y, 9, 1);
+  var end = ee.Date.fromYMD(ee.Number(y).add(1), 8, 31);
+
+  // Filter snow data for this year
+  var snowYear = modSnow.filterDate(start, end);
+
+  // Snow duration (days with snow)
+  var durationImg = snowYear.map(function(img) {
+    return img.gt(snowThresh);
+  }).sum().clip(aoi);
+
+  Map.addLayer(durationImg,
+    {min: 0, max: 250, palette: ['green', 'yellow', 'red']},
+    "Snow Duration " + y
+  );
+
+  // Get last snow image
+  var lastSnowImg = snowYear
+    .filter(ee.Filter.gt('NDSI_Snow_Cover', snowThresh))
+    .sort('system:time_start', false)
+    .first();
+
+  // If lastSnowImg exists, process rainfall & NDVI
+  lastSnowImg.evaluate(function(img) {
+    if (img) {
+      var meltDate = ee.Date(img.properties['system:time_start']);
+
+      // Rainfall after melt
+      var rainImg = chirps
+        .filterDate(meltDate, meltDate.advance(meltPostWindowDays, 'day'))
+        .select('precipitation')
+        .sum()
+        .clip(aoi);
+
+      Map.addLayer(rainImg,
+        {min: 0, max: 100, palette: ['lightblue', 'blue', 'darkblue']},
+        "Rainfall after Melt " + y
+      );
+
+      // NDVI change after melt
+      var ndviBefore = modNDVI
+        .filterDate(meltDate.advance(-meltPostWindowDays, 'day'), meltDate)
+        .mean()
+        .clip(aoi);
+
+      var ndviAfter = modNDVI
+        .filterDate(meltDate, meltDate.advance(meltPostWindowDays, 'day'))
+        .mean()
+        .clip(aoi);
+
+      var ndviChange = ndviAfter.subtract(ndviBefore).clip(aoi);
+
+      Map.addLayer(ndviChange,
+        {min: -0.3, max: 0.3, palette: ['red', 'white', 'green']},
+        "NDVI Change after Melt " + y
+      );
+    } 
+  });
+});
+
+
+// ------------------ EXPORT YEARLY IMAGES ------------------ //
+yearList.evaluate(function(years) {
+  years.forEach(function(y) {
+    var start = ee.Date.fromYMD(y, 9, 1);
+    var end = ee.Date.fromYMD(ee.Number(y).add(1), 8, 31);
+
+    var snowYear = modSnow.filterDate(start, end);
+
+    // 1. Snow duration (always export)
+    var durationImg = snowYear.map(function(img) {
+      return img.gt(snowThresh);
+    }).sum()
+      .clip(aoi)
+      .unmask(0)
+      .toInt16();
+
+    Export.image.toDrive({
+      image: durationImg,
+      description: 'SnowDuration_' + y,
+      folder: 'EarthEngine_Exports',
+      region: aoi,
+      scale: 500,
+      maxPixels: 1e13
+    });
+
+    // 2. Filter days with snow above threshold
+    var snowDaysCol = snowYear.filter(ee.Filter.gt('NDSI_Snow_Cover', snowThresh));
+
+    // 3. Check if we have any snow days
+    snowDaysCol.size().evaluate(function(count) {
+      if (count > 0) {
+        // Last snow day in season
+        var lastSnowImg = snowDaysCol.sort('system:time_start', false).first();
+        var meltDate = ee.Date(lastSnowImg.get('system:time_start'));
+
+        // ---- Rain after melt ----
+        var rainImg = chirps
+          .filterDate(meltDate, meltDate.advance(meltPostWindowDays, 'day'))
+          .select('precipitation')
+          .sum()
+          .clip(aoi)
+          .unmask(0)
+          .toFloat();
+
+        Export.image.toDrive({
+          image: rainImg,
+          description: 'RainAfterMelt_' + y,
+          folder: 'EarthEngine_Exports',
+          region: aoi,
+          scale: 5000,
+          maxPixels: 1e13
+        });
+
+        // ---- NDVI change after melt ----
+        var ndviBefore = modNDVI
+          .filterDate(meltDate.advance(-meltPostWindowDays, 'day'), meltDate)
+          .mean()
+          .clip(aoi)
+          .unmask(0)
+          .toFloat();
+
+        var ndviAfter = modNDVI
+          .filterDate(meltDate, meltDate.advance(meltPostWindowDays, 'day'))
+          .mean()
+          .clip(aoi)
+          .unmask(0)
+          .toFloat();
+
+        var ndviChange = ndviAfter.subtract(ndviBefore)
+          .clip(aoi)
+          .toFloat();
+
+        Export.image.toDrive({
+          image: ndviChange,
+          description: 'NDVIChangeAfterMelt_' + y,
+          folder: 'EarthEngine_Exports',
+          region: aoi,
+          scale: 250,
+          maxPixels: 1e13
+        });
+
+        print('Year', y, ': melt date found, exports submitted.');
+      } else {
+        print('Year', y, ': no melt date found — skipping melt-dependent exports.');
+      }
+    });
+  });
+});
+
