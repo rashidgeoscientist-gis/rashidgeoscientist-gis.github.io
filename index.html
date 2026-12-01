@@ -645,13 +645,14 @@
                 </div>
             </div>
 
+            <!-- Card 5 -->
             <div class="project-card" data-category="infra" onclick="openModal('p5')">
-                <div class="project-banner">
-                    <span class="project-loc">Technical Peer Evaluation</span>
+                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Blog Post.jpeg') center/cover no-repeat;">
+                    <span class="project-loc">Technical Peer Evaluation & Omdena</span>
                 </div>
                 <div class="project-body">
                     <h3>Manuscript Assessment & Blog Post Analysis</h3>
-                    <p>Assessment of manuscript for factual and conceptual accuracy, argument coherence, and evaluation of narrative guidance toward geological insights.</p>
+                    <p>Assessment of manuscript and blog post for factual accuracy, conceptual coherence, introduction, and Omdena documentation.</p>
                     <div class="inspect-hint"><span>Click to Inspect Map & Data</span><span>+ Zoom View</span></div>
                 </div>
             </div>
@@ -973,7 +974,20 @@
                 dataUrl: "Ghepi.zip"
             },
             p4: { title: "Mineral Mapping & Pixel Classification", meta: "Digital Image Processing | Mineral Exploration", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80", scope: "Mapping minerals via satellite imagery and executing supervised pixel classification for lithological discrimination.", formats: "Classified Raster Maps, Spectral Signatures." },
-            p5: { title: "Manuscript Assessment & Technical Evaluation", meta: "Peer Review | Technical Writing", img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80", scope: "Assessed manuscript for factual and conceptual accuracy, argument coherence, and evaluation of narrative guidance toward geological insights.", formats: "Peer Review Report, Editorial Feedback." },
+            p5: {
+                title: "Manuscript Assessment & Technical Evaluation",
+                meta: "Peer Review & Omdena | Technical Writing",
+                img: "Blog Post.jpeg",
+                maps: [
+                    { label: "Blog Post", src: "Blog Post.jpeg" }
+                ],
+                extraFiles: [
+                    { label: "Download Introduction.docx", href: "Introduction.docx" },
+                    { label: "Download Omdena_01_D.docx", href: "Omdena_01_D.docx" }
+                ],
+                scope: "Assessed manuscript and blog post for factual and conceptual accuracy, argument coherence, introduction draft, and Omdena project documentation.",
+                formats: "Blog Post Visual (.JPEG), Word Documents (.DOCX)."
+            },
             p6: {
                 title: "6-Year Spatiotemporal Hail Weather Analysis",
                 meta: "New Mexico, USA | Remote Sensing & Climate",
