@@ -634,14 +634,14 @@
                 </div>
             </div>
 
-            <!-- Card 4 -->
+            <!-- Card 4 (Updated with Enmap box.jpg & Report.pdf) -->
             <div class="project-card" data-category="mineral" onclick="openModal('p4')">
-                <div class="project-banner">
-                    <span class="project-loc">Automated Spectral Classification</span>
+                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Enmap%20box.jpg') center/cover no-repeat;">
+                    <span class="project-loc">EnMAP-Box | Hyperspectral Mineral GIS</span>
                 </div>
                 <div class="project-body">
-                    <h3>Mineral Mapping & Pixel Classification</h3>
-                    <p>Advanced digital image processing and supervised pixel classification for precise mineral identification and lithological mapping.</p>
+                    <h3>EnMAP-Box Hyperspectral Data Workflows & Mineral Mapping</h3>
+                    <p>End-to-end hyperspectral workflows in EnMAP-Box covering data preprocessing, mineral mapping via spectral libraries and spectral matching, and pixel-based classification.</p>
                     <div class="inspect-hint"><span>Click to Inspect Map & Data</span><span>+ Zoom View</span></div>
                 </div>
             </div>
@@ -694,7 +694,7 @@
                 </div>
             </div>
 
-            <!-- Card 9 (Updated Title & Concise Professional Copy) -->
+            <!-- Card 9 -->
             <div class="project-card" data-category="mineral" onclick="openModal('p9')">
                 <div class="project-banner">
                     <span class="project-loc">Online Training | Fiverr</span>
@@ -976,7 +976,19 @@
                 formats: "Gephi Graph Models, Analytical Research Paper.",
                 dataUrl: "Ghepi.zip"
             },
-            p4: { title: "Mineral Mapping & Pixel Classification", meta: "Digital Image Processing | Mineral Exploration", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80", scope: "Mapping minerals via satellite imagery and executing supervised pixel classification for lithological discrimination.", formats: "Classified Raster Maps, Spectral Signatures." },
+            p4: {
+                title: "EnMAP-Box Hyperspectral Data Workflows & Mineral Mapping",
+                meta: "Hyperspectral Remote Sensing | Mineral Exploration",
+                img: "Enmap box.jpg",
+                maps: [
+                    { label: "EnMAP-Box Mineral Map (Enmap box.jpg)", src: "Enmap box.jpg" }
+                ],
+                extraFiles: [
+                    { label: "Download Report (Report.pdf)", href: "Report.pdf" }
+                ],
+                scope: "EnMAP-Box and hyperspectral data workflows supporting the full process, including data preprocessing, mineral mapping using spectral libraries and spectral matching techniques, and pixel-based classification.",
+                formats: "EnMAP-Box Map (.JPG), Technical Report (.PDF), Spectral Signatures."
+            },
             p5: {
                 title: "Manuscript Assessment & Technical Evaluation",
                 meta: "Peer Review & Omdena | Technical Writing",
