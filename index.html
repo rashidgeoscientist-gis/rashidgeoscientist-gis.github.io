@@ -634,6 +634,7 @@
                 </div>
             </div>
 
+            <!-- Card 4 -->
             <div class="project-card" data-category="mineral" onclick="openModal('p4')">
                 <div class="project-banner">
                     <span class="project-loc">Automated Spectral Classification</span>
@@ -693,6 +694,7 @@
                 </div>
             </div>
 
+            <!-- Card 9 -->
             <div class="project-card" data-category="mineral" onclick="openModal('p9')">
                 <div class="project-banner">
                     <span class="project-loc">Global Training & Lectures</span>
@@ -716,13 +718,14 @@
                 </div>
             </div>
 
+            <!-- Card 11 (Updated with Snow Cover.jpeg & Snow_Cover_GEECODE.txt) -->
             <div class="project-card" data-category="rs" onclick="openModal('p11')">
-                <div class="project-banner">
-                    <span class="project-loc">British Columbia, Canada (100–200 km²)</span>
+                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Snow%20Cover.jpeg') center/cover no-repeat;">
+                    <span class="project-loc">British Columbia, Canada (~1000 km²)</span>
                 </div>
                 <div class="project-body">
                     <h3>Google Earth Engine: Snow Cover Duration & Hydrology</h3>
-                    <p>Executed custom GEE code utilizing MOD10A1, CHIRPS, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).</p>
+                    <p>Executed custom GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).</p>
                     <div class="inspect-hint"><span>Click to Inspect Map & Data</span><span>+ Zoom View</span></div>
                 </div>
             </div>
@@ -1094,7 +1097,19 @@
                 scope: "Conducted remote sensing and GIS-based hydrothermal alteration, mineral exploration, and lithological mapping (band ratios, PCA, Landsat-8 & Sentinel-2 composites, Li pegmatites, gold/copper/lepidolite/spodumene targets, DEM, and geology) for the 27.06 km² AOI, complete with KMZ layers and project report.",
                 formats: "Thematic Maps (.JPG / .PNG), Google Earth Layers (.KMZ), Technical Report (.PDF)."
             },
-            p11: { title: "Google Earth Engine: Snow Cover & Hydrology", meta: "British Columbia, Canada (100–200 km²) | GEE", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80", scope: "Executed GEE code utilizing MOD10A1, CHIRPS, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).", formats: "GEE Script, GeoTIFFs, Hydrographs." },
+            p11: {
+                title: "Google Earth Engine: Snow Cover & Hydrology",
+                meta: "British Columbia, Canada (~1000 km²) | GEE",
+                img: "Snow Cover.jpeg",
+                maps: [
+                    { label: "Snow Cover Map (Snow Cover.jpeg)", src: "Snow Cover.jpeg" }
+                ],
+                extraFiles: [
+                    { label: "Download GEE Code (Snow_Cover_GEECODE.txt)", href: "Snow_Cover_GEECODE.txt" }
+                ],
+                scope: "Executed GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).",
+                formats: "Snow Cover Map (.JPEG), GEE Script (.TXT), GeoTIFFs, Hydrographs."
+            },
             p12: {
                 title: "Natural Resource Identification (Granite, Marble, Quartzite)",
                 meta: "Brazil | Resource Assessment",
@@ -1224,7 +1239,7 @@
 
             const switcher = document.getElementById('mMapSwitcher');
             switcher.innerHTML = '';
-            if (p.maps && p.maps.length > 1) {
+            if (p.maps && p.maps.length > 0) {
                 p.maps.forEach((m, idx) => {
                     const b = document.createElement('button');
                     b.type = 'button';
