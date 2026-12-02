@@ -32,7 +32,7 @@
             position: relative;
         }
 
-        /* Animated Starfield + Wireframe Globe + 3 NASA-Style Orbiting Satellites */
+        /* Animated Starfield + Wireframe Globe + Satellites + Field Beacons + UAV */
         #geoCanvas {
             position: fixed;
             top: 0;
@@ -541,7 +541,7 @@
 </head>
 <body>
 
-    <!-- Animated Geospatial Starfield, Wireframe Globe & 3 NASA-Style Orbiting Satellites -->
+    <!-- Animated Geospatial Starfield, Wireframe Globe, Satellites, Field Beacons & UAV -->
     <canvas id="geoCanvas"></canvas>
 
     <!-- Navigation -->
@@ -772,7 +772,7 @@
                 </div>
                 <div class="project-body">
                     <h3>Green Initiative Cholistan, RUDA & CBD Punjab Mapping</h3>
-                    <p>RUDA master plan elevation, irrigation, packages & channels, CBD topographic survey, crop mapping, aquatic degradation, erosion & accretion, and forest change detection.</p>
+                    <p>RUDA master plan elevation, irrigation, packages & channels, CBD topographic survey, crop mapping, aquatic system degradation, erosion & accretion, and forest change detection.</p>
                     <div class="inspect-hint"><span>Click to Inspect Map & Data</span><span>+ Zoom View</span></div>
                 </div>
             </div>
@@ -914,6 +914,13 @@
             { rxFactor: 1.36, ryFactor: 1.18, tilt: 0.68, speed: 0.44, offset: 4.5, color: '#10b981', satScale: 0.88 }
         ];
 
+        // Moving Field / Survey Beacons on Globe Surface (indicated by top-right red arrow in reference)
+        const fieldBeacons = [
+            { baseLat: 0.44, baseLon: -0.32, driftLon: 0.55, driftLat: 0.08, phase: 0.0 },
+            { baseLat: 0.30, baseLon: -0.52, driftLon: 0.55, driftLat: -0.06, phase: 1.9 },
+            { baseLat: -0.18, baseLon: 0.28, driftLon: 0.48, driftLat: 0.07, phase: 3.6 }
+        ];
+
         function projectSpherePoint(cx, cy, radius, lat, lon, rotY) {
             const x = Math.cos(lat) * Math.sin(lon + rotY);
             const y = Math.sin(lat);
@@ -979,7 +986,6 @@
             ctx.rotate(cfg.tilt * 0.75);
             ctx.scale(finalScale, finalScale);
 
-            // Soft orbital glow
             const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 34);
             glow.addColorStop(0, 'rgba(250, 204, 21, 0.28)');
             glow.addColorStop(0.55, 'rgba(56, 189, 248, 0.16)');
@@ -989,7 +995,6 @@
             ctx.arc(0, 0, 34, 0, Math.PI * 2);
             ctx.fill();
 
-            // Solar Array Boom Bar
             ctx.strokeStyle = '#94a3b8';
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -997,7 +1002,6 @@
             ctx.lineTo(46, 0);
             ctx.stroke();
 
-            // Left & Right Segmented Blue Solar Panels (4 cells each side)
             const panelGrad = ctx.createLinearGradient(-46, -8, 46, 8);
             panelGrad.addColorStop(0, '#1e3a8a');
             panelGrad.addColorStop(0.5, '#2563eb');
@@ -1010,7 +1014,6 @@
                 ctx.lineWidth = 0.8;
                 ctx.strokeRect(px, -7.5, 8.5, 15);
 
-                // Solar cell grid cross-lines
                 ctx.strokeStyle = 'rgba(191, 219, 254, 0.45)';
                 ctx.lineWidth = 0.5;
                 ctx.beginPath();
@@ -1021,7 +1024,6 @@
                 ctx.stroke();
             });
 
-            // Top Dish / Radar Reflector Dome
             ctx.fillStyle = '#cbd5e1';
             ctx.strokeStyle = '#475569';
             ctx.lineWidth = 0.9;
@@ -1030,7 +1032,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Gold Foil Spacecraft Main Bus (Multi-layer thermal insulation look)
             const goldGrad = ctx.createLinearGradient(-8, -11, 8, 11);
             goldGrad.addColorStop(0, '#fde047');
             goldGrad.addColorStop(0.45, '#eab308');
@@ -1049,11 +1050,9 @@
             ctx.fill();
             ctx.stroke();
 
-            // Metallic side instrument housing
             ctx.fillStyle = '#94a3b8';
             ctx.fillRect(4, -7, 4.5, 12);
 
-            // Nadir Parabolic Antenna Dish + Feed Horn
             ctx.fillStyle = '#e2e8f0';
             ctx.strokeStyle = '#334155';
             ctx.lineWidth = 0.9;
@@ -1072,8 +1071,117 @@
             ctx.restore();
         }
 
+        // Moving Quadcopter UAV / Drone with Scan Cone (indicated by bottom-right red arrow in reference)
+        function drawMovingUav(cx, cy, radius, t) {
+            const uavAngle = t * 0.78 + 1.35;
+            const rx = radius * 1.16;
+            const ry = radius * 0.88;
+            const tilt = 0.34;
+            const lx = Math.cos(uavAngle) * rx;
+            const ly = Math.sin(uavAngle) * ry;
+            const ux = cx + lx * Math.cos(tilt) - ly * Math.sin(tilt);
+            const uy = cy + lx * Math.sin(tilt) + ly * Math.cos(tilt);
+
+            // Soft UAV scan cone toward globe center
+            const scanGrad = ctx.createLinearGradient(ux, uy, cx, cy);
+            scanGrad.addColorStop(0, 'rgba(0, 242, 254, 0.24)');
+            scanGrad.addColorStop(1, 'rgba(0, 242, 254, 0.0)');
+            ctx.save();
+            ctx.fillStyle = scanGrad;
+            ctx.beginPath();
+            ctx.moveTo(ux, uy);
+            ctx.lineTo(ux - 26, uy - 12);
+            ctx.lineTo(ux - 14, uy + 24);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(ux, uy);
+            ctx.rotate(Math.sin(t * 2.2) * 0.14);
+
+            // Diagonal X-frame arms
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(-13, -9); ctx.lineTo(13, 9);
+            ctx.moveTo(13, -9); ctx.lineTo(-13, 9);
+            ctx.stroke();
+
+            // Central UAV body
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = '#00f2fe';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.roundRect(-6, -5, 12, 10, 3);
+            ctx.fill();
+            ctx.stroke();
+
+            // Spinning rotor discs on 4 arms
+            const rotorOffsets = [
+                [-13, -9], [13, -9], [-13, 9], [13, 9]
+            ];
+            const rotorWidth = 4 + Math.abs(Math.cos(t * 26)) * 5;
+            rotorOffsets.forEach(([rxo, ryo]) => {
+                ctx.strokeStyle = 'rgba(0, 242, 254, 0.85)';
+                ctx.lineWidth = 1.3;
+                ctx.beginPath();
+                ctx.ellipse(rxo, ryo, rotorWidth, 2.2, 0, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            ctx.restore();
+        }
+
+        function drawFieldBeaconsAndLinks(cx, cy, radius, rotY, crafts, t) {
+            fieldBeacons.forEach((b, idx) => {
+                const lat = b.baseLat + Math.sin(t * 0.85 + b.phase) * b.driftLat;
+                const lon = b.baseLon + Math.cos(t * 0.72 + b.phase) * b.driftLon;
+                const pt = projectSpherePoint(cx, cy, radius, lat, lon, rotY);
+
+                if (pt.z > 0.08) {
+                    const pulse = (t * 0.9 + b.phase) % 1;
+
+                    // Expanding beacon ring
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - pulse) * 0.75})`;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 6 + pulse * 22, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.strokeStyle = `rgba(0, 242, 254, ${(1 - pulse) * 0.45})`;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 3 + pulse * 13, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Beacon center pin/node
+                    ctx.fillStyle = '#facc15';
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 3.8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#fef9c3';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    // Dashed telemetry link to nearest active satellite
+                    const targetSat = crafts[idx % crafts.length]?.pt;
+                    if (targetSat) {
+                        ctx.strokeStyle = 'rgba(250, 204, 21, 0.36)';
+                        ctx.setLineDash([4, 6]);
+                        ctx.lineDashOffset = -t * 32;
+                        ctx.lineWidth = 1.15;
+                        ctx.beginPath();
+                        ctx.moveTo(pt.x, pt.y);
+                        ctx.lineTo(targetSat.x, targetSat.y);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+            });
+        }
+
         function drawGlobe(cx, cy, radius, rotY, t) {
-            // Outer atmospheric glow
             const atmo = ctx.createRadialGradient(cx, cy, radius * 0.85, cx, cy, radius * 1.24);
             atmo.addColorStop(0, 'rgba(0, 242, 254, 0.15)');
             atmo.addColorStop(0.65, 'rgba(14, 165, 233, 0.06)');
@@ -1083,13 +1191,11 @@
             ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
             ctx.fill();
 
-            // Clip inside globe sphere
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.clip();
 
-            // Base dark ocean gradient
             const sphereGrad = ctx.createRadialGradient(
                 cx - radius * 0.35, cy - radius * 0.35, radius * 0.08,
                 cx, cy, radius
@@ -1100,7 +1206,6 @@
             ctx.fillStyle = sphereGrad;
             ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
-            // Subtle Earth.jpg blend inside globe
             if (earthReady) {
                 const panX = Math.sin(t * 0.45) * (radius * 0.14);
                 ctx.save();
@@ -1109,7 +1214,6 @@
                 ctx.restore();
             }
 
-            // Latitude lines (parallels)
             const latSteps = 8;
             for (let i = 1; i < latSteps; i++) {
                 const lat = -Math.PI / 2 + (Math.PI * i) / latSteps;
@@ -1126,7 +1230,6 @@
                 ctx.stroke();
             }
 
-            // Longitude meridians & dotted node grid
             const lonSteps = 14;
             for (let i = 0; i < lonSteps; i++) {
                 const lon = (Math.PI * 2 * i) / lonSteps;
@@ -1147,7 +1250,6 @@
                 }
                 ctx.stroke();
 
-                // Dotted nodes along visible meridians
                 for (let j = 2; j < latSegs - 1; j += 3) {
                     const lat = -Math.PI / 2 + (Math.PI * j) / latSegs;
                     const pt = projectSpherePoint(cx, cy, radius, lat, lon, rotY);
@@ -1162,7 +1264,6 @@
 
             ctx.restore();
 
-            // Crisp globe border ring
             ctx.strokeStyle = 'rgba(0, 242, 254, 0.58)';
             ctx.lineWidth = 1.9;
             ctx.beginPath();
@@ -1174,7 +1275,6 @@
             const t = (timeMs || 0) * 0.001;
             ctx.clearRect(0, 0, width, height);
 
-            // Deep space radial backdrop
             const bgGrad = ctx.createRadialGradient(width * 0.68, height * 0.45, 40, width * 0.5, height * 0.5, Math.max(width, height));
             bgGrad.addColorStop(0, '#07152b');
             bgGrad.addColorStop(0.55, '#030917');
@@ -1182,7 +1282,6 @@
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, width, height);
 
-            // Twinkling stars
             stars.forEach(s => {
                 const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
                 ctx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
@@ -1191,16 +1290,14 @@
                 ctx.fill();
             });
 
-            // Prominent Globe
             const isMobile = width < 768;
             const cx = isMobile ? width * 0.5 : width * 0.68;
             const cy = isMobile ? height * 0.46 : height * 0.48;
             const radius = isMobile
                 ? Math.min(width, height) * 0.35
                 : Math.min(width * 0.26, height * 0.39);
-            const rotY = t * 0.38; // Increased globe rotation speed
+            const rotY = t * 0.38;
 
-            // Orbital tracks
             orbitConfigs.forEach(cfg => drawOrbitRing(cx, cy, radius, cfg));
 
             const crafts = orbitConfigs.map(cfg => ({
@@ -1208,20 +1305,17 @@
                 pt: getOrbitPosition(cx, cy, radius, cfg, t)
             }));
 
-            // Draw satellites passing behind the globe first
             crafts.filter(item => item.pt.depth < 0).forEach(item => {
                 drawOrbitTrail(cx, cy, radius, item.cfg, t);
                 drawNasaSatellite(item.pt, item.cfg);
             });
 
-            // Globe
             drawGlobe(cx, cy, radius, rotY, t);
+            drawFieldBeaconsAndLinks(cx, cy, radius, rotY, crafts, t);
 
-            // Draw satellites passing in front of the globe + remote-sensing telemetry beam
             crafts.filter(item => item.pt.depth >= 0).forEach(item => {
                 drawOrbitTrail(cx, cy, radius, item.cfg, t);
 
-                // Remote sensing scan beam toward globe
                 ctx.save();
                 ctx.strokeStyle = 'rgba(0, 242, 254, 0.22)';
                 ctx.setLineDash([4, 5]);
@@ -1235,6 +1329,8 @@
 
                 drawNasaSatellite(item.pt, item.cfg);
             });
+
+            drawMovingUav(cx, cy, radius, t);
 
             requestAnimationFrame(animateGeospatialScene);
         }
