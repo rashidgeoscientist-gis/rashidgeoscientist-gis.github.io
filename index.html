@@ -32,7 +32,50 @@
             position: relative;
         }
 
-        /* Animated Geospatial Canvas Background (World Map, LiDAR, Sensors, GIS Grid) */
+        /* Moving Background Layer (Earth.jpg + Dark Contrast Overlay) */
+        #movingMapBg {
+            position: fixed;
+            top: -8%;
+            left: -8%;
+            width: 116vw;
+            height: 116vh;
+            background: url('Earth.jpg') center center / cover no-repeat;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.34;
+            filter: saturate(0.75) contrast(1.05);
+            animation: driftMap 36s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        #movingMapOverlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.88) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes driftMap {
+            0% {
+                transform: translate3d(-2%, -1.5%, 0) scale(1.04) rotate(-0.5deg);
+            }
+            50% {
+                transform: translate3d(1.5%, 1.5%, 0) scale(1.1) rotate(0.4deg);
+            }
+            100% {
+                transform: translate3d(2.5%, -1%, 0) scale(1.06) rotate(-0.3deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #movingMapBg {
+                animation: none;
+                transform: none;
+            }
+        }
+
+        /* Animated Geospatial Canvas Background (LiDAR / GIS Grid & Nodes) */
         #geoCanvas {
             position: fixed;
             top: 0;
@@ -41,7 +84,7 @@
             height: 100vh;
             z-index: -1;
             pointer-events: none;
-            opacity: 0.6;
+            opacity: 0.55;
         }
 
         /* Navbar */
@@ -542,7 +585,9 @@
 </head>
 <body>
 
-    <!-- Animated Geospatial Background Canvas (World Map, LiDAR, Sensors, GIS Grid) -->
+    <!-- Moving Background Layer (Earth.jpg + Contrast Overlay + GIS Canvas) -->
+    <div id="movingMapBg" aria-hidden="true"></div>
+    <div id="movingMapOverlay" aria-hidden="true"></div>
     <canvas id="geoCanvas"></canvas>
 
     <!-- Navigation -->
@@ -694,7 +739,7 @@
                 </div>
             </div>
 
-            <!-- Card 9 (Updated with Earth.jpeg, GIS.jpeg & RS.jpeg) -->
+            <!-- Card 9 -->
             <div class="project-card" data-category="mineral" onclick="openModal('p9')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Earth.jpeg') center/cover no-repeat;">
                     <span class="project-loc">Online Training | Fiverr • 3 Visuals & PPTX</span>
