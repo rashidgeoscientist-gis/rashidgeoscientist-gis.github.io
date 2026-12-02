@@ -32,7 +32,7 @@
             position: relative;
         }
 
-        /* Animated Starfield + Wireframe Globe + Satellites + Field Beacons + UAV */
+        /* Animated Starfield + Wireframe Globe + Satellites + Surveyor/GNSS + UAVs */
         #geoCanvas {
             position: fixed;
             top: 0;
@@ -541,7 +541,7 @@
 </head>
 <body>
 
-    <!-- Animated Geospatial Starfield, Wireframe Globe, Satellites, Field Beacons & UAV -->
+    <!-- Animated Geospatial Starfield, Wireframe Globe, Satellites, Surveyor/GNSS & Moving UAVs -->
     <canvas id="geoCanvas"></canvas>
 
     <!-- Navigation -->
@@ -885,12 +885,6 @@
         const ctx = canvas.getContext('2d');
         let width, height;
 
-        // Optional Earth.jpg subtle blend inside globe
-        const earthImg = new Image();
-        let earthReady = false;
-        earthImg.onload = () => { earthReady = true; };
-        earthImg.src = 'Earth.jpg';
-
         function resize() {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
@@ -898,27 +892,43 @@
         window.addEventListener('resize', resize);
         resize();
 
-        // Twinkling starfield background
-        const stars = Array.from({ length: 160 }, () => ({
+        // Subtle starfield
+        const stars = Array.from({ length: 120 }, () => ({
             x: Math.random(),
             y: Math.random(),
-            r: Math.random() * 1.45 + 0.35,
+            r: Math.random() * 1.2 + 0.3,
             phase: Math.random() * Math.PI * 2,
-            speed: Math.random() * 1.8 + 0.8
+            speed: Math.random() * 1.4 + 0.6
         }));
 
-        // 3 NASA-Style Gold-Foil & Blue Solar-Panel Satellites on Faster Orbits
-        const orbitConfigs = [
-            { rxFactor: 1.48, ryFactor: 0.52, tilt: -0.42, speed: 0.68, offset: 0.2, color: '#00f2fe', satScale: 1.0 },
-            { rxFactor: 1.62, ryFactor: 0.44, tilt: 0.24, speed: -0.52, offset: 2.3, color: '#38bdf8', satScale: 0.92 },
-            { rxFactor: 1.36, ryFactor: 1.18, tilt: 0.68, speed: 0.44, offset: 4.5, color: '#10b981', satScale: 0.88 }
+        // Point-cloud scatter points inside/on globe (matching video_1.mp4 style)
+        const pointCloud = Array.from({ length: 240 }, (_, idx) => {
+            const cluster = idx % 3 === 0 ? 0.42 : (idx % 3 === 1 ? -0.25 : 0.08);
+            return {
+                lat: cluster + (Math.random() - 0.5) * 0.95,
+                lon: (Math.random() - 0.5) * Math.PI * 1.6,
+                size: Math.random() * 1.8 + 0.8,
+                alpha: Math.random() * 0.55 + 0.25
+            };
+        });
+
+        // Concentric orbital rings & small satellites (matching video_1.mp4)
+        const orbitRings = [
+            { rxFactor: 1.32, ryFactor: 1.06, tilt: -0.22, speed: 0.44, offset: 0.4, hasSat: true },
+            { rxFactor: 1.48, ryFactor: 0.72, tilt: 0.36, speed: -0.36, offset: 1.9, hasSat: true },
+            { rxFactor: 1.60, ryFactor: 1.22, tilt: 0.58, speed: 0.29, offset: 3.5, hasSat: true },
+            { rxFactor: 1.72, ryFactor: 0.54, tilt: -0.45, speed: -0.24, offset: 5.1, hasSat: true }
         ];
 
-        // Moving Field / Survey Beacons on Globe Surface (indicated by top-right red arrow in reference)
-        const fieldBeacons = [
-            { baseLat: 0.44, baseLon: -0.32, driftLon: 0.55, driftLat: 0.08, phase: 0.0 },
-            { baseLat: 0.30, baseLon: -0.52, driftLon: 0.55, driftLat: -0.06, phase: 1.9 },
-            { baseLat: -0.18, baseLon: 0.28, driftLon: 0.48, driftLat: 0.07, phase: 3.6 }
+        // Surface-locked Yellow Surveyor & GNSS Tripod markers (matching video_1.mp4)
+        const surveyorSite = { lat: 0.46, lon: -0.22, driftLon: 0.48, driftLat: 0.05 };
+        const gnssTripodSite = { lat: 0.24, lon: -0.42, driftLon: 0.48, driftLat: -0.04 };
+
+        // Moving Quadcopter UAVs with scan cones (matching video_1.mp4)
+        const uavConfigs = [
+            { rxFactor: 1.18, ryFactor: 0.88, tilt: -0.32, speed: 0.62, offset: 0.8, scale: 0.85 },
+            { rxFactor: 1.26, ryFactor: 0.66, tilt: 0.42, speed: -0.54, offset: 3.1, scale: 0.82 },
+            { rxFactor: 1.08, ryFactor: 0.96, tilt: 0.15, speed: 0.48, offset: 4.9, scale: 0.78 }
         ];
 
         function projectSpherePoint(cx, cy, radius, lat, lon, rotY) {
@@ -932,297 +942,200 @@
             };
         }
 
-        function getOrbitPosition(cx, cy, radius, cfg, t) {
-            const angle = t * cfg.speed + cfg.offset;
-            const rx = radius * cfg.rxFactor;
-            const ry = radius * cfg.ryFactor;
+        function getRingPoint(cx, cy, radius, ring, angle) {
+            const rx = radius * ring.rxFactor;
+            const ry = radius * ring.ryFactor;
             const lx = Math.cos(angle) * rx;
             const ly = Math.sin(angle) * ry;
-            const cosT = Math.cos(cfg.tilt);
-            const sinT = Math.sin(cfg.tilt);
-            const x = cx + lx * cosT - ly * sinT;
-            const y = cy + lx * sinT + ly * cosT;
-            const depth = Math.sin(angle); // >0 front of globe, <0 behind globe
-            return { x, y, depth, angle };
+            const cosT = Math.cos(ring.tilt);
+            const sinT = Math.sin(ring.tilt);
+            return {
+                x: cx + lx * cosT - ly * sinT,
+                y: cy + lx * sinT + ly * cosT,
+                depth: Math.sin(angle)
+            };
         }
 
-        function drawOrbitRing(cx, cy, radius, cfg) {
+        function drawSmallSatellite(pt, tilt) {
             ctx.save();
-            ctx.translate(cx, cy);
-            ctx.rotate(cfg.tilt);
-            ctx.strokeStyle = cfg.color === '#10b981'
-                ? 'rgba(16, 185, 129, 0.30)'
-                : 'rgba(56, 189, 248, 0.34)';
-            ctx.lineWidth = 1.4;
-            ctx.setLineDash([6, 6]);
-            ctx.beginPath();
-            ctx.ellipse(0, 0, radius * cfg.rxFactor, radius * cfg.ryFactor, 0, 0, Math.PI * 2);
-            ctx.stroke();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(tilt + 0.55);
+
+            // Left & right blue/indigo solar wings
+            ctx.fillStyle = '#3b82f6';
+            ctx.fillRect(-11, -2.6, 7, 5.2);
+            ctx.fillRect(4, -2.6, 7, 5.2);
+            ctx.strokeStyle = '#93c5fd';
+            ctx.lineWidth = 0.6;
+            ctx.strokeRect(-11, -2.6, 7, 5.2);
+            ctx.strokeRect(4, -2.6, 7, 5.2);
+
+            // Center spacecraft body
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(-3.2, -3.5, 6.4, 7);
+
             ctx.restore();
         }
 
-        function drawOrbitTrail(cx, cy, radius, cfg, t) {
-            const steps = 28;
-            for (let i = 0; i < steps; i++) {
-                const frac = i / steps;
-                const sampleT = t - frac * 0.48;
-                const p = getOrbitPosition(cx, cy, radius, cfg, sampleT);
-                ctx.fillStyle = cfg.color === '#10b981'
-                    ? `rgba(16, 185, 129, ${(1 - frac) * 0.45})`
-                    : `rgba(0, 242, 254, ${(1 - frac) * 0.55})`;
+        function drawYellowSurveyor(x, y, t) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Pulsing radar rings around surveyor
+            for (let i = 0; i < 2; i++) {
+                const p = (t * 0.85 + i * 0.5) % 1;
+                ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - p) * 0.65})`;
+                ctx.lineWidth = 1.2;
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, (1 - frac) * 2.5 + 0.6, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.arc(0, 0, 6 + p * 18, 0, Math.PI * 2);
+                ctx.stroke();
             }
+
+            // Surveyor stick/icon figure in yellow
+            ctx.strokeStyle = '#facc15';
+            ctx.fillStyle = '#facc15';
+            ctx.lineWidth = 1.7;
+
+            // Head
+            ctx.beginPath();
+            ctx.arc(0, -10, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Torso
+            ctx.beginPath();
+            ctx.moveTo(0, -7.5);
+            ctx.lineTo(0, -1.5);
+            // Arms
+            ctx.moveTo(-4, -5.5);
+            ctx.lineTo(4, -5.5);
+            // Legs
+            ctx.moveTo(0, -1.5);
+            ctx.lineTo(-3.2, 4.5);
+            ctx.moveTo(0, -1.5);
+            ctx.lineTo(3.2, 4.5);
+            ctx.stroke();
+
+            ctx.restore();
         }
 
-        // Detailed NASA-Style Gold-Foil & Blue Solar-Array Earth Observation Satellite
-        function drawNasaSatellite(pt, cfg) {
-            const depthScale = pt.depth >= 0 ? 1.12 : 0.82;
-            const finalScale = depthScale * cfg.satScale;
-
+        function drawGnssTripod(x, y, t) {
             ctx.save();
-            ctx.translate(pt.x, pt.y);
-            ctx.rotate(cfg.tilt * 0.75);
-            ctx.scale(finalScale, finalScale);
+            ctx.translate(x, y);
 
-            const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 34);
-            glow.addColorStop(0, 'rgba(250, 204, 21, 0.28)');
-            glow.addColorStop(0.55, 'rgba(56, 189, 248, 0.16)');
-            glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = glow;
-            ctx.beginPath();
-            ctx.arc(0, 0, 34, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = '#94a3b8';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(-46, 0);
-            ctx.lineTo(46, 0);
-            ctx.stroke();
-
-            const panelGrad = ctx.createLinearGradient(-46, -8, 46, 8);
-            panelGrad.addColorStop(0, '#1e3a8a');
-            panelGrad.addColorStop(0.5, '#2563eb');
-            panelGrad.addColorStop(1, '#1d4ed8');
-
-            [-45, -35, -25, -15, 10, 20, 30, 40].forEach(px => {
-                ctx.fillStyle = panelGrad;
-                ctx.fillRect(px, -7.5, 8.5, 15);
-                ctx.strokeStyle = '#93c5fd';
-                ctx.lineWidth = 0.8;
-                ctx.strokeRect(px, -7.5, 8.5, 15);
-
-                ctx.strokeStyle = 'rgba(191, 219, 254, 0.45)';
-                ctx.lineWidth = 0.5;
-                ctx.beginPath();
-                ctx.moveTo(px + 4.25, -7.5);
-                ctx.lineTo(px + 4.25, 7.5);
-                ctx.moveTo(px, 0);
-                ctx.lineTo(px + 8.5, 0);
-                ctx.stroke();
-            });
-
-            ctx.fillStyle = '#cbd5e1';
-            ctx.strokeStyle = '#475569';
-            ctx.lineWidth = 0.9;
-            ctx.beginPath();
-            ctx.ellipse(-2, -13, 8.5, 2.8, -0.1, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            const goldGrad = ctx.createLinearGradient(-8, -11, 8, 11);
-            goldGrad.addColorStop(0, '#fde047');
-            goldGrad.addColorStop(0.45, '#eab308');
-            goldGrad.addColorStop(0.8, '#ca8a04');
-            goldGrad.addColorStop(1, '#a16207');
-
-            ctx.fillStyle = goldGrad;
-            ctx.strokeStyle = '#fef08a';
+            const pulse = (t * 0.85 + 0.35) % 1;
+            ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - pulse) * 0.45})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(-7, -10);
-            ctx.lineTo(5, -11);
-            ctx.lineTo(8, 7);
-            ctx.lineTo(-5, 9);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#94a3b8';
-            ctx.fillRect(4, -7, 4.5, 12);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.strokeStyle = '#334155';
-            ctx.lineWidth = 0.9;
-            ctx.beginPath();
-            ctx.ellipse(-1, 10, 6.5, 2.6, 0.15, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.arc(0, -2, 5 + pulse * 14, 0, Math.PI * 2);
             ctx.stroke();
 
             ctx.strokeStyle = '#facc15';
-            ctx.lineWidth = 1.3;
+            ctx.fillStyle = '#facc15';
+            ctx.lineWidth = 1.5;
+
+            // GNSS receiver head
+            ctx.fillRect(-2.5, -11, 5, 3);
+            // Tripod legs
             ctx.beginPath();
-            ctx.moveTo(-1, 10);
-            ctx.lineTo(-1, 16);
+            ctx.moveTo(0, -8); ctx.lineTo(0, -2);
+            ctx.moveTo(0, -3); ctx.lineTo(-4.5, 4);
+            ctx.moveTo(0, -3); ctx.lineTo(4.5, 4);
             ctx.stroke();
 
             ctx.restore();
         }
 
-        // Moving Quadcopter UAV / Drone with Scan Cone (indicated by bottom-right red arrow in reference)
-        function drawMovingUav(cx, cy, radius, t) {
-            const uavAngle = t * 0.78 + 1.35;
-            const rx = radius * 1.16;
-            const ry = radius * 0.88;
-            const tilt = 0.34;
-            const lx = Math.cos(uavAngle) * rx;
-            const ly = Math.sin(uavAngle) * ry;
-            const ux = cx + lx * Math.cos(tilt) - ly * Math.sin(tilt);
-            const uy = cy + lx * Math.sin(tilt) + ly * Math.cos(tilt);
-
-            // Soft UAV scan cone toward globe center
-            const scanGrad = ctx.createLinearGradient(ux, uy, cx, cy);
-            scanGrad.addColorStop(0, 'rgba(0, 242, 254, 0.24)');
-            scanGrad.addColorStop(1, 'rgba(0, 242, 254, 0.0)');
+        function drawQuadcopterUav(pt, cfg, t) {
             ctx.save();
-            ctx.fillStyle = scanGrad;
+            ctx.translate(pt.x, pt.y);
+            ctx.scale(cfg.scale, cfg.scale);
+
+            // Scan cone triangle extending downward/sideways (matching video_1.mp4)
+            const coneGrad = ctx.createLinearGradient(0, 0, -22, 26);
+            coneGrad.addColorStop(0, 'rgba(45, 212, 191, 0.34)');
+            coneGrad.addColorStop(1, 'rgba(45, 212, 191, 0.02)');
+            ctx.fillStyle = coneGrad;
             ctx.beginPath();
-            ctx.moveTo(ux, uy);
-            ctx.lineTo(ux - 26, uy - 12);
-            ctx.lineTo(ux - 14, uy + 24);
+            ctx.moveTo(0, 2);
+            ctx.lineTo(-24, 20);
+            ctx.lineTo(4, 28);
             ctx.closePath();
             ctx.fill();
-            ctx.restore();
 
-            ctx.save();
-            ctx.translate(ux, uy);
-            ctx.rotate(Math.sin(t * 2.2) * 0.14);
-
-            // Diagonal X-frame arms
-            ctx.strokeStyle = '#e2e8f0';
-            ctx.lineWidth = 2;
+            // Drone X-arms
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.moveTo(-13, -9); ctx.lineTo(13, 9);
-            ctx.moveTo(13, -9); ctx.lineTo(-13, 9);
+            ctx.moveTo(-9, -6); ctx.lineTo(9, 6);
+            ctx.moveTo(9, -6); ctx.lineTo(-9, 6);
             ctx.stroke();
 
-            // Central UAV body
+            // Center body
             ctx.fillStyle = '#0f172a';
-            ctx.strokeStyle = '#00f2fe';
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.roundRect(-6, -5, 12, 10, 3);
-            ctx.fill();
-            ctx.stroke();
+            ctx.strokeStyle = '#5eead4';
+            ctx.lineWidth = 1.1;
+            ctx.fillRect(-4, -3, 8, 6);
+            ctx.strokeRect(-4, -3, 8, 6);
 
-            // Spinning rotor discs on 4 arms
-            const rotorOffsets = [
-                [-13, -9], [13, -9], [-13, 9], [13, 9]
-            ];
-            const rotorWidth = 4 + Math.abs(Math.cos(t * 26)) * 5;
-            rotorOffsets.forEach(([rxo, ryo]) => {
-                ctx.strokeStyle = 'rgba(0, 242, 254, 0.85)';
-                ctx.lineWidth = 1.3;
+            // 4 spinning rotor blades
+            const bladeSpan = 3 + Math.abs(Math.cos(t * 24)) * 3.5;
+            [[-9, -6], [9, -6], [-9, 6], [9, 6]].forEach(([bx, by]) => {
+                ctx.strokeStyle = 'rgba(226, 232, 240, 0.85)';
+                ctx.lineWidth = 1.1;
                 ctx.beginPath();
-                ctx.ellipse(rxo, ryo, rotorWidth, 2.2, 0, 0, Math.PI * 2);
+                ctx.moveTo(bx - bladeSpan, by);
+                ctx.lineTo(bx + bladeSpan, by);
                 ctx.stroke();
             });
 
             ctx.restore();
         }
 
-        function drawFieldBeaconsAndLinks(cx, cy, radius, rotY, crafts, t) {
-            fieldBeacons.forEach((b, idx) => {
-                const lat = b.baseLat + Math.sin(t * 0.85 + b.phase) * b.driftLat;
-                const lon = b.baseLon + Math.cos(t * 0.72 + b.phase) * b.driftLon;
-                const pt = projectSpherePoint(cx, cy, radius, lat, lon, rotY);
+        function drawGlobeAndScene(cx, cy, radius, rotY, t) {
+            // Outer orbital rings + satellites
+            const satTargets = [];
+            orbitRings.forEach((ring, idx) => {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(ring.tilt);
+                ctx.strokeStyle = idx % 2 === 0
+                    ? 'rgba(56, 189, 248, 0.22)'
+                    : 'rgba(94, 234, 212, 0.16)';
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, radius * ring.rxFactor, radius * ring.ryFactor, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
 
-                if (pt.z > 0.08) {
-                    const pulse = (t * 0.9 + b.phase) % 1;
-
-                    // Expanding beacon ring
-                    ctx.save();
-                    ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - pulse) * 0.75})`;
-                    ctx.lineWidth = 1.5;
-                    ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, 6 + pulse * 22, 0, Math.PI * 2);
-                    ctx.stroke();
-
-                    ctx.strokeStyle = `rgba(0, 242, 254, ${(1 - pulse) * 0.45})`;
-                    ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, 3 + pulse * 13, 0, Math.PI * 2);
-                    ctx.stroke();
-
-                    // Beacon center pin/node
-                    ctx.fillStyle = '#facc15';
-                    ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, 3.8, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.strokeStyle = '#fef9c3';
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
-
-                    // Dashed telemetry link to nearest active satellite
-                    const targetSat = crafts[idx % crafts.length]?.pt;
-                    if (targetSat) {
-                        ctx.strokeStyle = 'rgba(250, 204, 21, 0.36)';
-                        ctx.setLineDash([4, 6]);
-                        ctx.lineDashOffset = -t * 32;
-                        ctx.lineWidth = 1.15;
-                        ctx.beginPath();
-                        ctx.moveTo(pt.x, pt.y);
-                        ctx.lineTo(targetSat.x, targetSat.y);
-                        ctx.stroke();
-                    }
-                    ctx.restore();
-                }
+                const angle = t * ring.speed + ring.offset;
+                const satPt = getRingPoint(cx, cy, radius, ring, angle);
+                satTargets.push({ pt: satPt, tilt: ring.tilt });
             });
-        }
 
-        function drawGlobe(cx, cy, radius, rotY, t) {
-            const atmo = ctx.createRadialGradient(cx, cy, radius * 0.85, cx, cy, radius * 1.24);
-            atmo.addColorStop(0, 'rgba(0, 242, 254, 0.15)');
-            atmo.addColorStop(0.65, 'rgba(14, 165, 233, 0.06)');
-            atmo.addColorStop(1, 'rgba(2, 6, 23, 0)');
-            ctx.fillStyle = atmo;
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
-            ctx.fill();
-
+            // Globe base & graticule
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.clip();
 
             const sphereGrad = ctx.createRadialGradient(
-                cx - radius * 0.35, cy - radius * 0.35, radius * 0.08,
+                cx - radius * 0.25, cy - radius * 0.25, radius * 0.05,
                 cx, cy, radius
             );
-            sphereGrad.addColorStop(0, 'rgba(14, 116, 144, 0.34)');
-            sphereGrad.addColorStop(0.6, 'rgba(15, 23, 42, 0.72)');
-            sphereGrad.addColorStop(1, 'rgba(2, 6, 23, 0.95)');
+            sphereGrad.addColorStop(0, 'rgba(15, 39, 68, 0.65)');
+            sphereGrad.addColorStop(0.65, 'rgba(7, 17, 34, 0.88)');
+            sphereGrad.addColorStop(1, 'rgba(2, 6, 23, 0.98)');
             ctx.fillStyle = sphereGrad;
             ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
-            if (earthReady) {
-                const panX = Math.sin(t * 0.45) * (radius * 0.14);
-                ctx.save();
-                ctx.globalAlpha = 0.24;
-                ctx.drawImage(earthImg, cx - radius * 1.15 + panX, cy - radius * 1.15, radius * 2.3, radius * 2.3);
-                ctx.restore();
-            }
-
-            const latSteps = 8;
-            for (let i = 1; i < latSteps; i++) {
-                const lat = -Math.PI / 2 + (Math.PI * i) / latSteps;
-                ctx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
+            // Latitude lines
+            for (let i = 1; i < 8; i++) {
+                const lat = -Math.PI / 2 + (Math.PI * i) / 8;
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.17)';
                 ctx.lineWidth = 1;
                 ctx.beginPath();
-                const lonSegs = 48;
-                for (let j = 0; j <= lonSegs; j++) {
-                    const lon = (Math.PI * 2 * j) / lonSegs;
+                for (let j = 0; j <= 48; j++) {
+                    const lon = (Math.PI * 2 * j) / 48;
                     const pt = projectSpherePoint(cx, cy, radius, lat, lon, rotY);
                     if (j === 0) ctx.moveTo(pt.x, pt.y);
                     else ctx.lineTo(pt.x, pt.y);
@@ -1230,18 +1143,17 @@
                 ctx.stroke();
             }
 
-            const lonSteps = 14;
-            for (let i = 0; i < lonSteps; i++) {
-                const lon = (Math.PI * 2 * i) / lonSteps;
-                ctx.strokeStyle = 'rgba(0, 242, 254, 0.22)';
+            // Longitude meridians
+            for (let i = 0; i < 12; i++) {
+                const lon = (Math.PI * 2 * i) / 12;
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
                 ctx.lineWidth = 1;
                 ctx.beginPath();
-                const latSegs = 36;
                 let started = false;
-                for (let j = 0; j <= latSegs; j++) {
-                    const lat = -Math.PI / 2 + (Math.PI * j) / latSegs;
+                for (let j = 0; j <= 36; j++) {
+                    const lat = -Math.PI / 2 + (Math.PI * j) / 36;
                     const pt = projectSpherePoint(cx, cy, radius, lat, lon, rotY);
-                    if (pt.z >= -0.05) {
+                    if (pt.z >= 0) {
                         if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
                         else ctx.lineTo(pt.x, pt.y);
                     } else {
@@ -1249,41 +1161,98 @@
                     }
                 }
                 ctx.stroke();
-
-                for (let j = 2; j < latSegs - 1; j += 3) {
-                    const lat = -Math.PI / 2 + (Math.PI * j) / latSegs;
-                    const pt = projectSpherePoint(cx, cy, radius, lat, lon, rotY);
-                    if (pt.z > 0.1) {
-                        ctx.fillStyle = `rgba(0, 242, 254, ${0.25 + pt.z * 0.55})`;
-                        ctx.beginPath();
-                        ctx.arc(pt.x, pt.y, 1.6 + pt.z * 0.9, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                }
             }
+
+            // Point-cloud scatter inside globe
+            pointCloud.forEach(p => {
+                const pt = projectSpherePoint(cx, cy, radius, p.lat, p.lon, rotY * 0.85);
+                if (pt.z > -0.1) {
+                    ctx.fillStyle = `rgba(45, 212, 191, ${p.alpha * (0.4 + pt.z * 0.6)})`;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
 
             ctx.restore();
 
-            ctx.strokeStyle = 'rgba(0, 242, 254, 0.58)';
-            ctx.lineWidth = 1.9;
+            // Globe outline ring
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+            ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.stroke();
+
+            // Surface-locked Yellow Surveyor & GNSS Tripod
+            const survLat = surveyorSite.lat + Math.sin(t * 0.6) * surveyorSite.driftLat;
+            const survLon = surveyorSite.lon + Math.cos(t * 0.5) * surveyorSite.driftLon;
+            const survPt = projectSpherePoint(cx, cy, radius, survLat, survLon, rotY);
+
+            const gnssLat = gnssTripodSite.lat + Math.sin(t * 0.6 + 0.4) * gnssTripodSite.driftLat;
+            const gnssLon = gnssTripodSite.lon + Math.cos(t * 0.5 + 0.4) * gnssTripodSite.driftLon;
+            const gnssPt = projectSpherePoint(cx, cy, radius, gnssLat, gnssLon, rotY);
+
+            // Dashed telemetry lines from surveyor/GNSS to orbiting satellites
+            satTargets.forEach((s, idx) => {
+                const origin = idx % 2 === 0 ? survPt : gnssPt;
+                if (origin.z > 0.05) {
+                    ctx.save();
+                    ctx.strokeStyle = idx % 2 === 0
+                        ? 'rgba(250, 204, 21, 0.34)'
+                        : 'rgba(94, 234, 212, 0.28)';
+                    ctx.setLineDash([4, 5]);
+                    ctx.lineDashOffset = -t * 28;
+                    ctx.lineWidth = 1.1;
+                    ctx.beginPath();
+                    ctx.moveTo(origin.x, origin.y);
+                    ctx.lineTo(s.pt.x, s.pt.y);
+                    ctx.stroke();
+
+                    // Travelling signal packet dot along dashed ray
+                    const u = (t * 0.45 + idx * 0.27) % 1;
+                    const px = origin.x + (s.pt.x - origin.x) * u;
+                    const py = origin.y + (s.pt.y - origin.y) * u;
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = idx % 2 === 0 ? '#facc15' : '#5eead4';
+                    ctx.beginPath();
+                    ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            });
+
+            if (gnssPt.z > 0.05) drawGnssTripod(gnssPt.x, gnssPt.y, t);
+            if (survPt.z > 0.05) drawYellowSurveyor(survPt.x, survPt.y, t);
+
+            // Draw orbiting satellites
+            satTargets.forEach(s => drawSmallSatellite(s.pt, s.tilt));
+
+            // Draw moving quadcopter UAVs with scan cones
+            uavConfigs.forEach(cfg => {
+                const uavAngle = t * cfg.speed + cfg.offset;
+                const rx = radius * cfg.rxFactor;
+                const ry = radius * cfg.ryFactor;
+                const lx = Math.cos(uavAngle) * rx;
+                const ly = Math.sin(uavAngle) * ry;
+                const ux = cx + lx * Math.cos(cfg.tilt) - ly * Math.sin(cfg.tilt);
+                const uy = cy + lx * Math.sin(cfg.tilt) + ly * Math.cos(cfg.tilt);
+                drawQuadcopterUav({ x: ux, y: uy }, cfg, t);
+            });
         }
 
         function animateGeospatialScene(timeMs) {
             const t = (timeMs || 0) * 0.001;
             ctx.clearRect(0, 0, width, height);
 
-            const bgGrad = ctx.createRadialGradient(width * 0.68, height * 0.45, 40, width * 0.5, height * 0.5, Math.max(width, height));
-            bgGrad.addColorStop(0, '#07152b');
-            bgGrad.addColorStop(0.55, '#030917');
+            const bgGrad = ctx.createRadialGradient(width * 0.68, height * 0.48, 30, width * 0.5, height * 0.5, Math.max(width, height));
+            bgGrad.addColorStop(0, '#07172e');
+            bgGrad.addColorStop(0.6, '#030a18');
             bgGrad.addColorStop(1, '#020617');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, width, height);
 
             stars.forEach(s => {
-                const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+                const alpha = 0.2 + 0.45 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
                 ctx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
                 ctx.beginPath();
                 ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
@@ -1292,45 +1261,13 @@
 
             const isMobile = width < 768;
             const cx = isMobile ? width * 0.5 : width * 0.68;
-            const cy = isMobile ? height * 0.46 : height * 0.48;
+            const cy = isMobile ? height * 0.48 : height * 0.50;
             const radius = isMobile
-                ? Math.min(width, height) * 0.35
-                : Math.min(width * 0.26, height * 0.39);
-            const rotY = t * 0.38;
+                ? Math.min(width, height) * 0.34
+                : Math.min(width * 0.25, height * 0.38);
+            const rotY = t * 0.28;
 
-            orbitConfigs.forEach(cfg => drawOrbitRing(cx, cy, radius, cfg));
-
-            const crafts = orbitConfigs.map(cfg => ({
-                cfg,
-                pt: getOrbitPosition(cx, cy, radius, cfg, t)
-            }));
-
-            crafts.filter(item => item.pt.depth < 0).forEach(item => {
-                drawOrbitTrail(cx, cy, radius, item.cfg, t);
-                drawNasaSatellite(item.pt, item.cfg);
-            });
-
-            drawGlobe(cx, cy, radius, rotY, t);
-            drawFieldBeaconsAndLinks(cx, cy, radius, rotY, crafts, t);
-
-            crafts.filter(item => item.pt.depth >= 0).forEach(item => {
-                drawOrbitTrail(cx, cy, radius, item.cfg, t);
-
-                ctx.save();
-                ctx.strokeStyle = 'rgba(0, 242, 254, 0.22)';
-                ctx.setLineDash([4, 5]);
-                ctx.lineDashOffset = -t * 36;
-                ctx.lineWidth = 1.1;
-                ctx.beginPath();
-                ctx.moveTo(item.pt.x, item.pt.y);
-                ctx.lineTo(cx, cy);
-                ctx.stroke();
-                ctx.restore();
-
-                drawNasaSatellite(item.pt, item.cfg);
-            });
-
-            drawMovingUav(cx, cy, radius, t);
+            drawGlobeAndScene(cx, cy, radius, rotY, t);
 
             requestAnimationFrame(animateGeospatialScene);
         }
