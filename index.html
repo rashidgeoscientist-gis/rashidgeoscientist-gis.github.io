@@ -907,9 +907,8 @@
             speed: Math.random() * 1.5 + 0.6
         }));
 
-        // Continental & Landmass Polygons [ [latDeg, lonDeg], ... ] with biome hints for Google Earth look
+        // Continental & Landmass Polygons [ [latDeg, lonDeg], ... ] with biome & mountain relief
         const continents = [
-            // North America
             {
                 biome: "forest",
                 pts: [
@@ -917,43 +916,54 @@
                     [32, -117], [23, -110], [16, -96], [15, -84], [9, -79], [16, -88],
                     [21, -87], [25, -97], [29, -95], [25, -80], [35, -76], [42, -70],
                     [48, -66], [54, -56], [60, -64], [66, -84], [70, -96]
+                ],
+                ridges: [
+                    [[62, -142], [52, -122], [41, -112], [31, -106]],
+                    [[45, -75], [38, -80], [34, -84]]
                 ]
             },
-            // Greenland (Ice/Snow)
             {
                 biome: "ice",
                 pts: [
                     [82, -40], [77, -68], [68, -53], [60, -44], [66, -36], [75, -20]
-                ]
+                ],
+                ridges: []
             },
-            // South America
             {
                 biome: "tropical",
                 pts: [
                     [11, -72], [8, -61], [1, -50], [-6, -35], [-15, -39], [-23, -43],
                     [-34, -53], [-42, -63], [-54, -68], [-52, -74], [-38, -73], [-18, -70],
                     [-4, -81], [4, -77]
+                ],
+                ridges: [
+                    [[8, -74], [-6, -77], [-22, -70], [-42, -72]]
                 ]
             },
-            // Europe
             {
                 biome: "forest",
                 pts: [
                     [70, 26], [64, 12], [58, 6], [53, 4], [48, -5], [43, -9], [37, -8],
                     [38, 0], [43, 5], [44, 13], [38, 16], [40, 24], [36, 28], [41, 29],
                     [46, 31], [47, 39], [55, 38], [60, 30], [67, 34]
+                ],
+                ridges: [
+                    [[46, 7], [47, 12], [46, 16]],
+                    [[47, 20], [48, 25]]
                 ]
             },
-            // North & Sub-Saharan Africa
             {
                 biome: "desert",
                 pts: [
                     [36, -6], [37, 10], [32, 20], [31, 32], [22, 37], [12, 44], [11, 51],
                     [2, 45], [-11, 40], [-25, 35], [-34, 26], [-34, 18], [-22, 14],
                     [-6, 12], [4, 9], [5, -4], [10, -16], [16, -17], [26, -14]
+                ],
+                ridges: [
+                    [[24, 5], [23, 18], [22, 30]],
+                    [[-2, 36], [-12, 35], [-22, 31]]
                 ]
             },
-            // Eurasia & Asia
             {
                 biome: "arid",
                 pts: [
@@ -962,34 +972,41 @@
                     [13, 109], [21, 107], [31, 121], [39, 122], [35, 129], [42, 131],
                     [53, 141], [60, 162], [68, 175], [71, 140], [73, 80], [68, 55],
                     [56, 60], [47, 50]
+                ],
+                ridges: [
+                    [[38, 42], [36, 58], [33, 76], [29, 88], [34, 98]],
+                    [[52, 86], [50, 99], [55, 118]]
                 ]
             },
-            // Japan
             {
                 biome: "forest",
                 pts: [
                     [31, 130], [35, 136], [39, 141], [44, 145], [41, 140], [35, 139]
-                ]
+                ],
+                ridges: []
             },
-            // Maritime SE Asia
             {
                 biome: "tropical",
                 pts: [
                     [5, 95], [-5, 105], [-7, 113], [-8, 115], [-4, 106]
-                ]
+                ],
+                ridges: []
             },
             {
                 biome: "tropical",
                 pts: [
                     [6, 117], [1, 109], [-4, 115], [1, 118]
-                ]
+                ],
+                ridges: []
             },
-            // Australia
             {
                 biome: "desert",
                 pts: [
                     [-12, 130], [-15, 124], [-22, 114], [-32, 115], [-35, 138], [-38, 146],
                     [-26, 153], [-17, 146], [-11, 142]
+                ],
+                ridges: [
+                    [[-34, 148], [-25, 149], [-18, 145]]
                 ]
             }
         ];
@@ -1088,51 +1105,47 @@
             };
         }
 
-        // Thicker / bolder blue solar-panel satellites as requested
+        // Thicker / bolder blue solar-panel satellites
         function drawBlueSolarSatellite(pt, tilt) {
             ctx.save();
             ctx.translate(pt.x, pt.y);
             ctx.rotate(tilt + 0.55);
-            ctx.scale(1.38, 1.38);
+            ctx.scale(1.42, 1.42);
 
-            // Subtle blue solar glow
             const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, 18);
-            glow.addColorStop(0, 'rgba(59, 130, 246, 0.35)');
+            glow.addColorStop(0, 'rgba(59, 130, 246, 0.36)');
             glow.addColorStop(1, 'rgba(59, 130, 246, 0)');
             ctx.fillStyle = glow;
             ctx.beginPath();
             ctx.arc(0, 0, 18, 0, Math.PI * 2);
             ctx.fill();
 
-            // Thick blue solar wings with grid cells
-            const wingGrad = ctx.createLinearGradient(-15, -4.5, 15, 4.5);
-            wingGrad.addColorStop(0, '#1d4ed8');
+            const wingGrad = ctx.createLinearGradient(-15.5, -4.8, 15.5, 4.8);
+            wingGrad.addColorStop(0, '#1e40af');
             wingGrad.addColorStop(0.5, '#3b82f6');
-            wingGrad.addColorStop(1, '#2563eb');
+            wingGrad.addColorStop(1, '#1d4ed8');
 
-            [-15, 5.5].forEach(wx => {
+            [-15.5, 5.5].forEach(wx => {
                 ctx.fillStyle = wingGrad;
-                ctx.fillRect(wx, -4.5, 9.5, 9);
+                ctx.fillRect(wx, -4.8, 10, 9.6);
                 ctx.strokeStyle = '#bfdbfe';
-                ctx.lineWidth = 0.9;
-                ctx.strokeRect(wx, -4.5, 9.5, 9);
+                ctx.lineWidth = 0.95;
+                ctx.strokeRect(wx, -4.8, 10, 9.6);
 
-                // Solar cell grid lines
                 ctx.strokeStyle = 'rgba(219, 234, 254, 0.55)';
                 ctx.lineWidth = 0.55;
                 ctx.beginPath();
-                ctx.moveTo(wx + 3.2, -4.5); ctx.lineTo(wx + 3.2, 4.5);
-                ctx.moveTo(wx + 6.4, -4.5); ctx.lineTo(wx + 6.4, 4.5);
-                ctx.moveTo(wx, 0); ctx.lineTo(wx + 9.5, 0);
+                ctx.moveTo(wx + 3.3, -4.8); ctx.lineTo(wx + 3.3, 4.8);
+                ctx.moveTo(wx + 6.6, -4.8); ctx.lineTo(wx + 6.6, 4.8);
+                ctx.moveTo(wx, 0); ctx.lineTo(wx + 10, 0);
                 ctx.stroke();
             });
 
-            // Center spacecraft bus
             ctx.fillStyle = '#f1f5f9';
             ctx.strokeStyle = '#475569';
-            ctx.lineWidth = 0.9;
-            ctx.fillRect(-4.2, -5.2, 8.4, 10.4);
-            ctx.strokeRect(-4.2, -5.2, 8.4, 10.4);
+            ctx.lineWidth = 0.95;
+            ctx.fillRect(-4.2, -5.4, 8.4, 10.8);
+            ctx.strokeRect(-4.2, -5.4, 8.4, 10.8);
 
             ctx.restore();
         }
@@ -1235,25 +1248,48 @@
             ctx.restore();
         }
 
-        function getBiomeColors(biome) {
+        function getBiomeGradient(cx, cy, radius, biome) {
+            const g = ctx.createRadialGradient(
+                cx - radius * 0.25, cy - radius * 0.22, radius * 0.05,
+                cx + radius * 0.1, cy + radius * 0.1, radius * 0.95
+            );
             switch (biome) {
-                case "ice": return ["#f1f5f9", "#cbd5e1"];
-                case "desert": return ["#c29b61", "#9a7442"];
-                case "tropical": return ["#2d6a4f", "#1b4332"];
-                case "arid": return ["#7c8554", "#586f47"];
-                default: return ["#4a7c59", "#2f5d46"];
+                case "ice":
+                    g.addColorStop(0, '#f8fafc');
+                    g.addColorStop(1, '#cbd5e1');
+                    break;
+                case "desert":
+                    g.addColorStop(0, '#d4ae72');
+                    g.addColorStop(0.65, '#b68952');
+                    g.addColorStop(1, '#856238');
+                    break;
+                case "tropical":
+                    g.addColorStop(0, '#3d835c');
+                    g.addColorStop(0.7, '#275e42');
+                    g.addColorStop(1, '#183f2d');
+                    break;
+                case "arid":
+                    g.addColorStop(0, '#8d9360');
+                    g.addColorStop(0.55, '#59744d');
+                    g.addColorStop(1, '#39523b');
+                    break;
+                default:
+                    g.addColorStop(0, '#5a8a63');
+                    g.addColorStop(0.7, '#3b6a4b');
+                    g.addColorStop(1, '#244736');
             }
+            return g;
         }
 
         function drawGoogleEarthGlobe(cx, cy, radius, rotY, t) {
-            // Soft atmospheric halo around sphere (no hard artificial border line)
-            const atmo = ctx.createRadialGradient(cx, cy, radius * 0.90, cx, cy, radius * 1.18);
-            atmo.addColorStop(0, 'rgba(125, 211, 252, 0.28)');
-            atmo.addColorStop(0.55, 'rgba(56, 189, 248, 0.11)');
-            atmo.addColorStop(1, 'rgba(2, 6, 23, 0)');
-            ctx.fillStyle = atmo;
+            // Soft outer atmospheric scattering halo (no hard edge)
+            const outerAtmo = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.22);
+            outerAtmo.addColorStop(0, 'rgba(125, 211, 252, 0.34)');
+            outerAtmo.addColorStop(0.45, 'rgba(56, 189, 248, 0.14)');
+            outerAtmo.addColorStop(1, 'rgba(2, 6, 23, 0)');
+            ctx.fillStyle = outerAtmo;
             ctx.beginPath();
-            ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
+            ctx.arc(cx, cy, radius * 1.22, 0, Math.PI * 2);
             ctx.fill();
 
             // Outer orbital rings + satellite positions
@@ -1276,34 +1312,34 @@
                 satTargets.push({ pt: satPt, tilt: ring.tilt });
             });
 
-            // Clip inside sphere for Google Earth imagery
+            // Clip inside Earth sphere
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.clip();
 
-            // Deep satellite ocean bathymetry
+            // Google Earth deep ocean + sunlit basin gradient
             const oceanGrad = ctx.createRadialGradient(
-                cx - radius * 0.35, cy - radius * 0.35, radius * 0.05,
-                cx + radius * 0.2, cy + radius * 0.2, radius * 1.06
+                cx - radius * 0.38, cy - radius * 0.36, radius * 0.04,
+                cx + radius * 0.18, cy + radius * 0.18, radius * 1.05
             );
-            oceanGrad.addColorStop(0, '#2774a6');
-            oceanGrad.addColorStop(0.52, '#0f436b');
-            oceanGrad.addColorStop(0.88, '#07243d');
-            oceanGrad.addColorStop(1, '#031120');
+            oceanGrad.addColorStop(0, '#2e86bd');
+            oceanGrad.addColorStop(0.42, '#14537d');
+            oceanGrad.addColorStop(0.82, '#082945');
+            oceanGrad.addColorStop(1, '#031221');
             ctx.fillStyle = oceanGrad;
             ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
-            // Optional Earth.jpg imagery overlay for richer satellite detail
+            // Optional Earth.jpg satellite texture overlay
             if (earthReady) {
-                const shiftX = Math.sin(rotY) * (radius * 0.18);
+                const shiftX = Math.sin(rotY) * (radius * 0.16);
                 ctx.save();
-                ctx.globalAlpha = 0.28;
+                ctx.globalAlpha = 0.34;
                 ctx.drawImage(earthImg, cx - radius * 1.12 + shiftX, cy - radius * 1.12, radius * 2.24, radius * 2.24);
                 ctx.restore();
             }
 
-            // Continents with biome satellite coloring & crisp white borders
+            // Continents with biome terrain fill, shallow shelf glow, mountain relief & white borders
             continents.forEach(item => {
                 const projected = item.pts.map(([latD, lonD]) =>
                     projectSpherePoint(cx, cy, radius, deg2rad(latD), deg2rad(lonD), rotY)
@@ -1311,12 +1347,7 @@
 
                 const visiblePts = projected.filter(p => p.z > -0.15);
                 if (visiblePts.length >= 3) {
-                    const [c1, c2] = getBiomeColors(item.biome);
-                    const landGrad = ctx.createLinearGradient(cx, cy - radius, cx, cy + radius);
-                    landGrad.addColorStop(0, c1);
-                    landGrad.addColorStop(1, c2);
-
-                    ctx.fillStyle = landGrad;
+                    ctx.save();
                     ctx.beginPath();
                     let started = false;
                     for (let i = 0; i < projected.length; i++) {
@@ -1328,13 +1359,40 @@
                     }
                     if (started) {
                         ctx.closePath();
+                        // Shallow turquoise coastal shelf glow
+                        ctx.strokeStyle = 'rgba(103, 232, 249, 0.28)';
+                        ctx.lineWidth = 4.5;
+                        ctx.stroke();
+
+                        ctx.fillStyle = getBiomeGradient(cx, cy, radius, item.biome);
                         ctx.fill();
                     }
+                    ctx.restore();
                 }
 
-                // White country / coastal border line (matching Google Earth screenshot)
-                ctx.strokeStyle = 'rgba(241, 245, 249, 0.78)';
-                ctx.lineWidth = 1.2;
+                // Mountain / terrain relief lines
+                if (item.ridges && item.ridges.length > 0) {
+                    item.ridges.forEach(ridge => {
+                        ctx.beginPath();
+                        let rStarted = false;
+                        ridge.forEach(([latD, lonD]) => {
+                            const rp = projectSpherePoint(cx, cy, radius, deg2rad(latD), deg2rad(lonD), rotY);
+                            if (rp.z > 0.1) {
+                                if (!rStarted) { ctx.moveTo(rp.x, rp.y); rStarted = true; }
+                                else ctx.lineTo(rp.x, rp.y);
+                            } else {
+                                rStarted = false;
+                            }
+                        });
+                        ctx.strokeStyle = 'rgba(254, 249, 195, 0.24)';
+                        ctx.lineWidth = 1.4;
+                        ctx.stroke();
+                    });
+                }
+
+                // Crisp white country / coastal boundary stroke
+                ctx.strokeStyle = 'rgba(248, 250, 252, 0.82)';
+                ctx.lineWidth = 1.25;
                 ctx.beginPath();
                 let lineStarted = false;
                 for (let i = 0; i < projected.length; i++) {
@@ -1351,7 +1409,7 @@
 
             // Subtle graticule lines
             for (let latD = -60; latD <= 60; latD += 30) {
-                ctx.strokeStyle = 'rgba(224, 242, 254, 0.11)';
+                ctx.strokeStyle = 'rgba(224, 242, 254, 0.10)';
                 ctx.lineWidth = 0.75;
                 ctx.beginPath();
                 for (let j = 0; j <= 48; j++) {
@@ -1384,15 +1442,15 @@
                 }
             });
 
-            // Realistic 3D spherical lighting & soft atmospheric edge falloff (no hard outline)
+            // Soft 3D spherical lighting & atmospheric edge blend (no sharp line)
             const sphereShade = ctx.createRadialGradient(
-                cx - radius * 0.28, cy - radius * 0.28, radius * 0.48,
+                cx - radius * 0.30, cy - radius * 0.30, radius * 0.45,
                 cx, cy, radius
             );
-            sphereShade.addColorStop(0, 'rgba(255, 255, 255, 0.05)');
-            sphereShade.addColorStop(0.76, 'rgba(2, 6, 23, 0.10)');
-            sphereShade.addColorStop(0.94, 'rgba(56, 189, 248, 0.16)');
-            sphereShade.addColorStop(1, 'rgba(2, 6, 23, 0.88)');
+            sphereShade.addColorStop(0, 'rgba(255, 255, 255, 0.06)');
+            sphereShade.addColorStop(0.75, 'rgba(2, 6, 23, 0.08)');
+            sphereShade.addColorStop(0.92, 'rgba(125, 211, 252, 0.18)');
+            sphereShade.addColorStop(1, 'rgba(2, 6, 23, 0.92)');
             ctx.fillStyle = sphereShade;
             ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
@@ -1458,7 +1516,7 @@
             const t = (timeMs || 0) * 0.001;
             ctx.clearRect(0, 0, width, height);
 
-            const bgGrad = ctx.createRadialGradient(width * 0.28, height * 0.48, 30, width * 0.4, height * 0.5, Math.max(width, height));
+            const bgGrad = ctx.createRadialGradient(width * 0.72, height * 0.48, 30, width * 0.55, height * 0.5, Math.max(width, height));
             bgGrad.addColorStop(0, '#07172e');
             bgGrad.addColorStop(0.6, '#030a18');
             bgGrad.addColorStop(1, '#020617');
@@ -1473,9 +1531,9 @@
                 ctx.fill();
             });
 
-            // Globe positioned clearly on the left side on desktop
+            // Globe positioned on the right side on desktop
             const isMobile = width < 768;
-            const cx = isMobile ? width * 0.5 : width * 0.25;
+            const cx = isMobile ? width * 0.5 : width * 0.72;
             const cy = isMobile ? height * 0.46 : height * 0.50;
             const radius = isMobile
                 ? Math.min(width, height) * 0.34
