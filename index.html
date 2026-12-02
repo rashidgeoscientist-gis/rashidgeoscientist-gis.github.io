@@ -32,50 +32,7 @@
             position: relative;
         }
 
-        /* Moving Background Layer (Earth.jpg + Dark Contrast Overlay) */
-        #movingMapBg {
-            position: fixed;
-            top: -8%;
-            left: -8%;
-            width: 116vw;
-            height: 116vh;
-            background: url('Earth.jpg') center center / cover no-repeat;
-            z-index: -2;
-            pointer-events: none;
-            opacity: 0.34;
-            filter: saturate(0.75) contrast(1.05);
-            animation: driftMap 36s ease-in-out infinite alternate;
-            will-change: transform;
-        }
-
-        #movingMapOverlay {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, rgba(2, 6, 23, 0.58) 0%, rgba(2, 6, 23, 0.88) 100%);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        @keyframes driftMap {
-            0% {
-                transform: translate3d(-2%, -1.5%, 0) scale(1.04) rotate(-0.5deg);
-            }
-            50% {
-                transform: translate3d(1.5%, 1.5%, 0) scale(1.1) rotate(0.4deg);
-            }
-            100% {
-                transform: translate3d(2.5%, -1%, 0) scale(1.06) rotate(-0.3deg);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            #movingMapBg {
-                animation: none;
-                transform: none;
-            }
-        }
-
-        /* Animated Geospatial Canvas Background (LiDAR / GIS Grid & Nodes) */
+        /* Animated Remote Sensing + Earth.jpg Canvas Background */
         #geoCanvas {
             position: fixed;
             top: 0;
@@ -84,7 +41,7 @@
             height: 100vh;
             z-index: -1;
             pointer-events: none;
-            opacity: 0.55;
+            opacity: 0.85;
         }
 
         /* Navbar */
@@ -585,9 +542,7 @@
 </head>
 <body>
 
-    <!-- Moving Background Layer (Earth.jpg + Contrast Overlay + GIS Canvas) -->
-    <div id="movingMapBg" aria-hidden="true"></div>
-    <div id="movingMapOverlay" aria-hidden="true"></div>
+    <!-- Animated Geospatial & Remote Sensing Canvas Background (Earth.jpg + Moving Satellites & Orbits) -->
     <canvas id="geoCanvas"></canvas>
 
     <!-- Navigation -->
@@ -932,6 +887,12 @@
         let width, height;
         let particles = [];
 
+        // Load user's Earth.jpg into canvas for moving Remote Sensing globe backdrop
+        const earthBgImg = new Image();
+        let earthBgReady = false;
+        earthBgImg.onload = () => { earthBgReady = true; };
+        earthBgImg.src = 'Earth.jpg';
+
         function resize() {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
@@ -939,22 +900,97 @@
         window.addEventListener('resize', resize);
         resize();
 
-        for (let i = 0; i < 70; i++) {
+        for (let i = 0; i < 45; i++) {
             particles.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.4,
-                vy: (Math.random() - 0.5) * 0.4,
-                radius: Math.random() * 2 + 1
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                radius: Math.random() * 1.8 + 0.8
             });
         }
 
-        function drawGeoBackground() {
-            ctx.clearRect(0, 0, width, height);
-            ctx.strokeStyle = 'rgba(0, 242, 254, 0.12)';
-            ctx.lineWidth = 1;
+        function orbitPoint(cx, cy, rx, ry, tiltRad, angle) {
+            const lx = Math.cos(angle) * rx;
+            const ly = Math.sin(angle) * ry;
+            const cosT = Math.cos(tiltRad);
+            const sinT = Math.sin(tiltRad);
+            return {
+                x: cx + lx * cosT - ly * sinT,
+                y: cy + lx * sinT + ly * cosT
+            };
+        }
 
-            const gridSize = 60;
+        function drawTiltedOrbit(cx, cy, rx, ry, tiltRad, color, dash) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(tiltRad);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash(dash);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawSatellite(pt, angle, scale, accentColor, isPolar) {
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(angle);
+            ctx.scale(scale, scale);
+
+            // Soft glow around sensor
+            const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 26);
+            glow.addColorStop(0, accentColor.replace('0.9', '0.35'));
+            glow.addColorStop(1, 'rgba(0, 242, 254, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(0, 0, 26, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (isPolar) {
+                // Polar sensor body + antennas
+                ctx.fillStyle = '#cbd5e1';
+                ctx.strokeStyle = '#00f2fe';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.roundRect(-8, -7, 16, 14, 3);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.beginPath();
+                ctx.moveTo(-6, -7); ctx.lineTo(-14, -15);
+                ctx.moveTo(6, -7); ctx.lineTo(14, -15);
+                ctx.moveTo(0, 7); ctx.lineTo(0, 14);
+                ctx.stroke();
+            } else {
+                // Solar panel remote sensing satellite
+                ctx.fillStyle = 'rgba(30, 41, 59, 0.92)';
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 1.2;
+                ctx.fillRect(-24, -5, 16, 10);
+                ctx.strokeRect(-24, -5, 16, 10);
+                ctx.fillRect(8, -5, 16, 10);
+                ctx.strokeRect(8, -5, 16, 10);
+
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillRect(-7, -7, 14, 14);
+                ctx.strokeRect(-7, -7, 14, 14);
+            }
+
+            ctx.restore();
+        }
+
+        function drawGeoBackground(timeMs) {
+            const t = (timeMs || 0) * 0.001;
+            ctx.clearRect(0, 0, width, height);
+
+            // Subtle GIS coordinate grid
+            ctx.strokeStyle = 'rgba(0, 242, 254, 0.08)';
+            ctx.lineWidth = 1;
+            const gridSize = 64;
             for (let x = 0; x < width; x += gridSize) {
                 ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
             }
@@ -962,19 +998,111 @@
                 ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
             }
 
+            // Moving Earth.jpg backdrop in Remote Sensing style
+            const cx = width * 0.5 + Math.cos(t * 0.25) * (width * 0.03);
+            const cy = height * 0.5 + Math.sin(t * 0.2) * (height * 0.025);
+            const globeRadius = Math.min(width, height) * 0.24;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, globeRadius, 0, Math.PI * 2);
+            ctx.clip();
+
+            if (earthBgReady) {
+                // Slow pan & scale drift of Earth.jpg inside globe frame
+                const driftX = Math.sin(t * 0.35) * (globeRadius * 0.14);
+                const driftY = Math.cos(t * 0.28) * (globeRadius * 0.12);
+                const scale = 1.18 + Math.sin(t * 0.4) * 0.05;
+                const drawW = globeRadius * 2.2 * scale;
+                const drawH = globeRadius * 2.2 * scale;
+                ctx.globalAlpha = 0.42;
+                ctx.drawImage(earthBgImg, cx - drawW / 2 + driftX, cy - drawH / 2 + driftY, drawW, drawH);
+            } else {
+                const grad = ctx.createRadialGradient(cx - globeRadius * 0.3, cy - globeRadius * 0.3, 10, cx, cy, globeRadius);
+                grad.addColorStop(0, 'rgba(14, 165, 233, 0.28)');
+                grad.addColorStop(1, 'rgba(2, 6, 23, 0.65)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(cx - globeRadius, cy - globeRadius, globeRadius * 2, globeRadius * 2);
+            }
+
+            // Subtle dark tint over Earth.jpg for high text legibility
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.36)';
+            ctx.fillRect(cx - globeRadius, cy - globeRadius, globeRadius * 2, globeRadius * 2);
+            ctx.restore();
+
+            // Globe rim glow
+            ctx.strokeStyle = 'rgba(0, 242, 254, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(cx, cy, globeRadius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Remote Sensing Orbits around Earth.jpg
+            const polarTilt = -0.52;
+            const eqTilt = 0.24;
+            const polarRx = globeRadius * 1.48;
+            const polarRy = globeRadius * 0.56;
+            const eqRx = globeRadius * 1.68;
+            const eqRy = globeRadius * 0.46;
+
+            drawTiltedOrbit(cx, cy, polarRx, polarRy, polarTilt, 'rgba(226, 232, 240, 0.45)', [7, 7]);
+            drawTiltedOrbit(cx, cy, eqRx, eqRy, eqTilt, 'rgba(16, 185, 129, 0.45)', [6, 6]);
+
+            // Moving satellites along orbits
+            const polarAngle = t * 0.55;
+            const eqAngle = -t * 0.38 + 1.1;
+            const sat1 = orbitPoint(cx, cy, polarRx, polarRy, polarTilt, polarAngle);
+            const sat2 = orbitPoint(cx, cy, eqRx, eqRy, eqTilt, eqAngle);
+
+            // Animated sensing / radio signal rays toward Earth surface
+            const target1 = {
+                x: cx + Math.cos(polarAngle * 0.5) * (globeRadius * 0.45),
+                y: cy + Math.sin(polarAngle * 0.5) * (globeRadius * 0.45)
+            };
+            const target2 = {
+                x: cx + Math.cos(eqAngle) * (globeRadius * 0.52),
+                y: cy + Math.sin(eqAngle) * (globeRadius * 0.38)
+            };
+
+            ctx.save();
+            ctx.strokeStyle = 'rgba(0, 242, 254, 0.32)';
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([4, 6]);
+            ctx.lineDashOffset = -t * 28;
+            ctx.beginPath();
+            ctx.moveTo(sat1.x, sat1.y);
+            ctx.lineTo(target1.x, target1.y);
+            ctx.moveTo(sat2.x, sat2.y);
+            ctx.lineTo(target2.x, target2.y);
+            ctx.stroke();
+            ctx.restore();
+
+            // Moving signal pulse dot along ray 2
+            const pulseProg = (t * 0.65) % 1;
+            const px = sat2.x + (target2.x - sat2.x) * pulseProg;
+            const py = sat2.y + (target2.y - sat2.y) * pulseProg;
+            ctx.fillStyle = '#00f2fe';
+            ctx.beginPath();
+            ctx.arc(px, py, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            drawSatellite(sat1, polarAngle + Math.PI / 2, 0.9, 'rgba(0, 242, 254, 0.9)', true);
+            drawSatellite(sat2, eqTilt, 0.9, 'rgba(16, 185, 129, 0.9)', false);
+
+            // Subtle floating geospatial nodes
             particles.forEach((p, index) => {
                 p.x += p.vx; p.y += p.vy;
                 if (p.x < 0 || p.x > width) p.vx *= -1;
                 if (p.y < 0 || p.y > height) p.vy *= -1;
 
-                ctx.fillStyle = '#00f2fe';
+                ctx.fillStyle = 'rgba(0, 242, 254, 0.55)';
                 ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2); ctx.fill();
 
                 for (let j = index + 1; j < particles.length; j++) {
                     let p2 = particles[j];
                     let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (dist < 120) {
-                        ctx.strokeStyle = `rgba(0, 242, 254, ${0.25 * (1 - dist / 120)})`;
+                    if (dist < 105) {
+                        ctx.strokeStyle = `rgba(0, 242, 254, ${0.14 * (1 - dist / 105)})`;
                         ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
                     }
                 }
@@ -982,7 +1110,7 @@
 
             requestAnimationFrame(drawGeoBackground);
         }
-        drawGeoBackground();
+        requestAnimationFrame(drawGeoBackground);
 
         const projectData = {
             p1: {
