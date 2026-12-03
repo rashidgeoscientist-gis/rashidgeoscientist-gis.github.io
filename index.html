@@ -117,7 +117,8 @@
         }
         .profile-photo-frame {
             width: 100%;
-            aspect-ratio: 4 / 4.2;
+            aspect-ratio: 3 / 3.95;
+            min-height: 360px;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(0, 242, 254, 0.35);
@@ -132,6 +133,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center 14%;
             display: block;
         }
         .profile-fallback {
@@ -282,12 +284,13 @@
             background: var(--bg-panel);
             backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
-            max-width: 1240px;
+            max-width: 1060px;
+            width: calc(100% - 32px);
             margin: 16px auto 0;
             border-radius: 16px;
             padding: 20px 24px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
             gap: 20px;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
             text-align: center;
@@ -316,18 +319,24 @@
         .section-header {
             text-align: center;
             margin-bottom: 42px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
         .section-title {
             font-size: 2.1rem;
             color: #fff;
             font-weight: 800;
             letter-spacing: -0.3px;
+            text-align: center;
         }
         .section-subtitle {
             color: var(--text-muted);
-            max-width: 740px;
+            max-width: 720px;
+            width: 100%;
             margin: 10px auto 0;
             font-size: 1rem;
+            text-align: center;
         }
         .section-title::after {
             content: '';
@@ -761,7 +770,7 @@
             <div class="hero-subtitle">Geoscientist • GIS & Remote Sensing Specialist • 10+ Years Experience</div>
 
             <p class="hero-summary">
-                Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and consultancy in satellite-based mineral identification, terrain modelling, and spatial decision support.
+                Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
             </p>
 
             <div class="hero-btns">
