@@ -449,7 +449,7 @@
             letter-spacing: 0.5px;
         }
 
-        /* Modal Popup (Redesigned View-Only Inspection Card) */
+        /* Modal Popup */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -618,7 +618,7 @@
         .detail-box h4 { font-size: 0.8rem; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; font-weight: 800; letter-spacing: 0.6px; }
         .detail-box p { font-size: 0.9rem; color: #e2e8f0; }
 
-        /* View-Only Files Index Card inside Modal */
+        /* Clickable File Buttons + Inspector Panel */
         .view-files-card {
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid var(--border-subtle);
@@ -640,13 +640,52 @@
             gap: 8px;
         }
         .view-file-chip {
-            background: rgba(2, 6, 23, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.24);
+            background: rgba(2, 6, 23, 0.88);
+            border: 1px solid rgba(0, 242, 254, 0.32);
             color: #e2e8f0;
-            padding: 6px 12px;
+            padding: 7px 13px;
             border-radius: 8px;
             font-size: 0.78rem;
-            font-weight: 600;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .view-file-chip:hover, .view-file-chip.active {
+            background: rgba(0, 242, 254, 0.16);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        .file-inspector-panel {
+            display: none;
+            margin-top: 12px;
+            background: rgba(2, 6, 23, 0.92);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .file-inspector-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--accent-secondary);
+            margin-bottom: 4px;
+        }
+        .file-inspector-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .file-inspector-preview {
+            max-height: 180px;
+            overflow: auto;
+            background: #020617;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: Consolas, monospace;
+            font-size: 0.78rem;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            display: none;
         }
 
         .videos-grid {
@@ -848,11 +887,11 @@
         <div class="stat-item"><h3>MPhil</h3><p>GIS & Remote Sensing</p></div>
     </div>
 
-    <!-- Deliverables & Projects Section (Ordered: 15, 14, 13, 12, 10, 7, then remaining) -->
+    <!-- Deliverables & Projects Section -->
     <section id="projects">
         <div class="section-header">
             <h2 class="section-title">Interactive Geological & Geospatial Project Gallery</h2>
-            <p class="section-subtitle">Inspect geological & geospatial deliverables in view-only mode with multi-map switching, file index preview, and zoom inspection (37+ successful global projects).</p>
+            <p class="section-subtitle">Inspect geological & geospatial deliverables in view-only mode with multi-map switching, clickable file inspection, and zoom inspection (37+ successful global projects).</p>
         </div>
 
         <div class="filter-buttons">
@@ -864,7 +903,7 @@
         </div>
 
         <div class="projects-grid">
-            <!-- 1st (Formerly Card 15) -->
+            <!-- 1st -->
             <div class="project-card" data-category="infra" onclick="openModal('p15')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('RUDA_IRRIGATION.jpg') center/cover no-repeat;">
                     <span class="project-loc">Cholistan, RUDA & CBD Punjab</span>
@@ -876,7 +915,7 @@
                 </div>
             </div>
 
-            <!-- 2nd (Formerly Card 14) -->
+            <!-- 2nd -->
             <div class="project-card" data-category="infra" onclick="openModal('p14')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Existing Settlements Map.jpg') center/cover no-repeat;">
                     <span class="project-loc">Ravi Riverfront Urban Development (RUDA)</span>
@@ -888,7 +927,7 @@
                 </div>
             </div>
 
-            <!-- 3rd (Formerly Card 13) -->
+            <!-- 3rd -->
             <div class="project-card" data-category="rs" onclick="openModal('p13')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Site_Suitablility_Indonesia.jpg') center/cover no-repeat;">
                     <span class="project-loc">Malaysia, Thailand & Indonesia</span>
@@ -900,7 +939,7 @@
                 </div>
             </div>
 
-            <!-- 4th (Formerly Card 12) -->
+            <!-- 4th -->
             <div class="project-card" data-category="mineral" onclick="openModal('p12')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Granite_1.png') center/cover no-repeat;">
                     <span class="project-loc">Brazil | Resource Assessment</span>
@@ -912,7 +951,7 @@
                 </div>
             </div>
 
-            <!-- 5th (Formerly Card 10) -->
+            <!-- 5th -->
             <div class="project-card" data-category="mineral" onclick="openModal('p10')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Band Ratios_Alteration.jpg') center/cover no-repeat;">
                     <span class="project-loc">Sharmarke & Stedsmarkering Uten Navn (27.06 km²)</span>
@@ -924,7 +963,7 @@
                 </div>
             </div>
 
-            <!-- 6th (Formerly Card 7) -->
+            <!-- 6th -->
             <div class="project-card" data-category="terrain" onclick="openModal('p7')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('1860_map of Newport.jpg') center/cover no-repeat;">
                     <span class="project-loc">Newport, Rhode Island (USA)</span>
@@ -936,7 +975,7 @@
                 </div>
             </div>
 
-            <!-- 7th (Formerly Card 1) -->
+            <!-- 7th -->
             <div class="project-card" data-category="mineral" onclick="openModal('p1')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Tube_Well_Img.jpg') center/cover no-repeat;">
                     <span class="project-loc">Syria, Aleppo Governorate, Al-Bab</span>
@@ -948,7 +987,7 @@
                 </div>
             </div>
 
-            <!-- 8th (Formerly Card 2) -->
+            <!-- 8th -->
             <div class="project-card" data-category="terrain" onclick="openModal('p2')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Geographical Map with Image.jpg') center/cover no-repeat;">
                     <span class="project-loc">Site & Regional Survey Area</span>
@@ -960,7 +999,7 @@
                 </div>
             </div>
 
-            <!-- 9th (Formerly Card 3) -->
+            <!-- 9th -->
             <div class="project-card" data-category="infra" onclick="openModal('p3')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Gephi 1.jpg') center/cover no-repeat;">
                     <span class="project-loc">Environmental Risk Modeling</span>
@@ -972,7 +1011,7 @@
                 </div>
             </div>
 
-            <!-- 10th (Formerly Card 4) -->
+            <!-- 10th -->
             <div class="project-card" data-category="mineral" onclick="openModal('p4')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Enmap%20box.jpg') center/cover no-repeat;">
                     <span class="project-loc">EnMAP-Box | Hyperspectral Mineral GIS</span>
@@ -984,7 +1023,7 @@
                 </div>
             </div>
 
-            <!-- 11th (Formerly Card 5) -->
+            <!-- 11th -->
             <div class="project-card" data-category="infra" onclick="openModal('p5')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Blog Post.jpeg') center/cover no-repeat;">
                     <span class="project-loc">Technical Peer Evaluation & Omdena</span>
@@ -996,7 +1035,7 @@
                 </div>
             </div>
 
-            <!-- 12th (Formerly Card 6) -->
+            <!-- 12th -->
             <div class="project-card" data-category="rs" onclick="openModal('p6')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Hail Events Location.jpg') center/cover no-repeat;">
                     <span class="project-loc">New Mexico, USA | Remote Sensing & Climate</span>
@@ -1008,7 +1047,7 @@
                 </div>
             </div>
 
-            <!-- 13th (Formerly Card 8) -->
+            <!-- 13th -->
             <div class="project-card" data-category="mineral" onclick="openModal('p8')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Central African Republic.jpg') center/cover no-repeat;">
                     <span class="project-loc">Central African Republic | Gold Placer & Mineral GIS</span>
@@ -1020,7 +1059,7 @@
                 </div>
             </div>
 
-            <!-- 14th (Formerly Card 9) -->
+            <!-- 14th -->
             <div class="project-card" data-category="mineral" onclick="openModal('p9')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Earth.jpeg') center/cover no-repeat;">
                     <span class="project-loc">Online Training | Fiverr • 3 Visuals</span>
@@ -1032,7 +1071,7 @@
                 </div>
             </div>
 
-            <!-- 15th (Formerly Card 11) -->
+            <!-- 15th -->
             <div class="project-card" data-category="rs" onclick="openModal('p11')">
                 <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Snow%20Cover.jpeg') center/cover no-repeat;">
                     <span class="project-loc">British Columbia, Canada (~1000 km²)</span>
@@ -1101,10 +1140,10 @@
     </section>
 
     <footer>
-        <p>© 2026 Rashid Menhas | Geologist & GIS/Remote Sensing Specialist • View-Only Portfolio Showcase</p>
+        <p>© 2026 Rashid Menhas | Geologist & GIS/Remote Sensing Specialist • Interactive Portfolio Inspection</p>
     </footer>
 
-    <!-- Interactive View-Only Modal Card Popup -->
+    <!-- Interactive Modal Card Popup -->
     <div class="modal-overlay" id="projectModal" onclick="closeModalOnBg(event)">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal()">×</button>
@@ -1113,7 +1152,7 @@
                 <h3 class="modal-title" id="mTitle">Project Title</h3>
                 <div class="modal-meta-row">
                     <div class="modal-meta" id="mMeta">Location & Category</div>
-                    <span class="view-only-pill">View-Only Inspection</span>
+                    <span class="view-only-pill">Interactive Inspection</span>
                 </div>
             </div>
 
@@ -1146,8 +1185,13 @@
             </div>
 
             <div class="view-files-card" id="mFilesCard" style="display:none;">
-                <h4>Included Project Files & Layers (View Only)</h4>
+                <h4>Included Project Files & Layers (Click to Inspect)</h4>
                 <div class="view-files-list" id="mFilesList"></div>
+                <div class="file-inspector-panel" id="mFileInspector">
+                    <div class="file-inspector-title" id="mFileInspTitle"></div>
+                    <div class="file-inspector-meta" id="mFileInspMeta"></div>
+                    <pre class="file-inspector-preview" id="mFileInspPreview"></pre>
+                </div>
             </div>
         </div>
     </div>
@@ -1177,7 +1221,6 @@
         const ctx = canvas.getContext('2d');
         let width, height;
 
-        // Offscreen raster texture buffer (supports earth.jpg, Earth.jpg, Earth.jpeg + fallback)
         const texCanvas = document.createElement('canvas');
         const texCtx = texCanvas.getContext('2d');
         const TEX_W = 512;
@@ -1640,7 +1683,7 @@
                     { label: "RUDA Amended Elevation", src: "RUDA Amended Master Plan_Elevation.jpg" }
                 ],
                 scope: "RUDA master plan elevation, irrigation, packages & channels, CBD topographic survey, crop mapping, aquatic system degradation, erosion & accretion, and forest change detection.",
-                formats: "View-Only Thematic Map Atlases, Elevation & Hydrological Overlays."
+                formats: "Thematic Map Atlases, Elevation & Hydrological Overlays."
             },
             p14: {
                 title: "Ravi Riverfront Urban Development (RUDA) Master Plan Maps",
@@ -1667,7 +1710,7 @@
                     { label: "22. Proposed Hydraulic Profile Map", src: "22. Proposed Hydraulic Profile Map.jpg" }
                 ],
                 scope: "Master plan cartography including existing settlements, regional & detailed surface geology, regional soil, slope, seismic zoning, general geographical map, proposed phases, zoning map, cities map, sectors, primary & secondary roads, transit service, drainage network, wet weather channel, WWTP location, land use plan, and hydraulic profile.",
-                formats: "View-Only Master Plan Map Series, Land Use & Engineering Zoning Visuals."
+                formats: "Master Plan Map Series, Land Use & Engineering Zoning Visuals."
             },
             p13: {
                 title: "Agro-Climatic Biofuel Crop Suitability (Jatropha & Pongamia)",
@@ -1692,7 +1735,7 @@
                     { label: "West Malaysia Site", src: "West_Malaysia_site.jpg" }
                 ],
                 scope: "Evaluated topsoil for farming, rainy/dry seasons, and existing/potential biofuel crop plantations (Jatropha, Pongamia) across SE Asia.",
-                formats: "View-Only Suitability Maps, Soil EC, Texture & LULC Visuals."
+                formats: "Suitability Maps, Soil EC, Texture & LULC Visuals."
             },
             p12: {
                 title: "Natural Resource Identification (Granite, Marble, Quartzite)",
@@ -1706,9 +1749,13 @@
                     { label: "Quartzite", src: "Quartzite.png" },
                     { label: "Elevation", src: "Elevation.png" }
                 ],
-                files: ["Granite.kmz", "Marble.kmz", "Quartzite.kmz"],
+                files: [
+                    { name: "Granite.kmz", type: "Google Earth KMZ Layer", note: "Spatial occurrence layer for Granite prospects in Brazil." },
+                    { name: "Marble.kmz", type: "Google Earth KMZ Layer", note: "Spatial occurrence layer for Marble prospects in Brazil." },
+                    { name: "Quartzite.kmz", type: "Google Earth KMZ Layer", note: "Spatial occurrence layer for Quartzite prospects in Brazil." }
+                ],
                 scope: "Remote sensing, elevation, and spatial resource assessment for identifying Granite, Marble, and Quartzite occurrences across Brazil with PNG maps and KMZ layers.",
-                formats: "PNG Maps, KMZ Spatial Layers (View Only)."
+                formats: "PNG Maps, KMZ Spatial Layers."
             },
             p10: {
                 title: "Hydrothermal Alteration & Mineral Identification",
@@ -1733,15 +1780,15 @@
                     { label: "Sentinel-2 Mineralogical Interpretation", src: "Sentinel-2 Mineralogical Interpretation.jpg" }
                 ],
                 files: [
-                    "Project Report.pdf",
-                    "Copper.kmz",
-                    "Different_Minerals.kmz",
-                    "Gold_Deposits.kmz",
-                    "Important lithology.kmz",
-                    "Project_Boundary.kmz"
+                    { name: "Project Report.pdf", type: "PDF Report", note: "Complete mineral exploration & hydrothermal alteration technical report for the 27.06 km² AOI." },
+                    { name: "Copper.kmz", type: "Google Earth KMZ Layer", note: "Copper target zones and spectral anomalies." },
+                    { name: "Different_Minerals.kmz", type: "Google Earth KMZ Layer", note: "Multi-mineral interpretation polygons and points." },
+                    { name: "Gold_Deposits.kmz", type: "Google Earth KMZ Layer", note: "Gold prospectivity and band-ratio anomaly zones." },
+                    { name: "Important lithology.kmz", type: "Google Earth KMZ Layer", note: "Key lithological units and structural context." },
+                    { name: "Project_Boundary.kmz", type: "Google Earth KMZ Layer", note: "27.06 km² Area of Interest boundary." }
                 ],
                 scope: "Conducted remote sensing and GIS-based hydrothermal alteration, mineral exploration, and lithological mapping (band ratios, PCA, Landsat-8 & Sentinel-2 composites, Li pegmatites, gold/copper/lepidolite/spodumene targets, DEM, and geology) for the 27.06 km² AOI, complete with KMZ layers and project report.",
-                formats: "Thematic Maps (.JPG / .PNG), KMZ Layers, Technical Report (.PDF) — View Only."
+                formats: "Thematic Maps (.JPG / .PNG), KMZ Layers, Technical Report (.PDF)."
             },
             p7: {
                 title: "Historic Waterfront Map Georeferencing",
@@ -1764,27 +1811,29 @@
                     { label: "AutoCAD Guidance (.mov)", src: "AutoCad guidance.mov" }
                 ],
                 files: [
-                    "Georef_1850.kmz",
-                    "Georef_1860.kmz",
-                    "Georef_1876.kmz",
-                    "Georef_1883.kmz",
-                    "Georef_1893.kmz",
-                    "Georef_1907.kmz",
-                    "Georef_1921.kmz",
-                    "New Microsoft PowerPoint Presentation.pptx",
-                    "ECW Files.zip"
+                    { name: "Georef_1850.kmz", type: "Georeferenced KMZ", note: "1850 historic Newport map aligned in Google Earth." },
+                    { name: "Georef_1860.kmz", type: "Georeferenced KMZ", note: "1860 historic Newport map aligned in Google Earth." },
+                    { name: "Georef_1876.kmz", type: "Georeferenced KMZ", note: "1876 historic Newport map aligned in Google Earth." },
+                    { name: "Georef_1883.kmz", type: "Georeferenced KMZ", note: "1883 historic Newport map aligned in Google Earth." },
+                    { name: "Georef_1893.kmz", type: "Georeferenced KMZ", note: "1893 historic Newport map aligned in Google Earth." },
+                    { name: "Georef_1907.kmz", type: "Georeferenced KMZ", note: "1907 historic Newport map aligned in Google Earth." },
+                    { name: "Georef_1921.kmz", type: "Georeferenced KMZ", note: "1921 historic Newport map aligned in Google Earth." },
+                    { name: "New Microsoft PowerPoint Presentation.pptx", type: "PowerPoint Deck", note: "Chronological waterfront & shipyard change comparison deck." },
+                    { name: "ECW Files.zip", type: "ECW Raster Archive", note: "Compressed georeferenced ECW imagery package." }
                 ],
                 scope: "Georeferenced historic maps of Newport (1850–1950) to trace chronological waterfront and shipyard development, supported by KMZ layers, ECW files, PPTX presentation, plus KML image overlay and AutoCAD guidance walkthrough videos.",
-                formats: "Historical Maps (.JPG / .PNG), KMZ Layers, ECW Archive, PPTX, Videos (.MOV) — View Only."
+                formats: "Historical Maps (.JPG / .PNG), KMZ Layers, ECW Archive, PPTX, Videos (.MOV)."
             },
             p1: {
                 title: "Comprehensive Exploration Analysis & Groundwater Potential",
                 meta: "Syria, Aleppo Governorate, Al-Bab | Mineral & Groundwater",
                 img: "Tube_Well_Img.jpg",
                 maps: [{ label: "Tube Well Map", src: "Tube_Well_Img.jpg" }],
-                files: ["Syria, Aleppo Governorate, Al-Bab.zip"],
+                files: [
+                    { name: "Syria, Aleppo Governorate, Al-Bab.zip", type: "GIS Project Archive", note: "QGIS project files, spatial layers, and groundwater prospectivity outputs for Al-Bab." }
+                ],
                 scope: "Multi-source spatial analysis, groundwater potential mapping, geological structure inference, and identification of recommended drilling points.",
-                formats: "QGIS Projects, GeoTIFF, Shapefiles, Technical Report — View Only."
+                formats: "QGIS Projects, GeoTIFF, Shapefiles, Technical Report."
             },
             p2: {
                 title: "Boundary Georeferencing & Multi-Radius Contours",
@@ -1794,9 +1843,11 @@
                     { label: "Geographical Map with Image", src: "Geographical Map with Image.jpg" },
                     { label: "Geographical Map", src: "Geographical Map.jpg" }
                 ],
-                files: ["Deliverable.zip"],
+                files: [
+                    { name: "Deliverable.zip", type: "QGIS Deliverable Package", note: "1m site contours, 5m regional contours (7–10km), and 20km georeferenced aerial features." }
+                ],
                 scope: "1-meter contour generation within site, 5m contour on 7-10km radius, 20km radius georeferenced aerials, buildings, rivers & lakes on QGIS packaged files (.qgz).",
-                formats: "QGIS Packaged Files (.qgz), Vector Contours, Orthomosaics — View Only."
+                formats: "QGIS Packaged Files (.qgz), Vector Contours, Orthomosaics."
             },
             p3: {
                 title: "Research Paper on Environmental Risk Using Gephi",
@@ -1807,27 +1858,34 @@
                     { label: "Gephi 2", src: "Gephi 2.jpeg" },
                     { label: "Gephi 3", src: "Gephi 3.jpg" }
                 ],
-                files: ["Ghepi.zip"],
+                files: [
+                    { name: "Ghepi.zip", type: "Gephi Network Package", note: "Graph network files and environmental risk relationship models." }
+                ],
                 scope: "Conducted spatial-relational network analysis and graph modeling of environmental risk factors using Gephi software.",
-                formats: "Gephi Graph Models, Analytical Research Paper — View Only."
+                formats: "Gephi Graph Models, Analytical Research Paper."
             },
             p4: {
                 title: "EnMAP-Box Hyperspectral Data Workflows & Mineral Mapping",
                 meta: "Hyperspectral Remote Sensing | Mineral Exploration",
                 img: "Enmap box.jpg",
                 maps: [{ label: "EnMAP-Box Mineral Map (Enmap box.jpg)", src: "Enmap box.jpg" }],
-                files: ["Report.pdf"],
+                files: [
+                    { name: "Report.pdf", type: "Technical Report", note: "Hyperspectral preprocessing, spectral library matching, and classification workflow report." }
+                ],
                 scope: "EnMAP-Box and hyperspectral data workflows supporting the full process, including data preprocessing, mineral mapping using spectral libraries and spectral matching techniques, and pixel-based classification.",
-                formats: "EnMAP-Box Map (.JPG), Technical Report (.PDF), Spectral Signatures — View Only."
+                formats: "EnMAP-Box Map (.JPG), Technical Report (.PDF), Spectral Signatures."
             },
             p5: {
                 title: "Manuscript Assessment & Technical Evaluation",
                 meta: "Peer Review & Omdena | Technical Writing",
                 img: "Blog Post.jpeg",
                 maps: [{ label: "Blog Post", src: "Blog Post.jpeg" }],
-                files: ["Introduction.docx", "Omdena_01_D.docx"],
+                files: [
+                    { name: "Introduction.docx", type: "Word Document", note: "Reviewed and refined manuscript introduction section." },
+                    { name: "Omdena_01_D.docx", type: "Word Document", note: "Omdena technical documentation and analytical review." }
+                ],
                 scope: "Assessed manuscript and blog post for factual and conceptual accuracy, argument coherence, introduction draft, and Omdena project documentation.",
-                formats: "Blog Post Visual (.JPEG), Word Documents (.DOCX) — View Only."
+                formats: "Blog Post Visual (.JPEG), Word Documents (.DOCX)."
             },
             p6: {
                 title: "6-Year Spatiotemporal Hail Weather Analysis",
@@ -1845,9 +1903,11 @@
                     { label: "Yearly Spatial Distribution (Hail)", src: "Yearly Spatial Distribution of Hail Events of New Mexico.jpg" },
                     { label: "Graph", src: "Graph.jpeg" }
                 ],
-                files: ["Strom Data.csv"],
+                files: [
+                    { name: "Strom Data.csv", type: "Tabular Dataset (.CSV)", note: "6-year severe storm, hail, and high-wind records for New Mexico.", previewable: true }
+                ],
                 scope: "6-year spatiotemporal and trend analysis of hail and high-wind severe weather events across New Mexico, including event distribution maps, yearly spatial patterns, magnitude-based trends, statistical graphs, Kernel Density Estimation (KDE) hotspots, and storm dataset.",
-                formats: "Thematic Maps (.JPG / .JPEG), Storm Dataset (Strom Data.csv) — View Only."
+                formats: "Thematic Maps (.JPG / .JPEG), Storm Dataset (Strom Data.csv)."
             },
             p8: {
                 title: "Gold Placer Searching Points & Regional Mapping",
@@ -1858,9 +1918,12 @@
                     { label: "Central African Republic (PNG)", src: "Central African Republic.png" },
                     { label: "Central African Republic AOI", src: "Central African Republic_Ao.jpg" }
                 ],
-                files: ["GOLD Placer_Deep searching Points.kmz", "GOLD Placer_Points.kmz"],
+                files: [
+                    { name: "GOLD Placer_Deep searching Points.kmz", type: "Google Earth KMZ Layer", note: "Deep gold placer search locations in Central African Republic." },
+                    { name: "GOLD Placer_Points.kmz", type: "Google Earth KMZ Layer", note: "Primary gold placer prospecting points layer." }
+                ],
                 scope: "Geospatial and mineral exploration mapping for Central African Republic including regional and area-of-interest (AOI) maps along with Google Earth KMZ layers for gold placer points and deep searching targets.",
-                formats: "Thematic Maps (.JPG / .PNG), Google Earth Layers (.KMZ) — View Only."
+                formats: "Thematic Maps (.JPG / .PNG), Google Earth Layers (.KMZ)."
             },
             p9: {
                 title: "Remote Sensing & Mineral Exploration – Online Training",
@@ -1872,20 +1935,22 @@
                     { label: "RS (RS.jpeg)", src: "RS.jpeg" }
                 ],
                 files: [
-                    "Chapter01_IntroGIS.pptx",
-                    "Electromagnetic Radiation_DataModels_Introduction.pptx"
+                    { name: "Chapter01_IntroGIS.pptx", type: "Presentation Deck", note: "Module 1 presentation covering GIS fundamentals and spatial data structures." },
+                    { name: "Electromagnetic Radiation_DataModels_Introduction.pptx", type: "Presentation Deck", note: "Remote sensing EMR principles, spectral behavior, and data models deck." }
                 ],
                 scope: "Designed and delivered a comprehensive online training course, including structured PowerPoint presentations (Chapter01_IntroGIS.pptx and Electromagnetic Radiation_DataModels_Introduction.pptx), instructional materials, and practical guidance on remote sensing fundamentals, satellite image preprocessing, band ratios, PCA, Crosta technique, and spectral analysis using ArcGIS, QGIS, and ENVI.",
-                formats: "Visuals (.JPEG), PowerPoint Presentations (.PPTX), Instructional Guides — View Only."
+                formats: "Visuals (.JPEG), PowerPoint Presentations (.PPTX), Instructional Guides."
             },
             p11: {
                 title: "Google Earth Engine: Snow Cover & Hydrology",
                 meta: "British Columbia, Canada (~1000 km²) | GEE",
                 img: "Snow Cover.jpeg",
                 maps: [{ label: "Snow Cover Map (Snow Cover.jpeg)", src: "Snow Cover.jpeg" }],
-                files: ["Snow_Cover_GEECODE.txt"],
+                files: [
+                    { name: "Snow_Cover_GEECODE.txt", type: "GEE Script (.TXT)", note: "Google Earth Engine script using MOD10A1, CHIRPS, MODIS NDVI, and SRTM (2015–2020).", previewable: true }
+                ],
                 scope: "Executed GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).",
-                formats: "Snow Cover Map (.JPEG), GEE Script (.TXT), GeoTIFFs, Hydrographs — View Only."
+                formats: "Snow Cover Map (.JPEG), GEE Script (.TXT), GeoTIFFs, Hydrographs."
             }
         };
 
@@ -1912,6 +1977,35 @@
             document.querySelectorAll('.map-tab-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
             resetZoom();
+        }
+
+        function inspectFileItem(fileObj, btnEl) {
+            document.querySelectorAll('.view-file-chip').forEach(c => c.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+
+            const panel = document.getElementById('mFileInspector');
+            const titleEl = document.getElementById('mFileInspTitle');
+            const metaEl = document.getElementById('mFileInspMeta');
+            const prevEl = document.getElementById('mFileInspPreview');
+
+            panel.style.display = 'block';
+            titleEl.innerText = fileObj.name + ' (' + fileObj.type + ')';
+            metaEl.innerText = fileObj.note;
+            prevEl.style.display = 'none';
+            prevEl.innerText = '';
+
+            if (fileObj.previewable) {
+                fetch(encodeURI(fileObj.name))
+                    .then(r => r.ok ? r.text() : Promise.reject())
+                    .then(txt => {
+                        prevEl.style.display = 'block';
+                        prevEl.innerText = txt.slice(0, 1500) + (txt.length > 1500 ? '\n... (preview truncated)' : '');
+                    })
+                    .catch(() => {
+                        prevEl.style.display = 'block';
+                        prevEl.innerText = 'Local/server file preview unavailable when opened directly from disk; file is listed in deliverable inventory.';
+                    });
+            }
         }
 
         function openModal(id) {
@@ -1960,13 +2054,21 @@
 
             const filesCard = document.getElementById('mFilesCard');
             const filesList = document.getElementById('mFilesList');
+            const inspector = document.getElementById('mFileInspector');
             filesList.innerHTML = '';
+            inspector.style.display = 'none';
+
             if (p.files && p.files.length > 0) {
-                p.files.forEach(fileName => {
-                    const chip = document.createElement('span');
-                    chip.className = 'view-file-chip';
-                    chip.innerText = fileName;
-                    filesList.appendChild(chip);
+                p.files.forEach((fileObj, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'view-file-chip';
+                    btn.innerText = fileObj.name;
+                    btn.onclick = () => inspectFileItem(fileObj, btn);
+                    filesList.appendChild(btn);
+                    if (idx === 0) {
+                        inspectFileItem(fileObj, btn);
+                    }
                 });
                 filesCard.style.display = 'block';
             } else {
