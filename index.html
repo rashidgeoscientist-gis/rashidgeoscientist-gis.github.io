@@ -49,7 +49,7 @@
             background: rgba(2, 6, 23, 0.88);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 0.95rem 6%;
+            padding: 0.95rem 24px 0.95rem 16px;
             position: sticky;
             top: 0;
             z-index: 900;
@@ -93,30 +93,32 @@
             color: var(--accent);
         }
 
-        /* Hero / Executive Split Layout */
+        /* Hero / Full-Left Sidebar + Compact Hero Content */
         header {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 64px 6% 42px;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 36px 24px 36px 16px;
             display: grid;
-            grid-template-columns: 340px 1fr;
-            gap: 36px;
+            grid-template-columns: 315px minmax(300px, 540px) 1fr;
+            gap: 28px;
             align-items: start;
         }
 
-        /* Left Column: Profile Picture + Vertical Competencies */
+        /* Left Column: Profile Picture + Vertical Competencies (Full Left) */
         .left-sidebar-card {
             background: var(--bg-panel);
             backdrop-filter: blur(14px);
             border: 1px solid var(--border-glow);
-            border-radius: 18px;
-            padding: 22px;
+            border-radius: 16px;
+            padding: 18px;
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            width: 100%;
         }
         .profile-photo-frame {
             width: 100%;
-            aspect-ratio: 4 / 4.3;
-            border-radius: 14px;
+            aspect-ratio: 4 / 4.2;
+            border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(0, 242, 254, 0.35);
             background: linear-gradient(145deg, rgba(14, 116, 144, 0.28), rgba(15, 23, 42, 0.95));
@@ -124,7 +126,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .profile-photo-frame img {
             width: 100%;
@@ -138,123 +140,125 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 18px;
+            padding: 16px;
             color: var(--text-muted);
-            font-size: 0.84rem;
+            font-size: 0.82rem;
         }
         .profile-fallback strong {
             color: var(--accent);
-            font-size: 1rem;
+            font-size: 0.98rem;
             margin-bottom: 6px;
         }
         .profile-identity {
-            padding-bottom: 14px;
-            margin-bottom: 16px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
             border-bottom: 1px solid var(--border-subtle);
         }
         .profile-identity h2 {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: #fff;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
         .profile-identity p {
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             color: var(--accent-secondary);
             font-weight: 600;
         }
 
         .vertical-comp-heading {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 800;
             letter-spacing: 1.2px;
             text-transform: uppercase;
             color: var(--accent);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .vertical-competencies {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
         }
         .vertical-competencies li {
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 600;
             color: #e2e8f0;
             background: rgba(15, 23, 42, 0.78);
             border: 1px solid rgba(148, 163, 184, 0.16);
             border-left: 3px solid var(--accent-secondary);
-            padding: 8px 11px;
-            border-radius: 8px;
-            line-height: 1.38;
+            padding: 7px 10px;
+            border-radius: 7px;
+            line-height: 1.35;
         }
 
-        /* Right / Main Hero Content */
+        /* Compact Hero Content Column (Reduced Width) */
         .hero-main {
-            padding-top: 8px;
+            padding-top: 6px;
             text-align: left;
+            max-width: 540px;
+            width: 100%;
         }
         .badge-hero {
             display: inline-block;
             background: rgba(0, 242, 254, 0.10);
             color: var(--accent);
-            padding: 6px 16px;
+            padding: 5px 14px;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 800;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.1px;
             text-transform: uppercase;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             border: 1px solid var(--border-glow);
         }
         header h1 {
-            font-size: 3.35rem;
+            font-size: 2.85rem;
             font-weight: 900;
             line-height: 1.12;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             background: linear-gradient(90deg, #ffffff 0%, #e0f2fe 45%, #5eead4 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             letter-spacing: -0.5px;
         }
         .hero-subtitle {
-            font-size: 1.15rem;
+            font-size: 1.02rem;
             color: var(--accent-secondary);
             font-weight: 700;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
         }
         .hero-summary {
-            max-width: 720px;
-            font-size: 0.98rem;
+            width: 100%;
+            font-size: 0.92rem;
             color: #cbd5e1;
             background: var(--bg-panel);
             backdrop-filter: blur(12px);
-            padding: 22px 24px;
+            padding: 18px 20px;
             border-radius: 14px;
             border: 1px solid var(--border-subtle);
-            margin-bottom: 26px;
+            margin-bottom: 22px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
         }
         .hero-btns {
             display: flex;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
         }
         .btn {
-            padding: 12px 24px;
+            padding: 11px 20px;
             background: linear-gradient(135deg, #0284c7, #0d9488);
             color: #fff;
             text-decoration: none;
             border-radius: 9px;
             font-weight: 700;
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             border: 1px solid rgba(0, 242, 254, 0.45);
             transition: all 0.25s ease;
             box-shadow: 0 6px 20px rgba(2, 132, 199, 0.28);
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             display: inline-block;
         }
         .btn:hover {
@@ -278,10 +282,10 @@
             background: var(--bg-panel);
             backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
-            max-width: 1200px;
-            margin: 18px auto 0;
+            max-width: 1240px;
+            margin: 16px auto 0;
             border-radius: 16px;
-            padding: 22px 24px;
+            padding: 20px 24px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 20px;
@@ -667,25 +671,28 @@
             background: rgba(2, 6, 23, 0.75);
         }
 
-        @media (max-width: 960px) {
+        @media (max-width: 1120px) {
             header {
-                grid-template-columns: 1fr;
-                padding-top: 40px;
-            }
-            .left-sidebar-card {
-                max-width: 440px;
-                margin: 0 auto;
-                width: 100%;
+                grid-template-columns: 300px 1fr;
+                padding: 32px 20px 32px 16px;
             }
             .hero-main {
-                text-align: center;
+                max-width: 100%;
             }
-            .hero-summary {
-                margin-left: auto;
-                margin-right: auto;
+        }
+
+        @media (max-width: 860px) {
+            header {
+                grid-template-columns: 1fr;
+                padding: 28px 16px;
             }
-            .hero-btns {
-                justify-content: center;
+            .left-sidebar-card {
+                max-width: 420px;
+                margin: 0;
+            }
+            .hero-main {
+                text-align: left;
+                max-width: 100%;
             }
         }
 
@@ -714,14 +721,14 @@
         </ul>
     </nav>
 
-    <!-- Hero Section with Left Profile Picture + Vertical Core Competencies -->
+    <!-- Hero Section with Full-Left Profile Picture + Vertical Competencies + Compact Right Summary -->
     <header id="profile">
         <aside class="left-sidebar-card">
             <div class="profile-photo-frame">
-                <img id="profilePic" src="profile.jpg" alt="Rashid Menhas" onerror="handleProfilePicError(this)">
+                <img id="profilePic" src="profile.jpg.png" alt="Rashid Menhas" onerror="handleProfilePicError(this)">
                 <div class="profile-fallback" id="profileFallback">
                     <strong>Rashid Menhas</strong>
-                    <span>Add <code>profile.jpg</code> (or <code>rashid.jpg</code>) in the root folder to display your photo here.</span>
+                    <span>Upload <code>profile.jpg.png</code> or <code>profile.jpg</code> in the root folder.</span>
                 </div>
             </div>
 
@@ -1073,7 +1080,15 @@
 
     <script>
         function handleProfilePicError(imgEl) {
-            const fallbacks = ['rashid.jpg', 'Rashid.jpg', 'profile.jpeg', 'profile.png'];
+            const fallbacks = [
+                'profile.jpg.png.jpg',
+                'profile.jpg.png.jpeg',
+                'profile.jpg',
+                'profile.png',
+                'profile.jpeg',
+                'rashid.jpg',
+                'Rashid.jpg'
+            ];
             const idx = parseInt(imgEl.dataset.fbIdx || '0', 10);
             if (idx < fallbacks.length) {
                 imgEl.dataset.fbIdx = String(idx + 1);
@@ -1504,7 +1519,7 @@
             const t = (timeMs || 0) * 0.001;
             ctx.clearRect(0, 0, width, height);
 
-            const bgGrad = ctx.createRadialGradient(width * 0.72, height * 0.48, 30, width * 0.55, height * 0.5, Math.max(width, height));
+            const bgGrad = ctx.createRadialGradient(width * 0.78, height * 0.45, 30, width * 0.62, height * 0.5, Math.max(width, height));
             bgGrad.addColorStop(0, '#07172e');
             bgGrad.addColorStop(0.6, '#030a18');
             bgGrad.addColorStop(1, '#020617');
@@ -1519,12 +1534,12 @@
                 ctx.fill();
             });
 
-            const isMobile = width < 768;
-            const cx = isMobile ? width * 0.5 : width * 0.72;
-            const cy = isMobile ? height * 0.46 : height * 0.50;
+            const isMobile = width < 860;
+            const cx = isMobile ? width * 0.5 : width * 0.78;
+            const cy = isMobile ? height * 0.46 : height * 0.46;
             const radius = isMobile
-                ? Math.min(width, height) * 0.34
-                : Math.min(width * 0.23, height * 0.37);
+                ? Math.min(width, height) * 0.30
+                : Math.min(width * 0.185, height * 0.34);
             const rotY = t * 0.32;
 
             drawSphericalRasterGlobe(cx, cy, radius, rotY, t);
