@@ -649,6 +649,24 @@
             color: var(--accent);
             border-color: var(--accent);
         }
+        .earth-direct-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: var(--accent-secondary);
+            text-decoration: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+        .earth-direct-link:hover {
+            background: var(--accent-secondary);
+            color: #020617;
+        }
         .file-inspector-panel {
             display: none;
             margin-top: 14px;
@@ -948,7 +966,7 @@
     <section id="projects">
         <div class="section-header">
             <h2 class="section-title">Interactive Geological & Geospatial Project Gallery</h2>
-            <p class="section-subtitle">Inspect geological & geospatial deliverables in view-only mode with multi-map switching, live document/layer/archive viewer, and zoom inspection (37+ successful global projects).</p>
+            <p class="section-subtitle">Inspect geological & geospatial deliverables in view-only mode with multi-map switching, direct Google Earth links for KML/KMZ, live document/layer/archive viewer, and zoom inspection (37+ successful global projects).</p>
         </div>
 
         <div class="filter-buttons">
@@ -1277,7 +1295,7 @@
             { color: '#2d6a4f', pts: [[-72,11],[-61,8],[-50,1],[-35,-6],[-39,-15],[-43,-23],[-53,-34],[-63,-42],[-68,-54],[-74,-52],[-73,-38],[-70,-18],[-81,-4],[-77,4]] },
             { color: '#4f7d58', pts: [[26,70],[12,64],[6,58],[4,53],[-5,48],[-9,43],[-8,37],[0,38],[5,43],[13,44],[16,38],[24,40],[28,36],[29,41],[31,46],[39,47],[38,55],[30,60],[34,67]] },
             { color: '#c49a62', pts: [[-6,36],[10,37],[20,32],[32,31],[37,22],[44,12],[51,11],[45,2],[40,-11],[35,-25],[26,-34],[18,-34],[14,-22],[12,-6],[9,4],[-4,5],[-16,10],[-17,16],[-14,26]] },
-            { color: '#7a8756', pts: [[29,41],[42,42],[49,37],[56,26],[44,13],[54,16],[59,24],[68,27],[72,21],[77,8],[89,22],[98,16],[101,6],[104,1],[109,13],[107,21],[121,31],[122,39],[129,35],[131,42],[141,53],[162,60],[175,68],[140,71],[80,73],[55,68],[60,56],[50,47]] },
+            { color: '#7a8756', pts: [[29,41],[42,42],[49,37],[56,26],[44,13],[54,16],[59,24],[68,27],[72,21],[77,8],[89,22],[98,16],[101,6],[104,1],[109,13],[107,21],[121,31],[122,39],[129,35],[131,42],[141,53],[162,60],[175,68],[140,71],[80,73],[55,68],[60,56],[47,50]] },
             { color: '#c2935b', pts: [[130,-12],[124,-15],[114,-22],[115,-32],[138,-35],[146,-38],[153,-26],[146,-17],[142,-11]] }
         ];
 
@@ -2006,6 +2024,19 @@
                 .replace(/>/g, '>');
         }
 
+        function openDirectInGoogleEarth(fileName) {
+            const encodedUrl = encodeURI(fileName);
+            const earthWebUrl = 'https://earth.google.com/web/';
+            // Trigger file download/open for desktop Google Earth Pro and open Google Earth Web in a new tab
+            const a = document.createElement('a');
+            a.href = encodedUrl;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.open(earthWebUrl, '_blank', 'noopener,noreferrer');
+        }
+
         async function renderLiveFile(fileName, btnEl) {
             document.querySelectorAll('.view-file-chip').forEach(c => c.classList.remove('active'));
             if (btnEl) btnEl.classList.add('active');
@@ -2017,10 +2048,15 @@
 
             panel.style.display = 'block';
             titleEl.innerText = fileName;
-            stage.innerHTML = '<div style="color:#94a3b8;">Loading live preview of <strong>' + escapeHtml(fileName) + '</strong>...</div>';
 
             const ext = fileName.split('.').pop().toLowerCase();
             const encodedUrl = encodeURI(fileName);
+
+            if (ext === 'kml' || ext === 'kmz') {
+                openDirectInGoogleEarth(fileName);
+            }
+
+            stage.innerHTML = '<div style="color:#94a3b8;">Loading live preview of <strong>' + escapeHtml(fileName) + '</strong>...</div>';
 
             try {
                 if (ext === 'pdf') {
@@ -2094,61 +2130,51 @@
                     }
                     stage.innerHTML = slidesHtml || '<div>No slides found inside PPTX.</div>';
 
-                } else if (ext === 'kmz') {
-                    badgeEl.innerText = 'GOOGLE EARTH (.KMZ) LAYER INSPECTOR';
-                    const arrayBuffer = await resp.arrayBuffer();
-                    const zip = await JSZip.loadAsync(arrayBuffer);
-
-                    const allEntries = Object.keys(zip.files).filter(k => !zip.files[k].dir);
-                    const kmlKey = allEntries.find(n => n.toLowerCase().endsWith('.kml'));
-
+                } else if (ext === 'kml' || ext === 'kmz') {
+                    badgeEl.innerText = 'GOOGLE EARTH LINKED';
+                    let kmlStr = '';
+                    let kmlLabel = fileName;
                     const embeddedImages = [];
-                    for (const entry of allEntries) {
-                        if (/\.(png|jpg|jpeg|gif|webp)$/i.test(entry)) {
-                            const mExt = entry.split('.').pop().toLowerCase();
-                            const mime = mExt === 'jpg' ? 'image/jpeg' : `image/${mExt}`;
-                            const b64 = await zip.files[entry].async('base64');
-                            embeddedImages.push({ name: entry, src: `data:${mime};base64,${b64}` });
+
+                    if (ext === 'kmz') {
+                        const arrayBuffer = await resp.arrayBuffer();
+                        const zip = await JSZip.loadAsync(arrayBuffer);
+                        const allEntries = Object.keys(zip.files).filter(k => !zip.files[k].dir);
+                        const kmlKey = allEntries.find(n => n.toLowerCase().endsWith('.kml'));
+                        if (kmlKey) {
+                            kmlLabel = kmlKey;
+                            kmlStr = await zip.files[kmlKey].async('string');
                         }
+                        for (const entry of allEntries) {
+                            if (/\.(png|jpg|jpeg|gif|webp)$/i.test(entry)) {
+                                const mExt = entry.split('.').pop().toLowerCase();
+                                const mime = mExt === 'jpg' ? 'image/jpeg' : `image/${mExt}`;
+                                const b64 = await zip.files[entry].async('base64');
+                                embeddedImages.push({ name: entry, src: `data:${mime};base64,${b64}` });
+                            }
+                        }
+                    } else {
+                        kmlStr = await resp.text();
                     }
 
-                    let html = '';
-                    if (kmlKey) {
-                        const kmlStr = await zip.files[kmlKey].async('string');
+                    let html = `<div style="margin-bottom:10px; color:#10b981; font-weight:700;">Google Earth Web opened in a new tab & "${escapeHtml(fileName)}" triggered for desktop Google Earth Pro.</div>`;
+                    if (kmlStr) {
                         const kmlDoc = new DOMParser().parseFromString(kmlStr, 'application/xml');
                         const allEls = Array.from(kmlDoc.getElementsByTagName('*'));
                         const coordEls = allEls.filter(el => el.localName === 'coordinates' && el.textContent.trim());
-                        const nameEls = allEls.filter(el => el.localName === 'name' && el.textContent.trim());
-
-                        html += `<div style="margin-bottom:10px; color:#10b981; font-weight:700;">KML: ${escapeHtml(kmlKey)} • Coordinate Blocks: ${coordEls.length} • Named Elements: ${nameEls.length} • Embedded Images: ${embeddedImages.length}</div>`;
-
+                        html += `<div style="margin-bottom:8px; color:#00f2fe; font-size:0.8rem;">Source: ${escapeHtml(kmlLabel)} • Coordinate Blocks: ${coordEls.length} • Embedded Images: ${embeddedImages.length}</div>`;
                         if (coordEls.length > 0) {
-                            html += '<table class="csv-table"><thead><tr><th>#</th><th>Geometry / Feature</th><th>First Coordinate (Lon, Lat, Alt)</th></tr></thead><tbody>';
-                            coordEls.slice(0, 100).forEach((cEl, idx) => {
-                                const parentNameEl = Array.from(cEl.parentNode?.parentNode?.children || []).find(ch => ch.localName === 'name');
-                                const label = parentNameEl ? parentNameEl.textContent.trim() : (cEl.parentNode?.localName || 'Geometry');
+                            html += '<table class="csv-table"><thead><tr><th>#</th><th>Geometry</th><th>First Coordinate (Lon, Lat, Alt)</th></tr></thead><tbody>';
+                            coordEls.slice(0, 60).forEach((cEl, idx) => {
                                 const firstPt = cEl.textContent.trim().split(/\s+/)[0];
-                                html += `<tr><td>${idx + 1}</td><td>${escapeHtml(label)}</td><td>${escapeHtml(firstPt)}</td></tr>`;
+                                html += `<tr><td>${idx + 1}</td><td>${escapeHtml(cEl.parentNode?.localName || 'Geometry')}</td><td>${escapeHtml(firstPt)}</td></tr>`;
                             });
                             html += '</tbody></table>';
-                        } else {
-                            const textSample = (kmlDoc.documentElement?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 1200);
-                            html += `<div style="font-family:Consolas,monospace; font-size:0.78rem; color:#cbd5e1; white-space:pre-wrap;">${escapeHtml(textSample || 'KMZ contains binary/raster overlay without text coordinates.')}</div>`;
                         }
-                    } else {
-                        html += `<div style="color:#fbbf24;">No .kml file found inside KMZ. Archive entries: ${allEntries.length}</div>`;
                     }
-
                     if (embeddedImages.length > 0) {
-                        html += '<div style="margin-top:14px; color:#00f2fe; font-weight:700; font-size:0.8rem;">EMBEDDED KMZ OVERLAYS / IMAGES:</div>';
-                        html += embeddedImages.map(im => `
-                            <div style="margin-top:8px;">
-                                <div style="font-size:0.75rem; color:#94a3b8; margin-bottom:4px;">${escapeHtml(im.name)}</div>
-                                <img src="${im.src}" alt="${escapeHtml(im.name)}" style="max-width:100%; max-height:260px; border-radius:6px; border:1px solid rgba(0,242,254,0.3);">
-                            </div>
-                        `).join('');
+                        html += embeddedImages.map(im => `<div style="margin-top:10px;"><img src="${im.src}" alt="${escapeHtml(im.name)}" style="max-width:100%; max-height:240px; border-radius:6px;"></div>`).join('');
                     }
-
                     stage.innerHTML = html;
 
                 } else if (ext === 'zip') {
@@ -2273,14 +2299,26 @@
 
             if (p.files && p.files.length > 0) {
                 p.files.forEach((fileName, idx) => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'view-file-chip';
-                    btn.innerText = fileName;
-                    btn.onclick = () => renderLiveFile(fileName, btn);
-                    filesList.appendChild(btn);
-                    if (idx === 0) {
-                        renderLiveFile(fileName, btn);
+                    const ext = fileName.split('.').pop().toLowerCase();
+                    if (ext === 'kml' || ext === 'kmz') {
+                        const earthBtn = document.createElement('a');
+                        earthBtn.className = 'earth-direct-link';
+                        earthBtn.href = 'https://earth.google.com/web/';
+                        earthBtn.target = '_blank';
+                        earthBtn.rel = 'noopener noreferrer';
+                        earthBtn.innerText = `🌍 ${fileName} → Google Earth`;
+                        earthBtn.onclick = () => openDirectInGoogleEarth(fileName);
+                        filesList.appendChild(earthBtn);
+                    } else {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'view-file-chip';
+                        btn.innerText = fileName;
+                        btn.onclick = () => renderLiveFile(fileName, btn);
+                        filesList.appendChild(btn);
+                        if (idx === 0) {
+                            renderLiveFile(fileName, btn);
+                        }
                     }
                 });
                 filesCard.style.display = 'block';
