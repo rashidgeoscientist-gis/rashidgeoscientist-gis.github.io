@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rashid Menhas | GEOSCIENTIST, GIS & Remote Sensing Specialist</title>
+    <title>Rashid Menhas | Geoscientist, GIS & Remote Sensing Specialist</title>
     <style>
         :root {
             --bg-dark: #020617;
-            --bg-panel: rgba(15, 23, 42, 0.84);
-            --bg-card: rgba(17, 24, 39, 0.88);
+            --bg-panel: rgba(10, 18, 36, 0.80);
+            --bg-card: rgba(15, 23, 42, 0.86);
             --accent: #00f2fe;
             --accent-secondary: #10b981;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border-glow: rgba(0, 242, 254, 0.3);
+            --border-subtle: rgba(148, 163, 184, 0.18);
+            --border-glow: rgba(0, 242, 254, 0.28);
         }
 
         * {
@@ -32,7 +33,7 @@
             position: relative;
         }
 
-        /* Animated Starfield + 3D Globe + Thicker Blue Satellites + Surveyor/GNSS + UAVs */
+        /* Animated Background Canvas */
         #geoCanvas {
             position: fixed;
             top: 0;
@@ -45,10 +46,10 @@
 
         /* Navbar */
         nav {
-            background: rgba(2, 6, 23, 0.92);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border-glow);
-            padding: 1rem 5%;
+            background: rgba(2, 6, 23, 0.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.95rem 6%;
             position: sticky;
             top: 0;
             z-index: 900;
@@ -57,177 +58,281 @@
             align-items: center;
         }
         nav .logo {
-            font-size: 1.35rem;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-            color: var(--accent);
-            text-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        nav .logo span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+            display: inline-block;
         }
         nav ul {
             list-style: none;
             display: flex;
-            gap: 20px;
+            gap: 24px;
             flex-wrap: wrap;
         }
         nav ul li a {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.88rem;
+            font-size: 0.82rem;
             font-weight: 700;
             text-transform: uppercase;
-            transition: all 0.3s;
+            letter-spacing: 0.7px;
+            transition: color 0.25s ease;
         }
         nav ul li a:hover {
             color: var(--accent);
-            text-shadow: 0 0 10px rgba(0, 242, 254, 0.7);
         }
 
-        /* Hero Section */
+        /* Hero / Executive Split Layout */
         header {
-            text-align: center;
-            padding: 110px 20px 85px;
-            position: relative;
-            max-width: 1200px;
+            max-width: 1320px;
             margin: 0 auto;
+            padding: 64px 6% 42px;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        /* Left Column: Profile Picture + Vertical Competencies */
+        .left-sidebar-card {
+            background: var(--bg-panel);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+        }
+        .profile-photo-frame {
+            width: 100%;
+            aspect-ratio: 4 / 4.3;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            background: linear-gradient(145deg, rgba(14, 116, 144, 0.28), rgba(15, 23, 42, 0.95));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .profile-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .profile-fallback {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 18px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+        .profile-fallback strong {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+        .profile-identity {
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .profile-identity h2 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+        .profile-identity p {
+            font-size: 0.84rem;
+            color: var(--accent-secondary);
+            font-weight: 600;
+        }
+
+        .vertical-comp-heading {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        .vertical-competencies {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .vertical-competencies li {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-left: 3px solid var(--accent-secondary);
+            padding: 8px 11px;
+            border-radius: 8px;
+            line-height: 1.38;
+        }
+
+        /* Right / Main Hero Content */
+        .hero-main {
+            padding-top: 8px;
+            text-align: left;
         }
         .badge-hero {
             display: inline-block;
-            background: rgba(0, 242, 254, 0.12);
+            background: rgba(0, 242, 254, 0.10);
             color: var(--accent);
-            padding: 8px 22px;
-            border-radius: 50px;
-            font-size: 0.9rem;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.78rem;
             font-weight: 800;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
             border: 1px solid var(--border-glow);
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
         }
         header h1 {
-            font-size: 3.8rem;
+            font-size: 3.35rem;
             font-weight: 900;
+            line-height: 1.12;
             margin-bottom: 12px;
-            background: linear-gradient(to right, #ffffff, #00f2fe, #10b981);
+            background: linear-gradient(90deg, #ffffff 0%, #e0f2fe 45%, #5eead4 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: -0.5px;
         }
-        header h2 {
-            font-size: 1.4rem;
+        .hero-subtitle {
+            font-size: 1.15rem;
             color: var(--accent-secondary);
-            font-weight: 800;
-            margin-bottom: 24px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 700;
+            margin-bottom: 22px;
         }
-        header p {
-            max-width: 900px;
-            margin: 0 auto 35px;
-            font-size: 1.05rem;
+        .hero-summary {
+            max-width: 720px;
+            font-size: 0.98rem;
             color: #cbd5e1;
-            text-align: justify;
             background: var(--bg-panel);
-            padding: 24px;
-            border-radius: 12px;
-            border: 1px solid var(--border-glow);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(12px);
+            padding: 22px 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 26px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
         }
         .hero-btns {
             display: flex;
-            justify-content: center;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
         }
         .btn {
-            padding: 14px 32px;
+            padding: 12px 24px;
             background: linear-gradient(135deg, #0284c7, #0d9488);
             color: #fff;
             text-decoration: none;
-            border-radius: 8px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            border: 1px solid rgba(0, 242, 254, 0.5);
-            transition: all 0.3s;
-            box-shadow: 0 0 25px rgba(0, 242, 254, 0.3);
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            border: 1px solid rgba(0, 242, 254, 0.45);
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.28);
             cursor: pointer;
             text-transform: uppercase;
+            letter-spacing: 0.6px;
             display: inline-block;
         }
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 0 35px rgba(0, 242, 254, 0.6);
+            box-shadow: 0 10px 26px rgba(0, 242, 254, 0.35);
         }
         .btn-outline {
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px solid var(--accent);
-            color: var(--accent);
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            color: var(--text-main);
+            box-shadow: none;
         }
         .btn-outline:hover {
-            background: rgba(0, 242, 254, 0.2);
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(0, 242, 254, 0.10);
         }
 
         /* Stats Strip */
         .stats-bar {
             background: var(--bg-panel);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-glow);
-            max-width: 1050px;
-            margin: -25px auto 0;
-            border-radius: 14px;
-            padding: 25px;
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            max-width: 1200px;
+            margin: 18px auto 0;
+            border-radius: 16px;
+            padding: 22px 24px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 20px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
             text-align: center;
             position: relative;
             z-index: 10;
         }
         .stat-item h3 {
-            font-size: 2.3rem;
+            font-size: 2.15rem;
             color: var(--accent);
             font-weight: 900;
         }
         .stat-item p {
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
         }
 
         /* Sections */
         section {
-            padding: 80px 6%;
-            max-width: 1350px;
+            padding: 76px 6%;
+            max-width: 1340px;
             margin: 0 auto;
         }
         .section-header {
             text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 42px;
         }
         .section-title {
-            font-size: 2.3rem;
+            font-size: 2.1rem;
             color: #fff;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
         }
         .section-subtitle {
             color: var(--text-muted);
-            max-width: 750px;
-            margin: 12px auto 0;
-            font-size: 1.05rem;
+            max-width: 740px;
+            margin: 10px auto 0;
+            font-size: 1rem;
         }
         .section-title::after {
             content: '';
-            width: 70px;
-            height: 4px;
+            width: 56px;
+            height: 3px;
             background: var(--accent);
             display: block;
-            margin: 14px auto 0;
-            box-shadow: 0 0 15px var(--accent);
+            margin: 12px auto 0;
+            border-radius: 2px;
         }
 
         /* Filter Buttons */
@@ -236,82 +341,82 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 35px;
+            margin-bottom: 34px;
         }
         .filter-btn {
-            padding: 9px 20px;
-            border: 1px solid var(--border-glow);
+            padding: 8px 18px;
+            border: 1px solid var(--border-subtle);
             background: var(--bg-panel);
             color: var(--text-muted);
-            border-radius: 50px;
+            border-radius: 999px;
             cursor: pointer;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 700;
-            transition: all 0.25s;
+            transition: all 0.2s ease;
         }
         .filter-btn.active, .filter-btn:hover {
-            background: rgba(0, 242, 254, 0.2);
+            background: rgba(0, 242, 254, 0.14);
             color: var(--accent);
             border-color: var(--accent);
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
         }
 
         /* Projects Grid */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 26px;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
         }
         .project-card {
             background: var(--bg-card);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             border-radius: 14px;
             overflow: hidden;
-            border: 1px solid var(--border-glow);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
             display: flex;
             flex-direction: column;
-            transition: all 0.3s;
+            transition: all 0.25s ease;
             cursor: pointer;
         }
         .project-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent);
-            box-shadow: 0 12px 35px rgba(0, 242, 254, 0.25);
+            transform: translateY(-5px);
+            border-color: var(--border-glow);
+            box-shadow: 0 14px 32px rgba(0, 242, 254, 0.16);
         }
         .project-banner {
-            height: 155px;
-            background: linear-gradient(135deg, rgba(14, 116, 144, 0.5), rgba(2, 6, 23, 0.95));
-            border-bottom: 1px solid var(--border-glow);
-            padding: 16px;
+            height: 152px;
+            background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(2, 6, 23, 0.95));
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 15px;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
         }
         .project-loc {
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             color: var(--accent-secondary);
-            font-weight: 800;
-            background: rgba(2, 6, 23, 0.78);
+            font-weight: 700;
+            background: rgba(2, 6, 23, 0.82);
+            border: 1px solid rgba(16, 185, 129, 0.25);
             padding: 4px 10px;
             border-radius: 6px;
             align-self: flex-start;
         }
         .project-body {
-            padding: 22px;
+            padding: 20px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
         }
         .project-body h3 {
-            font-size: 1.1rem;
+            font-size: 1.06rem;
             color: #fff;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             line-height: 1.4;
             font-weight: 800;
         }
         .project-body p {
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             color: var(--text-muted);
             margin-bottom: 16px;
             flex-grow: 1;
@@ -321,11 +426,12 @@
             justify-content: space-between;
             align-items: center;
             padding-top: 12px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            font-size: 0.82rem;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.78rem;
             color: var(--accent);
-            font-weight: 800;
+            font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         /* Modal Popup */
@@ -336,7 +442,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(2, 6, 23, 0.9);
+            background: rgba(2, 6, 23, 0.88);
             backdrop-filter: blur(10px);
             z-index: 2000;
             justify-content: center;
@@ -345,23 +451,23 @@
         }
         .modal-box {
             background: #0f172a;
-            border: 1px solid var(--accent);
-            box-shadow: 0 0 50px rgba(0, 242, 254, 0.4);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 0 45px rgba(0, 242, 254, 0.25);
             border-radius: 16px;
             max-width: 900px;
             width: 100%;
             max-height: 90vh;
             overflow-y: auto;
-            padding: 30px;
+            padding: 28px;
             position: relative;
         }
         .modal-close {
             position: absolute;
             top: 18px;
             right: 22px;
-            background: rgba(239, 68, 68, 0.2);
+            background: rgba(239, 68, 68, 0.16);
             color: #f87171;
-            border: 1px solid #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.5);
             width: 36px;
             height: 36px;
             border-radius: 50%;
@@ -370,8 +476,8 @@
             font-weight: bold;
         }
         .modal-close:hover { background: #ef4444; color: #fff; }
-        .modal-title { font-size: 1.5rem; color: #fff; margin-bottom: 8px; padding-right: 40px; font-weight: 900; }
-        .modal-meta { color: var(--accent); font-size: 0.9rem; font-weight: 700; margin-bottom: 16px; }
+        .modal-title { font-size: 1.45rem; color: #fff; margin-bottom: 6px; padding-right: 40px; font-weight: 800; }
+        .modal-meta { color: var(--accent); font-size: 0.88rem; font-weight: 700; margin-bottom: 16px; }
 
         .map-switcher {
             display: flex;
@@ -385,7 +491,7 @@
         .map-tab-btn {
             padding: 6px 12px;
             border-radius: 6px;
-            border: 1px solid var(--border-glow);
+            border: 1px solid var(--border-subtle);
             background: rgba(15, 23, 42, 0.9);
             color: var(--text-muted);
             font-size: 0.78rem;
@@ -393,7 +499,7 @@
             cursor: pointer;
         }
         .map-tab-btn.active, .map-tab-btn:hover {
-            background: rgba(0, 242, 254, 0.2);
+            background: rgba(0, 242, 254, 0.16);
             color: var(--accent);
             border-color: var(--accent);
         }
@@ -402,7 +508,7 @@
             width: 100%;
             height: 360px;
             background: #020617;
-            border: 1px solid var(--border-glow);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             overflow: hidden;
             position: relative;
@@ -434,10 +540,10 @@
             background: rgba(15, 23, 42, 0.95);
             padding: 6px;
             border-radius: 8px;
-            border: 1px solid var(--border-glow);
+            border: 1px solid var(--border-subtle);
         }
         .zoom-btn {
-            background: rgba(0, 242, 254, 0.2);
+            background: rgba(0, 242, 254, 0.18);
             color: var(--accent);
             border: 1px solid var(--accent);
             width: 34px; height: 34px;
@@ -455,12 +561,12 @@
             margin-bottom: 20px;
         }
         .detail-box {
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(30, 41, 59, 0.65);
             padding: 16px;
-            border-radius: 8px;
-            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
         }
-        .detail-box h4 { font-size: 0.85rem; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; font-weight: 800; }
+        .detail-box h4 { font-size: 0.82rem; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; font-weight: 800; }
         .detail-box p { font-size: 0.9rem; color: #e2e8f0; }
 
         .extra-files-row {
@@ -478,7 +584,7 @@
         }
         .video-card {
             background: rgba(2, 6, 23, 0.85);
-            border: 1px solid var(--border-glow);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 12px;
         }
@@ -495,45 +601,96 @@
         }
 
         /* Experience & Skills */
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; }
-        .card { background: var(--bg-card); border: 1px solid var(--border-glow); padding: 30px; border-radius: 14px; }
-        .card h3 { color: var(--accent); margin-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; font-weight: 900; text-transform: uppercase; }
-        .timeline-item { margin-bottom: 22px; padding-left: 16px; border-left: 3px solid var(--accent-secondary); }
-        .timeline-item h4 { color: #fff; font-size: 1.05rem; font-weight: 800; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            padding: 28px;
+            border-radius: 14px;
+        }
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 0.6px;
+        }
+        .timeline-item { margin-bottom: 20px; padding-left: 16px; border-left: 3px solid var(--accent-secondary); }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item h4 { color: #fff; font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
         .timeline-item p { font-size: 0.9rem; color: #cbd5e1; }
 
         /* Contact */
         .contact-banner {
-            background: linear-gradient(135deg, rgba(14, 116, 144, 0.4), rgba(2, 6, 23, 0.95));
-            border: 1px solid var(--accent);
+            background: linear-gradient(135deg, rgba(14, 116, 144, 0.32), rgba(15, 23, 42, 0.92));
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glow);
             text-align: center;
-            padding: 55px 25px;
-            border-radius: 16px;
+            padding: 48px 25px;
+            border-radius: 18px;
+        }
+        .contact-banner h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #fff;
         }
         .contact-links {
-            margin-top: 25px;
+            margin-top: 24px;
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
         }
         .contact-links a {
-            background: rgba(0, 242, 254, 0.15);
-            border: 1px solid var(--accent);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border-glow);
             color: #fff;
-            padding: 12px 24px;
-            border-radius: 8px;
+            padding: 11px 22px;
+            border-radius: 9px;
             text-decoration: none;
-            font-weight: 800;
-            transition: 0.3s;
-            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.86rem;
+            transition: all 0.25s ease;
         }
-        .contact-links a:hover { background: var(--accent); color: #000; }
+        .contact-links a:hover { background: var(--accent); color: #020617; border-color: var(--accent); }
 
-        footer { text-align: center; padding: 25px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); font-size: 0.88rem; }
+        footer {
+            text-align: center;
+            padding: 24px;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            background: rgba(2, 6, 23, 0.75);
+        }
+
+        @media (max-width: 960px) {
+            header {
+                grid-template-columns: 1fr;
+                padding-top: 40px;
+            }
+            .left-sidebar-card {
+                max-width: 440px;
+                margin: 0 auto;
+                width: 100%;
+            }
+            .hero-main {
+                text-align: center;
+            }
+            .hero-summary {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+        }
 
         @media (max-width: 768px) {
-            header h1 { font-size: 2.5rem; }
+            header h1 { font-size: 2.35rem; }
             nav ul { display: none; }
             .modal-details-grid { grid-template-columns: 1fr; }
         }
@@ -541,12 +698,12 @@
 </head>
 <body>
 
-    <!-- Animated Starfield + 3D Globe + Thicker Blue Satellites + Surveyor/GNSS + UAVs -->
+    <!-- Animated Background Canvas -->
     <canvas id="geoCanvas"></canvas>
 
     <!-- Navigation -->
     <nav>
-        <div class="logo">GEOSCIENTIST</div>
+        <div class="logo"><span></span>GEOSCIENTIST</div>
         <ul>
             <li><a href="#profile">Profile</a></li>
             <li><a href="#projects">Deliverables</a></li>
@@ -557,19 +714,53 @@
         </ul>
     </nav>
 
-    <!-- Hero / Profile Section -->
+    <!-- Hero Section with Left Profile Picture + Vertical Core Competencies -->
     <header id="profile">
-        <div class="badge-hero">INTEGRATED GEOSCIENCE ASSESSMENT</div>
-        <h1>Rashid Menhas</h1>
-        <h2>CORE COMPETENCES</h2>
-        
-        <p>
-            With over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Completed a Bachelor of Science in applied Geology and Master's in GIS and Remote Sensing, with research experience in satellite-based mineral identification and natural resource management. Skilled in integrating advanced GIS, multispectral and hyperspectral remote sensing, geological and geophysical techniques,GIS analysis, spatial modelling & geospatial data management, Professional cartography and map design, Property, parcel, cadastral & feature digitization, KML/KMZ, Google Earth & Historical Land Map Georeferencing, Satellite imagery and remote sensing analysis, Geological, mineral & lithological mapping, UAV/drone, LiDAR & point-cloud processing, DEM, DSM, DTM, contours & terrain analysis, Orthomosaics, 3D models & volume calculations, Geological & infrastructure analysis, Environmental assessment & land suitability analysis, GIS databases, geodatabases & data quality control, CAD/GIS integration and 2D/3D terrain modelling. These competencies not only deepened my understanding of geological and geospatial analytics but also provide a valuable foundation for my research skills, data analysis, scholarly writing, understanding physical and environmental characteristics.
-        </p>
+        <aside class="left-sidebar-card">
+            <div class="profile-photo-frame">
+                <img id="profilePic" src="profile.jpg" alt="Rashid Menhas" onerror="handleProfilePicError(this)">
+                <div class="profile-fallback" id="profileFallback">
+                    <strong>Rashid Menhas</strong>
+                    <span>Add <code>profile.jpg</code> (or <code>rashid.jpg</code>) in the root folder to display your photo here.</span>
+                </div>
+            </div>
 
-        <div class="hero-btns">
-            <a href="#projects" class="btn">Inspect 37+ Interactive Projects</a>
-            <a href="cv.pdf" target="_blank" class="btn btn-outline">Download Official CV (PDF)</a>
+            <div class="profile-identity">
+                <h2>Rashid Menhas</h2>
+                <p>MPhil GIS & Remote Sensing • BS Applied Geology</p>
+            </div>
+
+            <div class="vertical-comp-heading">Core Competencies</div>
+            <ul class="vertical-competencies">
+                <li>GIS Analysis, Spatial Modelling & Data Management</li>
+                <li>Professional Cartography & Map Design</li>
+                <li>Property, Parcel, Cadastral & Feature Digitization</li>
+                <li>KML/KMZ, Google Earth & Historical Map Georeferencing</li>
+                <li>Satellite Imagery & Remote Sensing Analysis</li>
+                <li>Geological, Mineral & Lithological Mapping</li>
+                <li>UAV/Drone, LiDAR & Point-Cloud Processing</li>
+                <li>DEM, DSM, DTM, Contours & Terrain Analysis</li>
+                <li>Orthomosaics, 3D Models & Volume Calculations</li>
+                <li>Geological & Infrastructure Analysis</li>
+                <li>Environmental Assessment & Land Suitability</li>
+                <li>Geodatabases & Data Quality Control</li>
+                <li>CAD/GIS Integration & 2D/3D Terrain Modelling</li>
+            </ul>
+        </aside>
+
+        <div class="hero-main">
+            <div class="badge-hero">Integrated Geoscience & Spatial Intelligence</div>
+            <h1>Rashid Menhas</h1>
+            <div class="hero-subtitle">Geoscientist • GIS & Remote Sensing Specialist • 10+ Years Experience</div>
+
+            <p class="hero-summary">
+                Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and consultancy in satellite-based mineral identification, terrain modelling, and spatial decision support.
+            </p>
+
+            <div class="hero-btns">
+                <a href="#projects" class="btn">Inspect 37+ Interactive Projects</a>
+                <a href="cv.pdf" target="_blank" class="btn btn-outline">Download Official CV (PDF)</a>
+            </div>
         </div>
     </header>
 
@@ -881,6 +1072,18 @@
     </div>
 
     <script>
+        function handleProfilePicError(imgEl) {
+            const fallbacks = ['rashid.jpg', 'Rashid.jpg', 'profile.jpeg', 'profile.png'];
+            const idx = parseInt(imgEl.dataset.fbIdx || '0', 10);
+            if (idx < fallbacks.length) {
+                imgEl.dataset.fbIdx = String(idx + 1);
+                imgEl.src = fallbacks[idx];
+            } else {
+                imgEl.style.display = 'none';
+                document.getElementById('profileFallback').style.display = 'flex';
+            }
+        }
+
         const canvas = document.getElementById('geoCanvas');
         const ctx = canvas.getContext('2d');
         let width, height;
@@ -942,9 +1145,7 @@
                 try {
                     texCtx.clearRect(0, 0, TEX_W, TEX_H);
                     texCtx.drawImage(probe, 0, 0, TEX_W, TEX_H);
-                } catch (_) {
-                    // Keep fallback texCanvas if tainted; direct drawImage will still run
-                }
+                } catch (_) {}
             };
             probe.onerror = () => tryLoadEarthCandidates(candidates, idx + 1);
             probe.src = candidates[idx];
@@ -959,16 +1160,14 @@
         window.addEventListener('resize', resize);
         resize();
 
-        // Starfield background
-        const stars = Array.from({ length: 150 }, () => ({
+        const stars = Array.from({ length: 140 }, () => ({
             x: Math.random(),
             y: Math.random(),
-            r: Math.random() * 1.25 + 0.3,
+            r: Math.random() * 1.2 + 0.3,
             phase: Math.random() * Math.PI * 2,
-            speed: Math.random() * 1.5 + 0.6
+            speed: Math.random() * 1.4 + 0.6
         }));
 
-        // Continental border strokes [latDeg, lonDeg]
         const borderPolylines = [
             [[71,-156],[68,-135],[60,-145],[55,-130],[49,-124],[38,-123],[32,-117],[23,-110],[16,-96],[15,-84],[9,-79],[16,-88],[21,-87],[25,-97],[29,-95],[25,-80],[35,-76],[42,-70],[48,-66],[54,-56],[60,-64],[66,-84],[70,-96]],
             [[82,-40],[77,-68],[68,-53],[60,-44],[66,-36],[75,-20]],
@@ -979,55 +1178,23 @@
             [[-12,130],[-15,124],[-22,114],[-32,115],[-35,138],[-38,146],[-26,153],[-17,146],[-11,142]]
         ];
 
-        // Country & Major Region Labels [name, latDeg, lonDeg, tier]
         const countryLabels = [
-            ["NORTH AMERICA", 47, -102, "region"],
-            ["CANADA", 57, -106, "country"],
-            ["USA", 39, -98, "country"],
-            ["MEXICO", 23, -102, "country"],
-            ["SOUTH AMERICA", -14, -57, "region"],
-            ["BRAZIL", -10, -52, "country"],
-            ["ARGENTINA", -34, -64, "country"],
-            ["COLOMBIA", 4, -73, "country"],
-            ["PERU", -10, -76, "country"],
-
-            ["EUROPE", 50, 15, "region"],
-            ["UNITED KINGDOM", 54, -2, "country"],
-            ["FRANCE", 46, 2, "country"],
-            ["GERMANY", 51, 10, "country"],
-            ["SPAIN", 40, -4, "country"],
-            ["ITALY", 42, 12, "country"],
-            ["POLAND", 52, 19, "country"],
-            ["UKRAINE", 49, 31, "country"],
-
-            ["AFRICA", 6, 20, "region"],
-            ["EGYPT", 26, 30, "country"],
-            ["ALGERIA", 28, 2, "country"],
-            ["NIGERIA", 9, 8, "country"],
-            ["ETHIOPIA", 9, 39, "country"],
-            ["KENYA", 0, 38, "country"],
-            ["DR CONGO", -3, 23, "country"],
-            ["SOUTH AFRICA", -29, 25, "country"],
-
-            ["ASIA", 35, 88, "region"],
-            ["RUSSIA", 61, 88, "country"],
-            ["TURKEY", 39, 35, "country"],
-            ["SAUDI ARABIA", 24, 45, "country"],
-            ["UAE", 24, 54, "country"],
-            ["IRAN", 32, 53, "country"],
-            ["PAKISTAN", 30, 69, "country"],
-            ["INDIA", 21, 78, "country"],
-            ["CHINA", 35, 104, "country"],
-            ["KAZAKHSTAN", 48, 67, "country"],
-            ["JAPAN", 36, 138, "country"],
-            ["INDONESIA", -2, 114, "country"],
-            ["MALAYSIA", 4, 102, "country"],
-            ["THAILAND", 15, 101, "country"],
-
+            ["NORTH AMERICA", 47, -102, "region"], ["CANADA", 57, -106, "country"], ["USA", 39, -98, "country"],
+            ["MEXICO", 23, -102, "country"], ["SOUTH AMERICA", -14, -57, "region"], ["BRAZIL", -10, -52, "country"],
+            ["ARGENTINA", -34, -64, "country"], ["COLOMBIA", 4, -73, "country"], ["PERU", -10, -76, "country"],
+            ["EUROPE", 50, 15, "region"], ["UNITED KINGDOM", 54, -2, "country"], ["FRANCE", 46, 2, "country"],
+            ["GERMANY", 51, 10, "country"], ["SPAIN", 40, -4, "country"], ["ITALY", 42, 12, "country"],
+            ["POLAND", 52, 19, "country"], ["UKRAINE", 49, 31, "country"], ["AFRICA", 6, 20, "region"],
+            ["EGYPT", 26, 30, "country"], ["ALGERIA", 28, 2, "country"], ["NIGERIA", 9, 8, "country"],
+            ["ETHIOPIA", 9, 39, "country"], ["KENYA", 0, 38, "country"], ["DR CONGO", -3, 23, "country"],
+            ["SOUTH AFRICA", -29, 25, "country"], ["ASIA", 35, 88, "region"], ["RUSSIA", 61, 88, "country"],
+            ["TURKEY", 39, 35, "country"], ["SAUDI ARABIA", 24, 45, "country"], ["UAE", 24, 54, "country"],
+            ["IRAN", 32, 53, "country"], ["PAKISTAN", 30, 69, "country"], ["INDIA", 21, 78, "country"],
+            ["CHINA", 35, 104, "country"], ["KAZAKHSTAN", 48, 67, "country"], ["JAPAN", 36, 138, "country"],
+            ["INDONESIA", -2, 114, "country"], ["MALAYSIA", 4, 102, "country"], ["THAILAND", 15, 101, "country"],
             ["AUSTRALIA", -25, 134, "country"]
         ];
 
-        // Concentric orbital rings & thicker blue solar-panel satellites
         const orbitRings = [
             { rxFactor: 1.32, ryFactor: 1.06, tilt: -0.22, speed: 0.44, offset: 0.4 },
             { rxFactor: 1.48, ryFactor: 0.72, tilt: 0.36, speed: -0.36, offset: 1.9 },
@@ -1035,11 +1202,9 @@
             { rxFactor: 1.72, ryFactor: 0.54, tilt: -0.45, speed: -0.24, offset: 5.1 }
         ];
 
-        // Surface-locked Yellow Surveyor & GNSS Tripod markers
         const surveyorSite = { lat: 0.46, lon: -0.22, driftLon: 0.48, driftLat: 0.05 };
         const gnssTripodSite = { lat: 0.24, lon: -0.42, driftLon: 0.48, driftLat: -0.04 };
 
-        // Moving Quadcopter UAVs with scan cones
         const uavConfigs = [
             { rxFactor: 1.18, ryFactor: 0.88, tilt: -0.32, speed: 0.62, offset: 0.8, scale: 0.9 },
             { rxFactor: 1.26, ryFactor: 0.66, tilt: 0.42, speed: -0.54, offset: 3.1, scale: 0.86 },
@@ -1052,11 +1217,7 @@
             const x = Math.cos(lat) * Math.sin(lon + rotY);
             const y = Math.sin(lat);
             const z = Math.cos(lat) * Math.cos(lon + rotY);
-            return {
-                x: cx + x * radius,
-                y: cy - y * radius,
-                z: z
-            };
+            return { x: cx + x * radius, y: cy - y * radius, z: z };
         }
 
         function getRingPoint(cx, cy, radius, ring, angle) {
@@ -1066,11 +1227,7 @@
             const ly = Math.sin(angle) * ry;
             const cosT = Math.cos(ring.tilt);
             const sinT = Math.sin(ring.tilt);
-            return {
-                x: cx + lx * cosT - ly * sinT,
-                y: cy + lx * sinT + ly * cosT,
-                depth: Math.sin(angle)
-            };
+            return { x: cx + lx * cosT - ly * sinT, y: cy + lx * sinT + ly * cosT, depth: Math.sin(angle) };
         }
 
         function drawWrappedRasterSphere(cx, cy, radius, rotY) {
@@ -1101,27 +1258,18 @@
 
                 const topY = Math.min(y1, y2);
                 const leftX = cx - bandW * 0.5;
-
                 const w1Frac = firstPartW / sw;
-                ctx.drawImage(
-                    sourceObj,
-                    srcX, srcY, firstPartW, sliceH,
-                    leftX, topY, bandW * w1Frac, bandH
-                );
+
+                ctx.drawImage(sourceObj, srcX, srcY, firstPartW, sliceH, leftX, topY, bandW * w1Frac, bandH);
 
                 if (firstPartW < sw) {
                     const remW = sw - firstPartW;
                     const w2Frac = remW / sw;
-                    ctx.drawImage(
-                        sourceObj,
-                        0, srcY, remW, sliceH,
-                        leftX + bandW * w1Frac, topY, bandW * w2Frac, bandH
-                    );
+                    ctx.drawImage(sourceObj, 0, srcY, remW, sliceH, leftX + bandW * w1Frac, topY, bandW * w2Frac, bandH);
                 }
             }
         }
 
-        // Thicker / bolder blue solar-panel satellites
         function drawBlueSolarSatellite(pt, tilt) {
             ctx.save();
             ctx.translate(pt.x, pt.y);
@@ -1147,14 +1295,6 @@
                 ctx.strokeStyle = '#bfdbfe';
                 ctx.lineWidth = 0.95;
                 ctx.strokeRect(wx, -4.8, 10, 9.6);
-
-                ctx.strokeStyle = 'rgba(219, 234, 254, 0.55)';
-                ctx.lineWidth = 0.55;
-                ctx.beginPath();
-                ctx.moveTo(wx + 3.3, -4.8); ctx.lineTo(wx + 3.3, 4.8);
-                ctx.moveTo(wx + 6.6, -4.8); ctx.lineTo(wx + 6.6, 4.8);
-                ctx.moveTo(wx, 0); ctx.lineTo(wx + 10, 0);
-                ctx.stroke();
             });
 
             ctx.fillStyle = '#f1f5f9';
@@ -1169,7 +1309,6 @@
         function drawYellowSurveyor(x, y, t) {
             ctx.save();
             ctx.translate(x, y);
-
             for (let i = 0; i < 2; i++) {
                 const p = (t * 0.85 + i * 0.5) % 1;
                 ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - p) * 0.65})`;
@@ -1178,47 +1317,39 @@
                 ctx.arc(0, 0, 6 + p * 18, 0, Math.PI * 2);
                 ctx.stroke();
             }
-
             ctx.strokeStyle = '#facc15';
             ctx.fillStyle = '#facc15';
             ctx.lineWidth = 1.7;
-
             ctx.beginPath();
             ctx.arc(0, -10, 2.5, 0, Math.PI * 2);
             ctx.fill();
-
             ctx.beginPath();
             ctx.moveTo(0, -7.5); ctx.lineTo(0, -1.5);
             ctx.moveTo(-4, -5.5); ctx.lineTo(4, -5.5);
             ctx.moveTo(0, -1.5); ctx.lineTo(-3.2, 4.5);
             ctx.moveTo(0, -1.5); ctx.lineTo(3.2, 4.5);
             ctx.stroke();
-
             ctx.restore();
         }
 
         function drawGnssTripod(x, y, t) {
             ctx.save();
             ctx.translate(x, y);
-
             const pulse = (t * 0.85 + 0.35) % 1;
             ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - pulse) * 0.45})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.arc(0, -2, 5 + pulse * 14, 0, Math.PI * 2);
             ctx.stroke();
-
             ctx.strokeStyle = '#facc15';
             ctx.fillStyle = '#facc15';
             ctx.lineWidth = 1.5;
-
             ctx.fillRect(-2.5, -11, 5, 3);
             ctx.beginPath();
             ctx.moveTo(0, -8); ctx.lineTo(0, -2);
             ctx.moveTo(0, -3); ctx.lineTo(-4.5, 4);
             ctx.moveTo(0, -3); ctx.lineTo(4.5, 4);
             ctx.stroke();
-
             ctx.restore();
         }
 
@@ -1226,46 +1357,29 @@
             ctx.save();
             ctx.translate(pt.x, pt.y);
             ctx.scale(cfg.scale, cfg.scale);
-
             const coneGrad = ctx.createLinearGradient(0, 0, -22, 26);
             coneGrad.addColorStop(0, 'rgba(45, 212, 191, 0.34)');
             coneGrad.addColorStop(1, 'rgba(45, 212, 191, 0.02)');
             ctx.fillStyle = coneGrad;
             ctx.beginPath();
-            ctx.moveTo(0, 2);
-            ctx.lineTo(-24, 20);
-            ctx.lineTo(4, 28);
+            ctx.moveTo(0, 2); ctx.lineTo(-24, 20); ctx.lineTo(4, 28);
             ctx.closePath();
             ctx.fill();
-
             ctx.strokeStyle = '#cbd5e1';
             ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.moveTo(-9, -6); ctx.lineTo(9, 6);
             ctx.moveTo(9, -6); ctx.lineTo(-9, 6);
             ctx.stroke();
-
             ctx.fillStyle = '#0f172a';
             ctx.strokeStyle = '#5eead4';
             ctx.lineWidth = 1.1;
             ctx.fillRect(-4, -3, 8, 6);
             ctx.strokeRect(-4, -3, 8, 6);
-
-            const bladeSpan = 3 + Math.abs(Math.cos(t * 24)) * 3.5;
-            [[-9, -6], [9, -6], [-9, 6], [9, 6]].forEach(([bx, by]) => {
-                ctx.strokeStyle = 'rgba(226, 232, 240, 0.85)';
-                ctx.lineWidth = 1.1;
-                ctx.beginPath();
-                ctx.moveTo(bx - bladeSpan, by);
-                ctx.lineTo(bx + bladeSpan, by);
-                ctx.stroke();
-            });
-
             ctx.restore();
         }
 
         function drawSphericalRasterGlobe(cx, cy, radius, rotY, t) {
-            // Soft outer atmospheric scattering halo (no hard border)
             const outerAtmo = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.24);
             outerAtmo.addColorStop(0, 'rgba(125, 211, 252, 0.35)');
             outerAtmo.addColorStop(0.45, 'rgba(56, 189, 248, 0.14)');
@@ -1275,27 +1389,21 @@
             ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
             ctx.fill();
 
-            // Outer orbital rings + satellite positions
             const satTargets = [];
             orbitRings.forEach((ring, idx) => {
                 ctx.save();
                 ctx.translate(cx, cy);
                 ctx.rotate(ring.tilt);
-                ctx.strokeStyle = idx % 2 === 0
-                    ? 'rgba(56, 189, 248, 0.22)'
-                    : 'rgba(94, 234, 212, 0.16)';
+                ctx.strokeStyle = idx % 2 === 0 ? 'rgba(56, 189, 248, 0.22)' : 'rgba(94, 234, 212, 0.16)';
                 ctx.lineWidth = 1.1;
                 ctx.beginPath();
                 ctx.ellipse(0, 0, radius * ring.rxFactor, radius * ring.ryFactor, 0, 0, Math.PI * 2);
                 ctx.stroke();
                 ctx.restore();
-
                 const angle = t * ring.speed + ring.offset;
-                const satPt = getRingPoint(cx, cy, radius, ring, angle);
-                satTargets.push({ pt: satPt, tilt: ring.tilt });
+                satTargets.push({ pt: getRingPoint(cx, cy, radius, ring, angle), tilt: ring.tilt });
             });
 
-            // Clip inside Earth sphere
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -1303,7 +1411,6 @@
 
             ctx.fillStyle = '#07243d';
             ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-
             drawWrappedRasterSphere(cx, cy, radius, rotY);
 
             borderPolylines.forEach(poly => {
@@ -1344,17 +1451,13 @@
                 }
             });
 
-            const sphereShade = ctx.createRadialGradient(
-                cx - radius * 0.30, cy - radius * 0.30, radius * 0.45,
-                cx, cy, radius
-            );
+            const sphereShade = ctx.createRadialGradient(cx - radius * 0.30, cy - radius * 0.30, radius * 0.45, cx, cy, radius);
             sphereShade.addColorStop(0, 'rgba(255, 255, 255, 0.06)');
             sphereShade.addColorStop(0.75, 'rgba(2, 6, 23, 0.08)');
             sphereShade.addColorStop(0.92, 'rgba(125, 211, 252, 0.18)');
             sphereShade.addColorStop(1, 'rgba(2, 6, 23, 0.92)');
             ctx.fillStyle = sphereShade;
             ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-
             ctx.restore();
 
             const survLat = surveyorSite.lat + Math.sin(t * 0.6) * surveyorSite.driftLat;
@@ -1369,9 +1472,7 @@
                 const origin = idx % 2 === 0 ? survPt : gnssPt;
                 if (origin.z > 0.05) {
                     ctx.save();
-                    ctx.strokeStyle = idx % 2 === 0
-                        ? 'rgba(250, 204, 21, 0.36)'
-                        : 'rgba(94, 234, 212, 0.30)';
+                    ctx.strokeStyle = idx % 2 === 0 ? 'rgba(250, 204, 21, 0.36)' : 'rgba(94, 234, 212, 0.30)';
                     ctx.setLineDash([4, 5]);
                     ctx.lineDashOffset = -t * 28;
                     ctx.lineWidth = 1.15;
@@ -1379,22 +1480,12 @@
                     ctx.moveTo(origin.x, origin.y);
                     ctx.lineTo(s.pt.x, s.pt.y);
                     ctx.stroke();
-
-                    const u = (t * 0.45 + idx * 0.27) % 1;
-                    const px = origin.x + (s.pt.x - origin.x) * u;
-                    const py = origin.y + (s.pt.y - origin.y) * u;
-                    ctx.setLineDash([]);
-                    ctx.fillStyle = idx % 2 === 0 ? '#facc15' : '#5eead4';
-                    ctx.beginPath();
-                    ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-                    ctx.fill();
                     ctx.restore();
                 }
             });
 
             if (gnssPt.z > 0.05) drawGnssTripod(gnssPt.x, gnssPt.y, t);
             if (survPt.z > 0.05) drawYellowSurveyor(survPt.x, survPt.y, t);
-
             satTargets.forEach(s => drawBlueSolarSatellite(s.pt, s.tilt));
 
             uavConfigs.forEach(cfg => {
@@ -1437,7 +1528,6 @@
             const rotY = t * 0.32;
 
             drawSphericalRasterGlobe(cx, cy, radius, rotY, t);
-
             requestAnimationFrame(animateGeospatialScene);
         }
         requestAnimationFrame(animateGeospatialScene);
@@ -1447,9 +1537,7 @@
                 title: "Comprehensive Exploration Analysis & Groundwater Potential",
                 meta: "Syria, Aleppo Governorate, Al-Bab | Mineral & Groundwater",
                 img: "Tube_Well_Img.jpg",
-                maps: [
-                    { label: "Tube Well Map", src: "Tube_Well_Img.jpg" }
-                ],
+                maps: [{ label: "Tube Well Map", src: "Tube_Well_Img.jpg" }],
                 scope: "Multi-source spatial analysis, groundwater potential mapping, geological structure inference, and identification of recommended drilling points.",
                 formats: "QGIS Projects, GeoTIFF, Shapefiles, Technical Report.",
                 dataUrl: "Syria, Aleppo Governorate, Al-Bab.zip"
@@ -1483,12 +1571,8 @@
                 title: "EnMAP-Box Hyperspectral Data Workflows & Mineral Mapping",
                 meta: "Hyperspectral Remote Sensing | Mineral Exploration",
                 img: "Enmap box.jpg",
-                maps: [
-                    { label: "EnMAP-Box Mineral Map (Enmap box.jpg)", src: "Enmap box.jpg" }
-                ],
-                extraFiles: [
-                    { label: "Download Report (Report.pdf)", href: "Report.pdf" }
-                ],
+                maps: [{ label: "EnMAP-Box Mineral Map (Enmap box.jpg)", src: "Enmap box.jpg" }],
+                extraFiles: [{ label: "Download Report (Report.pdf)", href: "Report.pdf" }],
                 scope: "EnMAP-Box and hyperspectral data workflows supporting the full process, including data preprocessing, mineral mapping using spectral libraries and spectral matching techniques, and pixel-based classification.",
                 formats: "EnMAP-Box Map (.JPG), Technical Report (.PDF), Spectral Signatures."
             },
@@ -1496,9 +1580,7 @@
                 title: "Manuscript Assessment & Technical Evaluation",
                 meta: "Peer Review & Omdena | Technical Writing",
                 img: "Blog Post.jpeg",
-                maps: [
-                    { label: "Blog Post", src: "Blog Post.jpeg" }
-                ],
+                maps: [{ label: "Blog Post", src: "Blog Post.jpeg" }],
                 extraFiles: [
                     { label: "Download Introduction.docx", href: "Introduction.docx" },
                     { label: "Download Omdena_01_D.docx", href: "Omdena_01_D.docx" }
@@ -1522,9 +1604,7 @@
                     { label: "Yearly Spatial Distribution (Hail)", src: "Yearly Spatial Distribution of Hail Events of New Mexico.jpg" },
                     { label: "Graph", src: "Graph.jpeg" }
                 ],
-                extraFiles: [
-                    { label: "Download Strom Data.csv", href: "Strom Data.csv" }
-                ],
+                extraFiles: [{ label: "Download Strom Data.csv", href: "Strom Data.csv" }],
                 scope: "6-year spatiotemporal and trend analysis of hail and high-wind severe weather events across New Mexico, including event distribution maps, yearly spatial patterns, magnitude-based trends, statistical graphs, Kernel Density Estimation (KDE) hotspots, and storm dataset.",
                 formats: "Thematic Maps (.JPG / .JPEG), CSV Storm Dataset (Strom Data.csv)."
             },
@@ -1631,12 +1711,8 @@
                 title: "Google Earth Engine: Snow Cover & Hydrology",
                 meta: "British Columbia, Canada (~1000 km²) | GEE",
                 img: "Snow Cover.jpeg",
-                maps: [
-                    { label: "Snow Cover Map (Snow Cover.jpeg)", src: "Snow Cover.jpeg" }
-                ],
-                extraFiles: [
-                    { label: "Download GEE Code (Snow_Cover_GEECODE.txt)", href: "Snow_Cover_GEECODE.txt" }
-                ],
+                maps: [{ label: "Snow Cover Map (Snow Cover.jpeg)", src: "Snow Cover.jpeg" }],
+                extraFiles: [{ label: "Download GEE Code (Snow_Cover_GEECODE.txt)", href: "Snow_Cover_GEECODE.txt" }],
                 scope: "Executed GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).",
                 formats: "Snow Cover Map (.JPEG), GEE Script (.TXT), GeoTIFFs, Hydrographs."
             },
