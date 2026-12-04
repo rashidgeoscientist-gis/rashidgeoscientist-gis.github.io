@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rashid Menhas | Geoscientist, GIS & Remote Sensing Specialist</title>
-    <!-- Client-side Libraries for Live View-Only Rendering of DOCX, PPTX, KMZ, ZIP -->
+    <!-- Client-side Libraries for Live View-Only Rendering of DOCX & ZIP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
     <style>
@@ -612,7 +612,7 @@
         .detail-box h4 { font-size: 0.8rem; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; font-weight: 800; letter-spacing: 0.6px; }
         .detail-box p { font-size: 0.9rem; color: #e2e8f0; }
 
-        /* Live Document / Layer / Archive Viewer Card */
+        /* Project Files & Native App Launch Card */
         .view-files-card {
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid var(--border-subtle);
@@ -649,21 +649,21 @@
             color: var(--accent);
             border-color: var(--accent);
         }
-        .earth-direct-link {
+        .native-open-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             background: rgba(16, 185, 129, 0.16);
             border: 1px solid rgba(16, 185, 129, 0.45);
             color: var(--accent-secondary);
-            text-decoration: none;
-            padding: 7px 12px;
+            padding: 7px 13px;
             border-radius: 8px;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
+            cursor: pointer;
             transition: all 0.2s ease;
         }
-        .earth-direct-link:hover {
+        .native-open-btn:hover, .native-open-btn.active {
             background: var(--accent-secondary);
             color: #020617;
         }
@@ -702,8 +702,8 @@
         }
         .live-viewer-stage {
             width: 100%;
-            min-height: 220px;
-            max-height: 460px;
+            min-height: 150px;
+            max-height: 440px;
             overflow: auto;
             background: #040b1a;
             border: 1px solid var(--border-subtle);
@@ -714,7 +714,7 @@
         }
         .live-viewer-stage iframe {
             width: 100%;
-            height: 430px;
+            height: 420px;
             border: none;
             border-radius: 6px;
             background: #1e293b;
@@ -744,20 +744,6 @@
             color: var(--accent);
             position: sticky;
             top: 0;
-        }
-        .slide-card {
-            background: rgba(15, 23, 42, 0.9);
-            border: 1px solid rgba(0, 242, 254, 0.24);
-            border-left: 3px solid var(--accent);
-            border-radius: 8px;
-            padding: 12px 14px;
-            margin-bottom: 10px;
-        }
-        .slide-card h5 {
-            color: var(--accent);
-            font-size: 0.8rem;
-            margin-bottom: 6px;
-            text-transform: uppercase;
         }
         .zip-tree-list {
             list-style: none;
@@ -966,7 +952,7 @@
     <section id="projects">
         <div class="section-header">
             <h2 class="section-title">Interactive Geological & Geospatial Project Gallery</h2>
-            <p class="section-subtitle">Inspect geological & geospatial deliverables in view-only mode with multi-map switching, direct Google Earth links for KML/KMZ, live document/layer/archive viewer, and zoom inspection (37+ successful global projects).</p>
+            <p class="section-subtitle">Inspect geological & geospatial deliverables with multi-map switching, direct Google Earth Pro & PowerPoint file opening, archive inspection, and zoom controls (37+ successful global projects).</p>
         </div>
 
         <div class="filter-buttons">
@@ -1017,8 +1003,8 @@
                 </div>
                 <div class="project-body">
                     <h3>Natural Resource Identification (Granite, Marble, Quartzite)</h3>
-                    <p>Remote sensing & terrain analysis for identifying Granite, Marble, Quartzite, and Elevation in Brazil with visual maps and spatial KMZ layers.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>Live Viewer + Zoom</span></div>
+                    <p>Remote sensing & terrain analysis for identifying Granite, Marble, Quartzite, and Elevation in Brazil with visual maps and Google Earth Pro KMZ layers.</p>
+                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>Google Earth Pro + Zoom</span></div>
                 </div>
             </div>
 
@@ -1029,7 +1015,7 @@
                 <div class="project-body">
                     <h3>Hydrothermal Alteration & Mineral Identification</h3>
                     <p>Remote sensing & GIS mineral identification (PCA, band ratios, Landsat-8 & Sentinel-2, Li pegmatites, DEM, geology, spatial layers & report) for 27.06 km² AOI.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & PDF/KMZ</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Click to View Maps & PDF/KMZ</span><span>Google Earth Pro + Zoom</span></div>
                 </div>
             </div>
 
@@ -1039,8 +1025,8 @@
                 </div>
                 <div class="project-body">
                     <h3>Historic Waterfront Map Georeferencing</h3>
-                    <p>Georeferencing historic Newport maps (1850–1950) with visual overlays, historical comparison maps, plus KML overlay and AutoCAD guidance videos.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & Videos</span><span>Live Viewer + Zoom</span></div>
+                    <p>Georeferencing historic Newport maps (1850–1950) with visual overlays, historical comparison maps, Google Earth Pro KMZ layers, PowerPoint presentation, ECW archive, and videos.</p>
+                    <div class="inspect-hint"><span>Click to View Maps, KMZ & PPT</span><span>Google Earth + PPT + Zoom</span></div>
                 </div>
             </div>
 
@@ -1117,7 +1103,7 @@
                 <div class="project-body">
                     <h3>Gold Placer Searching Points & Regional Mapping</h3>
                     <p>Geospatial mapping for Central African Republic including gold placer points, deep searching points layers, and regional/AOI maps.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>Google Earth Pro + Zoom</span></div>
                 </div>
             </div>
 
@@ -1127,8 +1113,8 @@
                 </div>
                 <div class="project-body">
                     <h3>Remote Sensing & Mineral Exploration – Online Training</h3>
-                    <p>Designed and delivered a client-based online training course with presentations, learning guides, and hands-on workflows in preprocessing, band ratios, PCA, Crosta, and spectral analysis across ArcGIS, QGIS, and ENVI.</p>
-                    <div class="inspect-hint"><span>Click to View Visuals & PPTX</span><span>Live Viewer + Zoom</span></div>
+                    <p>Designed and delivered a client-based online training course with PowerPoint presentations, learning guides, and hands-on workflows in preprocessing, band ratios, PCA, Crosta, and spectral analysis across ArcGIS, QGIS, and ENVI.</p>
+                    <div class="inspect-hint"><span>Click to View Visuals & PPTX</span><span>Open in PowerPoint + Zoom</span></div>
                 </div>
             </div>
 
@@ -1243,12 +1229,12 @@
             </div>
 
             <div class="view-files-card" id="mFilesCard" style="display:none;">
-                <h4>Live Document, Layer & Archive Viewer (Click Any File to Open)</h4>
+                <h4>Project Files (KML/KMZ → Google Earth Pro • PPTX → PowerPoint)</h4>
                 <div class="view-files-list" id="mFilesList"></div>
                 <div class="file-inspector-panel" id="mFileInspector">
                     <div class="file-inspector-header">
                         <div class="file-inspector-title" id="mFileInspTitle"></div>
-                        <span class="file-inspector-badge" id="mFileInspBadge">LIVE VIEW</span>
+                        <span class="file-inspector-badge" id="mFileInspBadge">FILE STATUS</span>
                     </div>
                     <div class="live-viewer-stage" id="mLiveStage"></div>
                 </div>
@@ -1811,7 +1797,7 @@
                 ],
                 files: ["Granite.kmz", "Marble.kmz", "Quartzite.kmz"],
                 scope: "Remote sensing, elevation, and spatial resource assessment for identifying Granite, Marble, and Quartzite occurrences across Brazil with PNG maps and KMZ layers.",
-                formats: "PNG Maps, KMZ Spatial Layers."
+                formats: "PNG Maps, KMZ Spatial Layers (Google Earth Pro)."
             },
             p10: {
                 title: "Hydrothermal Alteration & Mineral Identification",
@@ -2024,21 +2010,18 @@
                 .replace(/>/g, '>');
         }
 
-        function openDirectInGoogleEarth(fileName) {
+        function triggerNativeFileOpen(fileName) {
             const encodedUrl = encodeURI(fileName);
-            const earthWebUrl = 'https://earth.google.com/web/';
-            // Trigger file download/open for desktop Google Earth Pro and open Google Earth Web in a new tab
             const a = document.createElement('a');
             a.href = encodedUrl;
             a.download = fileName;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            window.open(earthWebUrl, '_blank', 'noopener,noreferrer');
         }
 
-        async function renderLiveFile(fileName, btnEl) {
-            document.querySelectorAll('.view-file-chip').forEach(c => c.classList.remove('active'));
+        function openInNativeApp(fileName, appName, btnEl) {
+            document.querySelectorAll('.view-file-chip, .native-open-btn').forEach(c => c.classList.remove('active'));
             if (btnEl) btnEl.classList.add('active');
 
             const panel = document.getElementById('mFileInspector');
@@ -2048,15 +2031,36 @@
 
             panel.style.display = 'block';
             titleEl.innerText = fileName;
+            badgeEl.innerText = appName.toUpperCase();
+
+            triggerNativeFileOpen(fileName);
+
+            stage.innerHTML = `
+                <div style="color:#10b981; font-weight:700; margin-bottom:6px;">
+                    Opening "${escapeHtml(fileName)}" for ${escapeHtml(appName)}...
+                </div>
+                <div style="color:#cbd5e1; font-size:0.84rem; line-height:1.55;">
+                    File triggered from repository root (<code>${escapeHtml(fileName)}</code>).<br>
+                    Note: The viewer must already have <strong>${escapeHtml(appName)}</strong> installed on their system so the file opens directly in that application.
+                </div>
+            `;
+        }
+
+        async function renderLiveFile(fileName, btnEl) {
+            document.querySelectorAll('.view-file-chip, .native-open-btn').forEach(c => c.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+
+            const panel = document.getElementById('mFileInspector');
+            const titleEl = document.getElementById('mFileInspTitle');
+            const badgeEl = document.getElementById('mFileInspBadge');
+            const stage = document.getElementById('mLiveStage');
+
+            panel.style.display = 'block';
+            titleEl.innerText = fileName;
+            stage.innerHTML = '<div style="color:#94a3b8;">Loading <strong>' + escapeHtml(fileName) + '</strong>...</div>';
 
             const ext = fileName.split('.').pop().toLowerCase();
             const encodedUrl = encodeURI(fileName);
-
-            if (ext === 'kml' || ext === 'kmz') {
-                openDirectInGoogleEarth(fileName);
-            }
-
-            stage.innerHTML = '<div style="color:#94a3b8;">Loading live preview of <strong>' + escapeHtml(fileName) + '</strong>...</div>';
 
             try {
                 if (ext === 'pdf') {
@@ -2075,107 +2079,6 @@
                     const arrayBuffer = await resp.arrayBuffer();
                     const result = await mammoth.convertToHtml({ arrayBuffer });
                     stage.innerHTML = `<div class="doc-rendered">${result.value || '<p>(Empty document)</p>'}</div>`;
-
-                } else if (ext === 'pptx') {
-                    badgeEl.innerText = 'POWERPOINT (.PPTX) LIVE SLIDES';
-                    const arrayBuffer = await resp.arrayBuffer();
-                    const zip = await JSZip.loadAsync(arrayBuffer);
-
-                    const slideNames = Object.keys(zip.files)
-                        .filter(n => /^ppt\/slides\/slide\d+\.xml$/i.test(n))
-                        .sort((a, b) => parseInt(a.match(/slide(\d+)\.xml/i)[1], 10) - parseInt(b.match(/slide(\d+)\.xml/i)[1], 10));
-
-                    const mediaMap = {};
-                    for (const path of Object.keys(zip.files)) {
-                        if (/^ppt\/media\/.+\.(png|jpg|jpeg|gif|webp)$/i.test(path) && !zip.files[path].dir) {
-                            const mExt = path.split('.').pop().toLowerCase();
-                            const mime = mExt === 'jpg' ? 'image/jpeg' : `image/${mExt}`;
-                            const b64 = await zip.files[path].async('base64');
-                            mediaMap[path.split('/').pop().toLowerCase()] = `data:${mime};base64,${b64}`;
-                        }
-                    }
-
-                    let slidesHtml = '';
-                    for (let i = 0; i < slideNames.length; i++) {
-                        const sPath = slideNames[i];
-                        const sNum = sPath.match(/slide(\d+)\.xml/i)[1];
-                        const xmlStr = await zip.files[sPath].async('string');
-                        const doc = new DOMParser().parseFromString(xmlStr, 'application/xml');
-                        const texts = Array.from(doc.getElementsByTagNameNS('*', 't')).map(t => t.textContent.trim()).filter(Boolean);
-
-                        const relPath = `ppt/slides/_rels/slide${sNum}.xml.rels`;
-                        const slideImages = [];
-                        if (zip.files[relPath]) {
-                            const relStr = await zip.files[relPath].async('string');
-                            const relDoc = new DOMParser().parseFromString(relStr, 'application/xml');
-                            const rels = Array.from(relDoc.getElementsByTagNameNS('*', 'Relationship'));
-                            rels.forEach(r => {
-                                const target = (r.getAttribute('Target') || '').split('/').pop().toLowerCase();
-                                if (mediaMap[target]) slideImages.push(mediaMap[target]);
-                            });
-                        }
-
-                        let bodyHtml = '';
-                        if (texts.length > 0) {
-                            bodyHtml += `<p style="margin-bottom:8px;">${escapeHtml(texts.join(' '))}</p>`;
-                        }
-                        if (slideImages.length > 0) {
-                            bodyHtml += slideImages.map(src => `<img src="${src}" alt="Slide ${sNum}" style="max-width:100%; max-height:280px; border-radius:6px; margin-top:6px; border:1px solid rgba(148,163,184,0.25);">`).join('');
-                        }
-                        if (!bodyHtml) {
-                            bodyHtml = '<p style="color:#94a3b8;">(Empty / Shape-only slide)</p>';
-                        }
-
-                        slidesHtml += `<div class="slide-card"><h5>Slide ${i + 1} of ${slideNames.length}</h5>${bodyHtml}</div>`;
-                    }
-                    stage.innerHTML = slidesHtml || '<div>No slides found inside PPTX.</div>';
-
-                } else if (ext === 'kml' || ext === 'kmz') {
-                    badgeEl.innerText = 'GOOGLE EARTH LINKED';
-                    let kmlStr = '';
-                    let kmlLabel = fileName;
-                    const embeddedImages = [];
-
-                    if (ext === 'kmz') {
-                        const arrayBuffer = await resp.arrayBuffer();
-                        const zip = await JSZip.loadAsync(arrayBuffer);
-                        const allEntries = Object.keys(zip.files).filter(k => !zip.files[k].dir);
-                        const kmlKey = allEntries.find(n => n.toLowerCase().endsWith('.kml'));
-                        if (kmlKey) {
-                            kmlLabel = kmlKey;
-                            kmlStr = await zip.files[kmlKey].async('string');
-                        }
-                        for (const entry of allEntries) {
-                            if (/\.(png|jpg|jpeg|gif|webp)$/i.test(entry)) {
-                                const mExt = entry.split('.').pop().toLowerCase();
-                                const mime = mExt === 'jpg' ? 'image/jpeg' : `image/${mExt}`;
-                                const b64 = await zip.files[entry].async('base64');
-                                embeddedImages.push({ name: entry, src: `data:${mime};base64,${b64}` });
-                            }
-                        }
-                    } else {
-                        kmlStr = await resp.text();
-                    }
-
-                    let html = `<div style="margin-bottom:10px; color:#10b981; font-weight:700;">Google Earth Web opened in a new tab & "${escapeHtml(fileName)}" triggered for desktop Google Earth Pro.</div>`;
-                    if (kmlStr) {
-                        const kmlDoc = new DOMParser().parseFromString(kmlStr, 'application/xml');
-                        const allEls = Array.from(kmlDoc.getElementsByTagName('*'));
-                        const coordEls = allEls.filter(el => el.localName === 'coordinates' && el.textContent.trim());
-                        html += `<div style="margin-bottom:8px; color:#00f2fe; font-size:0.8rem;">Source: ${escapeHtml(kmlLabel)} • Coordinate Blocks: ${coordEls.length} • Embedded Images: ${embeddedImages.length}</div>`;
-                        if (coordEls.length > 0) {
-                            html += '<table class="csv-table"><thead><tr><th>#</th><th>Geometry</th><th>First Coordinate (Lon, Lat, Alt)</th></tr></thead><tbody>';
-                            coordEls.slice(0, 60).forEach((cEl, idx) => {
-                                const firstPt = cEl.textContent.trim().split(/\s+/)[0];
-                                html += `<tr><td>${idx + 1}</td><td>${escapeHtml(cEl.parentNode?.localName || 'Geometry')}</td><td>${escapeHtml(firstPt)}</td></tr>`;
-                            });
-                            html += '</tbody></table>';
-                        }
-                    }
-                    if (embeddedImages.length > 0) {
-                        html += embeddedImages.map(im => `<div style="margin-top:10px;"><img src="${im.src}" alt="${escapeHtml(im.name)}" style="max-width:100%; max-height:240px; border-radius:6px;"></div>`).join('');
-                    }
-                    stage.innerHTML = html;
 
                 } else if (ext === 'zip') {
                     badgeEl.innerText = 'ZIP ARCHIVE LIVE CONTENTS';
@@ -2216,10 +2119,10 @@
                     stage.innerHTML = `<pre style="font-family:Consolas,monospace; font-size:0.78rem; white-space:pre-wrap; color:#e2e8f0;">${escapeHtml(txt)}</pre>`;
                 }
             } catch (err) {
-                badgeEl.innerText = 'PREVIEW NOTICE';
+                badgeEl.innerText = 'FILE NOTICE';
                 stage.innerHTML = `
                     <div style="color:#fbbf24; line-height:1.6;">
-                        <strong>Could not open live preview:</strong> ${escapeHtml(err.message)}<br>
+                        <strong>Could not open file:</strong> ${escapeHtml(err.message)}<br>
                         Make sure you are viewing over HTTP/HTTPS (GitHub Pages or Live Server) and the exact file exists in the root directory.
                     </div>`;
             }
@@ -2298,17 +2201,25 @@
             inspector.style.display = 'none';
 
             if (p.files && p.files.length > 0) {
-                p.files.forEach((fileName, idx) => {
+                let firstNonNativeBtn = null;
+                let firstNonNativeFile = null;
+
+                p.files.forEach((fileName) => {
                     const ext = fileName.split('.').pop().toLowerCase();
                     if (ext === 'kml' || ext === 'kmz') {
-                        const earthBtn = document.createElement('a');
-                        earthBtn.className = 'earth-direct-link';
-                        earthBtn.href = 'https://earth.google.com/web/';
-                        earthBtn.target = '_blank';
-                        earthBtn.rel = 'noopener noreferrer';
-                        earthBtn.innerText = `🌍 ${fileName} → Google Earth`;
-                        earthBtn.onclick = () => openDirectInGoogleEarth(fileName);
+                        const earthBtn = document.createElement('button');
+                        earthBtn.type = 'button';
+                        earthBtn.className = 'native-open-btn';
+                        earthBtn.innerText = `${fileName} (Google Earth Pro)`;
+                        earthBtn.onclick = () => openInNativeApp(fileName, 'Google Earth Pro', earthBtn);
                         filesList.appendChild(earthBtn);
+                    } else if (ext === 'ppt' || ext === 'pptx') {
+                        const pptBtn = document.createElement('button');
+                        pptBtn.type = 'button';
+                        pptBtn.className = 'native-open-btn';
+                        pptBtn.innerText = `${fileName} (PowerPoint)`;
+                        pptBtn.onclick = () => openInNativeApp(fileName, 'Microsoft PowerPoint', pptBtn);
+                        filesList.appendChild(pptBtn);
                     } else {
                         const btn = document.createElement('button');
                         btn.type = 'button';
@@ -2316,11 +2227,16 @@
                         btn.innerText = fileName;
                         btn.onclick = () => renderLiveFile(fileName, btn);
                         filesList.appendChild(btn);
-                        if (idx === 0) {
-                            renderLiveFile(fileName, btn);
+                        if (!firstNonNativeBtn) {
+                            firstNonNativeBtn = btn;
+                            firstNonNativeFile = fileName;
                         }
                     }
                 });
+
+                if (firstNonNativeBtn && firstNonNativeFile) {
+                    renderLiveFile(firstNonNativeFile, firstNonNativeBtn);
+                }
                 filesCard.style.display = 'block';
             } else {
                 filesCard.style.display = 'none';
