@@ -612,7 +612,7 @@
         .detail-box h4 { font-size: 0.8rem; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; font-weight: 800; letter-spacing: 0.6px; }
         .detail-box p { font-size: 0.9rem; color: #e2e8f0; }
 
-        /* Project Files & Native App Launch Card */
+        /* Project Files Download Card */
         .view-files-card {
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid var(--border-subtle);
@@ -633,23 +633,7 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-        .view-file-chip {
-            background: rgba(2, 6, 23, 0.88);
-            border: 1px solid rgba(0, 242, 254, 0.32);
-            color: #e2e8f0;
-            padding: 7px 13px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .view-file-chip:hover, .view-file-chip.active {
-            background: rgba(0, 242, 254, 0.16);
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-        .native-open-btn {
+        .download-file-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -660,10 +644,11 @@
             border-radius: 8px;
             font-size: 0.78rem;
             font-weight: 700;
+            text-decoration: none;
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .native-open-btn:hover, .native-open-btn.active {
+        .download-file-btn:hover, .download-file-btn.active {
             background: var(--accent-secondary);
             color: #020617;
         }
@@ -702,48 +687,13 @@
         }
         .live-viewer-stage {
             width: 100%;
-            min-height: 120px;
-            max-height: 440px;
-            overflow: auto;
+            min-height: 70px;
             background: #040b1a;
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
             padding: 14px;
             color: #e2e8f0;
             font-size: 0.86rem;
-        }
-        .live-viewer-stage iframe {
-            width: 100%;
-            height: 420px;
-            border: none;
-            border-radius: 6px;
-            background: #1e293b;
-        }
-        .doc-rendered h1, .doc-rendered h2, .doc-rendered h3 {
-            color: var(--accent);
-            margin: 12px 0 6px;
-        }
-        .doc-rendered p {
-            margin-bottom: 10px;
-            color: #e2e8f0;
-            line-height: 1.6;
-        }
-        .doc-rendered table, .csv-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 8px;
-            font-size: 0.78rem;
-        }
-        .doc-rendered td, .doc-rendered th, .csv-table td, .csv-table th {
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            padding: 6px 8px;
-            text-align: left;
-        }
-        .csv-table th {
-            background: rgba(0, 242, 254, 0.14);
-            color: var(--accent);
-            position: sticky;
-            top: 0;
         }
 
         .videos-grid {
@@ -942,7 +892,7 @@
     <section id="projects">
         <div class="section-header">
             <h2 class="section-title">Interactive Geological & Geospatial Project Gallery</h2>
-            <p class="section-subtitle">Inspect geological & geospatial deliverables with multi-map switching, Google Earth Pro & PowerPoint file launch, ZIP downloads, and zoom controls (37+ successful global projects).</p>
+            <p class="section-subtitle">Inspect geological & geospatial deliverables with multi-map switching, direct KML/KMZ, PPTX & ZIP downloads, and zoom controls (37+ successful global projects).</p>
         </div>
 
         <div class="filter-buttons">
@@ -993,8 +943,8 @@
                 </div>
                 <div class="project-body">
                     <h3>Natural Resource Identification (Granite, Marble, Quartzite)</h3>
-                    <p>Remote sensing & terrain analysis for identifying Granite, Marble, Quartzite, and Elevation in Brazil with visual maps and Google Earth Pro KMZ layers.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>Google Earth Pro + Zoom</span></div>
+                    <p>Remote sensing & terrain analysis for identifying Granite, Marble, Quartzite, and Elevation in Brazil with visual maps and downloadable KMZ layers.</p>
+                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>KMZ Download + Zoom</span></div>
                 </div>
             </div>
 
@@ -1005,7 +955,7 @@
                 <div class="project-body">
                     <h3>Hydrothermal Alteration & Mineral Identification</h3>
                     <p>Remote sensing & GIS mineral identification (PCA, band ratios, Landsat-8 & Sentinel-2, Li pegmatites, DEM, geology, spatial layers & report) for 27.06 km² AOI.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & PDF/KMZ</span><span>Google Earth Pro + Zoom</span></div>
+                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>KMZ Download + Zoom</span></div>
                 </div>
             </div>
 
@@ -1015,8 +965,8 @@
                 </div>
                 <div class="project-body">
                     <h3>Historic Waterfront Map Georeferencing</h3>
-                    <p>Georeferencing historic Newport maps (1850–1950) with visual overlays, historical comparison maps, Google Earth Pro KMZ layers, PowerPoint presentation, ECW ZIP archive, and videos.</p>
-                    <div class="inspect-hint"><span>Click to View Maps, KMZ, PPT & ZIP</span><span>Google Earth + PPT + ZIP</span></div>
+                    <p>Georeferencing historic Newport maps (1850–1950) with visual overlays, historical comparison maps, downloadable KMZ layers, PPTX presentation, ECW ZIP archive, and videos.</p>
+                    <div class="inspect-hint"><span>Click to View Maps, KMZ, PPT & ZIP</span><span>KMZ + PPT + ZIP</span></div>
                 </div>
             </div>
 
@@ -1060,7 +1010,7 @@
                 <div class="project-body">
                     <h3>EnMAP-Box Hyperspectral Data Workflows & Mineral Mapping</h3>
                     <p>End-to-end hyperspectral workflows in EnMAP-Box covering data preprocessing, mineral mapping via spectral libraries and spectral matching, and pixel-based classification.</p>
-                    <div class="inspect-hint"><span>Click to View Map & PDF</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Click to View Map</span><span>Live Viewer + Zoom</span></div>
                 </div>
             </div>
 
@@ -1071,7 +1021,7 @@
                 <div class="project-body">
                     <h3>Manuscript Assessment & Blog Post Analysis</h3>
                     <p>Assessment of manuscript and blog post for factual accuracy, conceptual coherence, introduction, and Omdena documentation.</p>
-                    <div class="inspect-hint"><span>Click to View Preview & DOCX</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Click to View Preview</span><span>Live Viewer + Zoom</span></div>
                 </div>
             </div>
 
@@ -1082,7 +1032,7 @@
                 <div class="project-body">
                     <h3>6-Year Spatiotemporal Hail Weather Analysis</h3>
                     <p>Spatiotemporal analysis of hail and high-wind events in New Mexico including event locations, yearly distribution, trend analysis, graphs, KDE hotspots, and dataset.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & CSV</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Click to View Maps</span><span>Live Viewer + Zoom</span></div>
                 </div>
             </div>
 
@@ -1093,7 +1043,7 @@
                 <div class="project-body">
                     <h3>Gold Placer Searching Points & Regional Mapping</h3>
                     <p>Geospatial mapping for Central African Republic including gold placer points, deep searching points layers, and regional/AOI maps.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>Google Earth Pro + Zoom</span></div>
+                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>KMZ Download + Zoom</span></div>
                 </div>
             </div>
 
@@ -1104,7 +1054,7 @@
                 <div class="project-body">
                     <h3>Remote Sensing & Mineral Exploration – Online Training</h3>
                     <p>Designed and delivered a client-based online training course with PowerPoint presentations, learning guides, and hands-on workflows in preprocessing, band ratios, PCA, Crosta, and spectral analysis across ArcGIS, QGIS, and ENVI.</p>
-                    <div class="inspect-hint"><span>Click to View Visuals & PPTX</span><span>Open in PowerPoint + Zoom</span></div>
+                    <div class="inspect-hint"><span>Click to View Visuals & PPTX</span><span>PPTX Download + Zoom</span></div>
                 </div>
             </div>
 
@@ -1115,7 +1065,7 @@
                 <div class="project-body">
                     <h3>Google Earth Engine: Snow Cover Duration & Hydrology</h3>
                     <p>Executed custom GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).</p>
-                    <div class="inspect-hint"><span>Click to View Map & Script</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Click to View Map</span><span>Live Viewer + Zoom</span></div>
                 </div>
             </div>
         </div>
@@ -1219,12 +1169,12 @@
             </div>
 
             <div class="view-files-card" id="mFilesCard" style="display:none;">
-                <h4 id="mFilesHeading">Project Files</h4>
+                <h4 id="mFilesHeading">Project Files (Download)</h4>
                 <div class="view-files-list" id="mFilesList"></div>
                 <div class="file-inspector-panel" id="mFileInspector">
                     <div class="file-inspector-header">
                         <div class="file-inspector-title" id="mFileInspTitle"></div>
-                        <span class="file-inspector-badge" id="mFileInspBadge">FILE STATUS</span>
+                        <span class="file-inspector-badge" id="mFileInspBadge">DOWNLOAD STARTED</span>
                     </div>
                     <div class="live-viewer-stage" id="mLiveStage"></div>
                 </div>
@@ -1786,8 +1736,8 @@
                     { label: "Elevation", src: "Elevation.png" }
                 ],
                 files: ["Granite.kmz", "Marble.kmz", "Quartzite.kmz"],
-                scope: "Remote sensing, elevation, and spatial resource assessment for identifying Granite, Marble, and Quartzite occurrences across Brazil with PNG maps and KMZ layers.",
-                formats: "PNG Maps, KMZ Spatial Layers (Google Earth Pro)."
+                scope: "Remote sensing, elevation, and spatial resource assessment for identifying Granite, Marble, and Quartzite occurrences across Brazil with PNG maps and downloadable KMZ layers.",
+                formats: "PNG Maps, KMZ Spatial Layers."
             },
             p10: {
                 title: "Hydrothermal Alteration & Mineral Identification",
@@ -1818,8 +1768,8 @@
                     "Important lithology.kmz",
                     "Project_Boundary.kmz"
                 ],
-                scope: "Conducted remote sensing and GIS-based hydrothermal alteration, mineral exploration, and lithological mapping (band ratios, PCA, Landsat-8 & Sentinel-2 composites, Li pegmatites, gold/copper/lepidolite/spodumene targets, DEM, and geology) for the 27.06 km² AOI, complete with KMZ layers and project report.",
-                formats: "Thematic Maps (.JPG / .PNG), KMZ Layers, Technical Report (.PDF)."
+                scope: "Conducted remote sensing and GIS-based hydrothermal alteration, mineral exploration, and lithological mapping (band ratios, PCA, Landsat-8 & Sentinel-2 composites, Li pegmatites, gold/copper/lepidolite/spodumene targets, DEM, and geology) for the 27.06 km² AOI, complete with downloadable KMZ layers.",
+                formats: "Thematic Maps (.JPG / .PNG), KMZ Layers."
             },
             p7: {
                 title: "Historic Waterfront Map Georeferencing",
@@ -1852,7 +1802,7 @@
                     "New Microsoft PowerPoint Presentation.pptx",
                     "ECW Files.zip"
                 ],
-                scope: "Georeferenced historic maps of Newport (1850–1950) to trace chronological waterfront and shipyard development, supported by KMZ layers, ECW ZIP archive, PPTX presentation, plus KML image overlay and AutoCAD guidance walkthrough videos.",
+                scope: "Georeferenced historic maps of Newport (1850–1950) to trace chronological waterfront and shipyard development, supported by downloadable KMZ layers, ECW ZIP archive, PPTX presentation, plus KML image overlay and AutoCAD guidance walkthrough videos.",
                 formats: "Historical Maps (.JPG / .PNG), KMZ Layers, ECW ZIP Archive, PPTX, Videos (.MOV)."
             },
             p1: {
@@ -1937,8 +1887,8 @@
                     { label: "Central African Republic AOI", src: "Central African Republic_Ao.jpg" }
                 ],
                 files: ["GOLD Placer_Deep searching Points.kmz", "GOLD Placer_Points.kmz"],
-                scope: "Geospatial and mineral exploration mapping for Central African Republic including regional and area-of-interest (AOI) maps along with Google Earth KMZ layers for gold placer points and deep searching targets.",
-                formats: "Thematic Maps (.JPG / .PNG), Google Earth Layers (.KMZ)."
+                scope: "Geospatial and mineral exploration mapping for Central African Republic including regional and area-of-interest (AOI) maps along with downloadable KMZ layers for gold placer points and deep searching targets.",
+                formats: "Thematic Maps (.JPG / .PNG), KMZ Layers."
             },
             p9: {
                 title: "Remote Sensing & Mineral Exploration – Online Training",
@@ -1953,7 +1903,7 @@
                     "Chapter01_IntroGIS.pptx",
                     "Electromagnetic Radiation_DataModels_Introduction.pptx"
                 ],
-                scope: "Designed and delivered a comprehensive online training course, including structured PowerPoint presentations (Chapter01_IntroGIS.pptx and Electromagnetic Radiation_DataModels_Introduction.pptx), instructional materials, and practical guidance on remote sensing fundamentals, satellite image preprocessing, band ratios, PCA, Crosta technique, and spectral analysis using ArcGIS, QGIS, and ENVI.",
+                scope: "Designed and delivered a comprehensive online training course, including downloadable PowerPoint presentations (Chapter01_IntroGIS.pptx and Electromagnetic Radiation_DataModels_Introduction.pptx), instructional materials, and practical guidance on remote sensing fundamentals, satellite image preprocessing, band ratios, PCA, Crosta technique, and spectral analysis using ArcGIS, QGIS, and ENVI.",
                 formats: "Visuals (.JPEG), PowerPoint Presentations (.PPTX), Instructional Guides."
             },
             p11: {
@@ -1999,19 +1949,21 @@
                 .replace(/>/g, '>');
         }
 
-        function triggerFileDownload(fileName) {
+        function triggerDownload(fileName) {
             const encodedUrl = encodeURI(fileName);
-            const a = document.createElement('a');
-            a.href = encodedUrl;
-            a.download = fileName;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            const link = document.createElement('a');
+            link.href = encodedUrl;
+            link.setAttribute('download', fileName);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
 
-        function handleAttachedFileClick(fileName, btnEl) {
-            document.querySelectorAll('.native-open-btn').forEach(c => c.classList.remove('active'));
+        function handleDownloadClick(fileName, btnEl) {
+            document.querySelectorAll('.download-file-btn').forEach(c => c.classList.remove('active'));
             if (btnEl) btnEl.classList.add('active');
+
+            triggerDownload(fileName);
 
             const ext = fileName.split('.').pop().toLowerCase();
             const panel = document.getElementById('mFileInspector');
@@ -2021,41 +1973,15 @@
 
             panel.style.display = 'block';
             titleEl.innerText = fileName;
-            triggerFileDownload(fileName);
-
-            if (ext === 'kml' || ext === 'kmz') {
-                badgeEl.innerText = 'GOOGLE EARTH PRO';
-                stage.innerHTML = `
-                    <div style="color:#10b981; font-weight:700; margin-bottom:6px;">
-                        Opening "${escapeHtml(fileName)}" for Google Earth Pro...
-                    </div>
-                    <div style="color:#cbd5e1; font-size:0.84rem; line-height:1.55;">
-                        File triggered from repository root (<code>${escapeHtml(fileName)}</code>).<br>
-                        Note: Viewer must already have <strong>Google Earth Pro</strong> installed on their system to open it directly.
-                    </div>
-                `;
-            } else if (ext === 'ppt' || ext === 'pptx') {
-                badgeEl.innerText = 'MICROSOFT POWERPOINT';
-                stage.innerHTML = `
-                    <div style="color:#10b981; font-weight:700; margin-bottom:6px;">
-                        Opening "${escapeHtml(fileName)}" for PowerPoint...
-                    </div>
-                    <div style="color:#cbd5e1; font-size:0.84rem; line-height:1.55;">
-                        Presentation triggered from repository root (<code>${escapeHtml(fileName)}</code>).<br>
-                        Note: Viewer must already have <strong>Microsoft PowerPoint</strong> installed on their system to open it directly.
-                    </div>
-                `;
-            } else if (ext === 'zip') {
-                badgeEl.innerText = 'ZIP DOWNLOAD';
-                stage.innerHTML = `
-                    <div style="color:#10b981; font-weight:700; margin-bottom:6px;">
-                        Downloading "${escapeHtml(fileName)}"...
-                    </div>
-                    <div style="color:#cbd5e1; font-size:0.84rem; line-height:1.55;">
-                        ZIP archive download started from repository root (<code>${escapeHtml(fileName)}</code>).
-                    </div>
-                `;
-            }
+            badgeEl.innerText = ext.toUpperCase() + ' DOWNLOAD';
+            stage.innerHTML = `
+                <div style="color:#10b981; font-weight:700; margin-bottom:4px;">
+                    Downloading "${escapeHtml(fileName)}"...
+                </div>
+                <div style="color:#cbd5e1; font-size:0.83rem;">
+                    Source file: <code>${escapeHtml(fileName)}</code>
+                </div>
+            `;
         }
 
         function openModal(id) {
@@ -2109,37 +2035,26 @@
             filesList.innerHTML = '';
             inspector.style.display = 'none';
 
-            const supportedFiles = (p.files || []).filter(fileName => {
+            const downloadableFiles = (p.files || []).filter(fileName => {
                 const ext = fileName.split('.').pop().toLowerCase();
                 return ['kml', 'kmz', 'ppt', 'pptx', 'zip'].includes(ext);
             });
 
-            if (supportedFiles.length > 0) {
-                const hasEarth = supportedFiles.some(f => ['kml', 'kmz'].includes(f.split('.').pop().toLowerCase()));
-                const hasPpt = supportedFiles.some(f => ['ppt', 'pptx'].includes(f.split('.').pop().toLowerCase()));
-                const hasZip = supportedFiles.some(f => f.split('.').pop().toLowerCase() === 'zip');
+            if (downloadableFiles.length > 0) {
+                const typesPresent = [];
+                if (downloadableFiles.some(f => ['kml', 'kmz'].includes(f.split('.').pop().toLowerCase()))) typesPresent.push('KML/KMZ');
+                if (downloadableFiles.some(f => ['ppt', 'pptx'].includes(f.split('.').pop().toLowerCase()))) typesPresent.push('PPTX');
+                if (downloadableFiles.some(f => f.split('.').pop().toLowerCase() === 'zip')) typesPresent.push('ZIP');
 
-                const headingParts = [];
-                if (hasEarth) headingParts.push('KML/KMZ → Google Earth Pro');
-                if (hasPpt) headingParts.push('PPTX → PowerPoint');
-                if (hasZip) headingParts.push('ZIP → Download');
-                filesHeading.innerText = `Project Files (${headingParts.join(' • ')})`;
+                filesHeading.innerText = `Project Files (${typesPresent.join(' • ')} Download)`;
 
-                supportedFiles.forEach(fileName => {
+                downloadableFiles.forEach(fileName => {
                     const ext = fileName.split('.').pop().toLowerCase();
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = 'native-open-btn';
-
-                    if (ext === 'kml' || ext === 'kmz') {
-                        btn.innerText = `${fileName} (Google Earth Pro)`;
-                    } else if (ext === 'ppt' || ext === 'pptx') {
-                        btn.innerText = `${fileName} (PowerPoint)`;
-                    } else if (ext === 'zip') {
-                        btn.innerText = `${fileName} (Download ZIP)`;
-                    }
-
-                    btn.onclick = () => handleAttachedFileClick(fileName, btn);
+                    btn.className = 'download-file-btn';
+                    btn.innerText = `${fileName} (Download ${ext.toUpperCase()})`;
+                    btn.onclick = () => handleDownloadClick(fileName, btn);
                     filesList.appendChild(btn);
                 });
                 filesCard.style.display = 'block';
