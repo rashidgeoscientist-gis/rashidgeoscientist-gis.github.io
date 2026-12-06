@@ -385,7 +385,7 @@
             border-color: var(--accent-blue);
         }
 
-        /* Project Cards with Unique Telemetry Graphic Rail & Structured Body */
+        /* Project Cards with Chamfered Geo-Reticle Rail & Styled Description Box */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -417,7 +417,6 @@
             position: relative;
         }
 
-        /* Unique Chamfered Geo-Reticle Rail */
         .project-graphic-rail {
             background: linear-gradient(160deg, #0b1f3a 0%, #071324 100%);
             color: #f8fafc;
@@ -505,7 +504,7 @@
         .project-body h3 {
             font-size: 1.03rem;
             color: var(--ink-primary);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             line-height: 1.35;
             font-weight: 800;
             padding-bottom: 6px;
@@ -513,15 +512,26 @@
         }
         .project-body p {
             font-size: 0.84rem;
-            color: var(--ink-secondary);
-            background: var(--card-tint);
-            border: 1px solid var(--line-light);
-            border-left: 3px solid var(--accent-teal);
-            border-radius: 8px;
-            padding: 10px 12px;
+            color: #e2e8f0;
+            background: linear-gradient(145deg, #0b192c 0%, #0f233d 100%);
+            border: 1px solid rgba(56, 189, 248, 0.26);
+            border-left: 3px solid #38bdf8;
+            border-radius: 9px;
+            padding: 11px 13px;
             margin-bottom: 12px;
             flex-grow: 1;
-            line-height: 1.52;
+            line-height: 1.54;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .project-card:nth-child(3n+2) .project-body p {
+            background: linear-gradient(145deg, #08202b 0%, #0b2d3a 100%);
+            border-color: rgba(45, 212, 191, 0.28);
+            border-left-color: #2dd4bf;
+        }
+        .project-card:nth-child(3n) .project-body p {
+            background: linear-gradient(145deg, #0d1b33 0%, #132747 100%);
+            border-color: rgba(125, 211, 252, 0.28);
+            border-left-color: #0284c7;
         }
 
         .inspect-hint {
