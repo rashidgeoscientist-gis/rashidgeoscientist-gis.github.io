@@ -9,22 +9,23 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
     <style>
         :root {
-            /* Strictly 3 Core Visible Brand Colours: Navy, Teal, Amber */
-            --c-navy: #0f172a;
-            --c-navy-deep: #020617;
-            --c-navy-soft: #1e293b;
-            --c-teal: #0d9488;
-            --c-teal-bright: #14b8a6;
-            --c-amber: #d97706;
-            --c-amber-bright: #f59e0b;
-
-            --surface: #ffffff;
-            --surface-alt: #f8fafc;
-            --ink-dark: #0f172a;
-            --ink-mid: #334155;
-            --ink-light: #ffffff;
-            --border-line: #cbd5e1;
-            --border-soft: #e2e8f0;
+            --bg-canvas: #030712;
+            --card-surface: #ffffff;
+            --card-tint: #f8fafc;
+            --card-sub: #f1f5f9;
+            --ink-primary: #0f172a;
+            --ink-secondary: #334155;
+            --ink-muted: #64748b;
+            --ink-on-dark: #f8fafc;
+            --ink-on-dark-muted: #94a3b8;
+            --accent-blue: #0284c7;
+            --accent-sky: #38bdf8;
+            --accent-teal: #0d9488;
+            --accent-emerald: #059669;
+            --line-light: #e2e8f0;
+            --line-dark: rgba(148, 163, 184, 0.18);
+            --shadow-card: 0 12px 28px -6px rgba(2, 6, 23, 0.45), 0 4px 10px -2px rgba(2, 6, 23, 0.25);
+            --shadow-card-hover: 0 22px 42px -8px rgba(2, 6, 23, 0.62), 0 0 0 1px rgba(56, 189, 248, 0.45);
         }
 
         * {
@@ -36,8 +37,8 @@
         }
 
         body {
-            background-color: var(--c-navy-deep);
-            color: var(--ink-light);
+            background-color: var(--bg-canvas);
+            color: var(--ink-on-dark);
             line-height: 1.65;
             overflow-x: hidden;
             position: relative;
@@ -54,10 +55,10 @@
         }
 
         nav {
-            background: rgba(15, 23, 42, 0.94);
-            backdrop-filter: blur(14px);
-            border-bottom: 3px solid var(--c-teal);
-            padding: 0.9rem 24px 0.9rem 16px;
+            background: rgba(3, 7, 18, 0.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--line-dark);
+            padding: 0.95rem 24px 0.95rem 16px;
             position: sticky;
             top: 0;
             z-index: 900;
@@ -66,10 +67,10 @@
             align-items: center;
         }
         nav .logo {
-            font-size: 1.18rem;
-            font-weight: 900;
+            font-size: 1.2rem;
+            font-weight: 800;
             letter-spacing: 2px;
-            color: var(--ink-light);
+            color: var(--ink-on-dark);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -77,10 +78,10 @@
         nav .logo span {
             width: 10px;
             height: 10px;
-            border-radius: 2px;
-            background: var(--c-amber-bright);
+            border-radius: 50%;
+            background: var(--accent-sky);
+            box-shadow: 0 0 12px var(--accent-sky);
             display: inline-block;
-            transform: rotate(45deg);
         }
         nav ul {
             list-style: none;
@@ -89,7 +90,7 @@
             flex-wrap: wrap;
         }
         nav ul li a {
-            color: #cbd5e1;
+            color: var(--ink-on-dark-muted);
             text-decoration: none;
             font-size: 0.8rem;
             font-weight: 700;
@@ -98,7 +99,7 @@
             transition: color 0.2s ease;
         }
         nav ul li a:hover {
-            color: var(--c-amber-bright);
+            color: var(--accent-sky);
         }
 
         header {
@@ -107,72 +108,34 @@
             margin: 0;
             padding: 36px 24px 36px 16px;
             display: grid;
-            grid-template-columns: 325px minmax(320px, 560px) 1fr;
+            grid-template-columns: 320px minmax(320px, 560px) 1fr;
             gap: 28px;
             align-items: start;
         }
 
-        /* Graphic Left Sidebar Card with Angled Banner & Dual-Tone Spine */
         .left-sidebar-card {
-            background: var(--surface);
-            color: var(--ink-dark);
-            border: 1px solid var(--border-line);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 18px 36px rgba(2, 6, 23, 0.58);
+            background: var(--card-surface);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            border-top: 4px solid var(--accent-blue);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: var(--shadow-card);
             width: 100%;
-            position: relative;
-        }
-        .sidebar-graphic-header {
-            background: var(--c-navy);
-            color: var(--ink-light);
-            padding: 13px 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            border-bottom: 4px solid var(--c-amber);
-            clip-path: polygon(0 0, 100% 0, 100% 82%, 92% 100%, 0 100%);
-        }
-        .sidebar-graphic-header span:last-child {
-            background: var(--c-teal);
-            color: #ffffff;
-            padding: 2px 8px;
-            border-radius: 3px;
-        }
-        .sidebar-inner {
-            padding: 16px 18px 18px;
         }
         .profile-photo-frame {
             width: 100%;
-            aspect-ratio: 4 / 4.25;
-            min-height: 285px;
-            border-radius: 8px;
+            aspect-ratio: 4 / 4.35;
+            min-height: 290px;
+            border-radius: 10px;
             overflow: hidden;
-            border: 2px solid var(--c-navy);
-            background: var(--c-navy-soft);
+            border: 1px solid var(--line-light);
+            background: var(--card-sub);
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 14px;
-        }
-        .profile-photo-frame::after {
-            content: 'ID // GEO-GIS';
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: var(--c-navy);
-            color: var(--c-amber-bright);
-            font-size: 0.62rem;
-            font-weight: 900;
-            letter-spacing: 0.8px;
-            padding: 3px 8px;
-            border-radius: 3px;
-            border-left: 3px solid var(--c-teal-bright);
         }
         .profile-photo-frame img {
             width: 100%;
@@ -190,74 +153,55 @@
             justify-content: center;
             text-align: center;
             padding: 16px;
-            color: #cbd5e1;
+            color: var(--ink-muted);
             font-size: 0.82rem;
         }
         .profile-fallback strong {
-            color: var(--c-amber-bright);
+            color: var(--accent-blue);
             font-size: 0.98rem;
             margin-bottom: 6px;
         }
         .profile-identity {
-            padding: 11px 14px;
+            padding-bottom: 12px;
             margin-bottom: 14px;
-            background: var(--c-navy);
-            color: #ffffff;
-            border-left: 5px solid var(--c-amber-bright);
-            border-radius: 6px;
+            border-bottom: 1px solid var(--line-light);
         }
         .profile-identity h2 {
-            font-size: 1.12rem;
-            font-weight: 900;
-            color: #ffffff;
-            margin-bottom: 2px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--ink-primary);
+            margin-bottom: 3px;
         }
         .profile-identity p {
-            font-size: 0.75rem;
-            color: var(--c-teal-bright);
-            font-weight: 800;
+            font-size: 0.78rem;
+            color: var(--accent-teal);
+            font-weight: 700;
         }
 
         .vertical-comp-heading {
-            font-size: 0.7rem;
-            font-weight: 900;
+            font-size: 0.72rem;
+            font-weight: 800;
             letter-spacing: 1.1px;
             text-transform: uppercase;
-            color: var(--c-navy);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .vertical-comp-heading::before {
-            content: '';
-            width: 12px;
-            height: 4px;
-            background: var(--c-teal);
-            display: inline-block;
+            color: var(--ink-muted);
+            margin-bottom: 10px;
         }
         .vertical-competencies {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
         }
         .vertical-competencies li {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            color: var(--ink-mid);
-            background: var(--surface-alt);
-            border: 1px solid var(--border-soft);
-            border-left: 3px solid var(--c-navy);
-            padding: 6px 10px;
-            border-radius: 4px;
-            line-height: 1.32;
-        }
-        .vertical-competencies li:nth-child(3n+2) {
-            border-left-color: var(--c-teal);
-        }
-        .vertical-competencies li:nth-child(3n) {
-            border-left-color: var(--c-amber);
+            color: var(--ink-secondary);
+            background: var(--card-tint);
+            border: 1px solid var(--line-light);
+            border-left: 3px solid var(--accent-blue);
+            padding: 7px 10px;
+            border-radius: 6px;
+            line-height: 1.35;
         }
 
         .hero-main {
@@ -268,16 +212,16 @@
         }
         .badge-hero {
             display: inline-block;
-            background: var(--c-navy);
-            color: var(--c-amber-bright);
-            padding: 6px 14px;
-            border-radius: 4px;
+            background: rgba(2, 132, 199, 0.16);
+            color: #7dd3fc;
+            padding: 5px 14px;
+            border-radius: 6px;
             font-size: 0.72rem;
             font-weight: 800;
             letter-spacing: 1.1px;
             text-transform: uppercase;
             margin-bottom: 14px;
-            border-left: 4px solid var(--c-teal);
+            border: 1px solid rgba(56, 189, 248, 0.35);
         }
         header h1 {
             font-size: 2.85rem;
@@ -289,42 +233,21 @@
         }
         .hero-subtitle {
             font-size: 1rem;
-            color: var(--c-teal-bright);
+            color: #5eead4;
             font-weight: 700;
             margin-bottom: 18px;
         }
-
-        /* Graphic Summary Card with Top Strip & Left Accent */
         .hero-summary {
             width: 100%;
-            font-size: 0.91rem;
-            color: var(--ink-mid);
-            background: var(--surface);
-            padding: 0 0 18px 0;
-            border-radius: 10px;
-            border: 1px solid var(--border-line);
-            box-shadow: 0 14px 30px rgba(2, 6, 23, 0.52);
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+            background: var(--card-surface);
+            padding: 18px 20px;
+            border-radius: 14px;
+            border: 1px solid var(--line-light);
+            border-left: 4px solid var(--accent-teal);
+            box-shadow: var(--shadow-card);
             margin-bottom: 22px;
-            overflow: hidden;
-        }
-        .hero-summary-bar {
-            background: var(--c-navy);
-            color: var(--c-amber-bright);
-            font-size: 0.66rem;
-            font-weight: 900;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            padding: 6px 18px;
-            border-bottom: 3px solid var(--c-teal);
-            margin-bottom: 14px;
-            display: flex;
-            justify-content: space-between;
-        }
-        .hero-summary-bar span:last-child {
-            color: var(--c-teal-bright);
-        }
-        .hero-summary p {
-            padding: 0 20px;
         }
         .hero-btns {
             display: flex;
@@ -333,13 +256,13 @@
         }
         .btn {
             padding: 11px 20px;
-            background: var(--c-teal);
+            background: var(--accent-blue);
             color: #ffffff;
             text-decoration: none;
-            border-radius: 6px;
-            font-weight: 800;
-            font-size: 0.78rem;
-            border: 1px solid var(--c-teal);
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            border: 1px solid var(--accent-blue);
             transition: all 0.2s ease;
             cursor: pointer;
             text-transform: uppercase;
@@ -347,78 +270,57 @@
             display: inline-block;
         }
         .btn:hover {
-            background: #0f766e;
+            background: #0369a1;
+            border-color: #0369a1;
             transform: translateY(-1px);
         }
         .btn-outline {
-            background: var(--surface);
-            border: 1px solid var(--c-navy);
-            color: var(--c-navy);
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
+            color: var(--ink-primary);
         }
         .btn-outline:hover {
-            background: var(--c-navy);
-            color: var(--c-amber-bright);
+            background: var(--card-sub);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
         }
 
-        /* Graphic KPI Cards with Badge Box */
         .stats-bar {
             max-width: 1080px;
             width: calc(100% - 32px);
             margin: 16px auto 0;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
             gap: 16px;
             position: relative;
             z-index: 10;
         }
         .stat-item {
-            background: var(--surface);
-            color: var(--ink-dark);
-            border: 1px solid var(--border-line);
-            border-radius: 10px;
-            box-shadow: 0 14px 28px rgba(2, 6, 23, 0.52);
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            padding: 12px;
-            gap: 14px;
+            background: var(--card-surface);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            border-top: 3px solid var(--accent-blue);
+            padding: 18px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            text-align: left;
         }
-        .stat-badge-box {
-            width: 58px;
-            height: 58px;
-            border-radius: 8px;
-            background: var(--c-navy);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
+        .stat-item:nth-child(2) { border-top-color: var(--accent-teal); }
+        .stat-item:nth-child(3) { border-top-color: var(--accent-emerald); }
+        .stat-item:nth-child(4) { border-top-color: #2563eb; }
+        .stat-item h3 {
+            font-size: 1.95rem;
+            color: var(--ink-primary);
             font-weight: 900;
-            flex-shrink: 0;
-            border-bottom: 3px solid var(--c-amber-bright);
+            line-height: 1.1;
         }
-        .stat-item:nth-child(2) .stat-badge-box {
-            background: var(--c-teal);
-            border-bottom-color: var(--c-navy);
-        }
-        .stat-item:nth-child(3) .stat-badge-box {
-            background: var(--c-amber);
-            color: var(--c-navy);
-            border-bottom-color: var(--c-navy);
-        }
-        .stat-item:nth-child(4) .stat-badge-box {
-            background: var(--c-navy);
-            color: var(--c-teal-bright);
-            font-size: 1.05rem;
-            border-bottom-color: var(--c-teal-bright);
-        }
-        .stat-content p {
+        .stat-item p {
             font-size: 0.72rem;
-            color: var(--ink-dark);
+            color: var(--ink-muted);
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.7px;
-            line-height: 1.35;
+            letter-spacing: 0.8px;
+            margin-top: 5px;
         }
 
         section {
@@ -441,7 +343,7 @@
             text-align: center;
         }
         .section-subtitle {
-            color: #cbd5e1;
+            color: var(--ink-on-dark-muted);
             max-width: 720px;
             width: 100%;
             margin: 10px auto 0;
@@ -450,9 +352,9 @@
         }
         .section-title::after {
             content: '';
-            width: 60px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--c-teal-bright), var(--c-amber-bright));
+            width: 52px;
+            height: 3px;
+            background: var(--accent-sky);
             display: block;
             margin: 12px auto 0;
             border-radius: 2px;
@@ -467,107 +369,115 @@
         }
         .filter-btn {
             padding: 8px 16px;
-            border: 1px solid var(--border-line);
-            background: var(--surface);
-            color: var(--c-navy);
-            border-radius: 6px;
+            border: 1px solid var(--line-light);
+            background: var(--card-surface);
+            color: var(--ink-secondary);
+            border-radius: 8px;
             cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: 800;
-            box-shadow: 0 6px 16px rgba(2, 6, 23, 0.4);
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(2, 6, 23, 0.35);
             transition: all 0.2s ease;
         }
         .filter-btn.active, .filter-btn:hover {
-            background: var(--c-navy);
-            color: var(--c-amber-bright);
-            border-color: var(--c-navy);
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
         }
 
-        /* Distinct Graphic Split + Diagonal Clip Project Cards */
+        /* Project Cards with Unique Telemetry Graphic Rail & Structured Body */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
             gap: 24px;
         }
         .project-card {
-            background: var(--surface);
-            color: var(--ink-dark);
-            border-radius: 10px;
+            background: var(--card-surface);
+            color: var(--ink-primary);
+            border-radius: 14px;
             overflow: hidden;
-            border: 1px solid var(--border-line);
-            box-shadow: 0 16px 32px rgba(2, 6, 23, 0.56);
+            border: 1px solid var(--line-light);
+            box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
-            transition: all 0.24s ease;
+            transition: all 0.22s ease;
             cursor: pointer;
-            position: relative;
         }
         .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 24px 44px rgba(2, 6, 23, 0.74);
-            border-color: var(--c-amber);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
         }
 
         .project-card-top {
             display: grid;
             grid-template-columns: 118px 1fr;
-            min-height: 132px;
-            background: var(--c-navy);
+            min-height: 136px;
+            background: #07172e;
+            border-bottom: 1px solid var(--line-light);
             position: relative;
         }
 
+        /* Unique Chamfered Geo-Reticle Rail */
         .project-graphic-rail {
-            background: var(--c-navy);
-            color: var(--ink-light);
-            padding: 12px 10px;
+            background: linear-gradient(160deg, #0b1f3a 0%, #071324 100%);
+            color: #f8fafc;
+            padding: 10px 10px 10px 12px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border-right: 3px solid var(--c-teal);
+            border-right: 1px solid rgba(56, 189, 248, 0.32);
+            clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
             position: relative;
         }
-        .project-card:nth-child(3n+2) .project-graphic-rail {
-            border-right-color: var(--c-amber-bright);
+        .project-rail-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
         }
-        .project-card:nth-child(3n) .project-graphic-rail {
-            background: var(--c-navy-soft);
-            border-right-color: var(--c-teal-bright);
-        }
-
         .project-code-tag {
-            font-size: 0.66rem;
+            font-size: 0.64rem;
             font-weight: 900;
-            letter-spacing: 1.2px;
-            color: var(--c-amber-bright);
+            letter-spacing: 0.9px;
+            color: var(--accent-sky);
             text-transform: uppercase;
+        }
+        .project-pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2dd4bf;
+            box-shadow: 0 0 8px #2dd4bf;
+            flex-shrink: 0;
         }
         .project-grid-svg {
             width: 100%;
-            height: 46px;
+            height: 48px;
             display: block;
-            margin: 4px 0;
+            margin: 2px 0;
         }
         .project-coord-label {
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             font-weight: 800;
-            color: #cbd5e1;
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2px 5px;
-            border-radius: 3px;
+            color: #bae6fd;
+            background: rgba(2, 132, 199, 0.22);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 2px 6px;
+            border-radius: 4px;
             text-align: center;
             letter-spacing: 0.5px;
+            width: fit-content;
         }
 
         .project-banner {
             height: 100%;
-            min-height: 132px;
-            background-color: var(--c-navy-soft);
-            padding: 10px 12px;
+            min-height: 136px;
+            background-color: #0f172a;
+            padding: 10px 12px 10px 16px;
             display: flex;
             align-items: flex-end;
             justify-content: flex-start;
             position: relative;
-            clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
             margin-left: -8px;
         }
         .project-loc {
@@ -575,12 +485,13 @@
             z-index: 2;
             font-size: 0.68rem;
             color: #ffffff;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: 0.25px;
-            background: var(--c-navy);
-            border-left: 3px solid var(--c-amber-bright);
-            padding: 4px 10px 4px 14px;
-            border-radius: 2px;
+            background: rgba(7, 23, 46, 0.88);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            border-left: 3px solid var(--accent-sky);
+            padding: 4px 10px;
+            border-radius: 6px;
             max-width: 100%;
         }
 
@@ -589,50 +500,55 @@
             flex-grow: 1;
             display: flex;
             flex-direction: column;
-            background: var(--surface);
+            background: var(--card-surface);
         }
         .project-body h3 {
-            font-size: 1.02rem;
-            color: var(--c-navy);
+            font-size: 1.03rem;
+            color: var(--ink-primary);
             margin-bottom: 8px;
-            line-height: 1.34;
-            font-weight: 900;
+            line-height: 1.35;
+            font-weight: 800;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--line-light);
         }
         .project-body p {
             font-size: 0.84rem;
-            color: var(--ink-mid);
-            margin-bottom: 14px;
+            color: var(--ink-secondary);
+            background: var(--card-tint);
+            border: 1px solid var(--line-light);
+            border-left: 3px solid var(--accent-teal);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
             flex-grow: 1;
-            line-height: 1.54;
+            line-height: 1.52;
         }
 
         .inspect-hint {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 18px;
-            background: var(--c-navy);
-            color: var(--ink-light);
-            font-size: 0.7rem;
+            padding: 11px 18px;
+            background: var(--card-tint);
+            border-top: 1px solid var(--line-light);
+            font-size: 0.72rem;
+            color: var(--accent-blue);
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
-            border-top: 3px solid var(--c-teal);
-        }
-        .inspect-hint span:first-child {
-            color: var(--c-teal-bright);
+            letter-spacing: 0.5px;
         }
         .inspect-hint span:last-child {
-            color: var(--c-navy);
-            background: var(--c-amber-bright);
+            color: var(--ink-primary);
+            background: var(--card-surface);
+            border: 1px solid #bae6fd;
             padding: 3px 9px;
-            border-radius: 3px;
-            font-size: 0.68rem;
-            font-weight: 900;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
             text-transform: none;
         }
 
-        /* Modal Popup with Crisp Graphic Cards */
+        /* Modal Popup */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -640,7 +556,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(2, 6, 23, 0.88);
+            background: rgba(2, 6, 23, 0.86);
             backdrop-filter: blur(8px);
             z-index: 2000;
             justify-content: center;
@@ -648,11 +564,11 @@
             padding: 20px;
         }
         .modal-box {
-            background: var(--surface-alt);
-            color: var(--ink-dark);
-            border: 2px solid var(--c-navy);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
-            border-radius: 10px;
+            background: var(--card-tint);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+            border-radius: 16px;
             max-width: 960px;
             width: 100%;
             max-height: 92vh;
@@ -661,29 +577,30 @@
             position: relative;
         }
         .modal-header-card {
-            background: var(--c-navy);
-            color: var(--ink-light);
-            border-left: 6px solid var(--c-amber-bright);
-            border-radius: 6px;
-            padding: 16px 48px 16px 18px;
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
+            border-top: 4px solid var(--accent-blue);
+            border-radius: 12px;
+            padding: 16px 46px 16px 18px;
             margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
         }
         .modal-close {
             position: absolute;
             top: 18px;
             right: 18px;
-            background: var(--c-amber);
-            color: #ffffff;
-            border: none;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
             width: 34px;
             height: 34px;
-            border-radius: 4px;
+            border-radius: 8px;
             font-size: 1.25rem;
             cursor: pointer;
             font-weight: bold;
         }
-        .modal-close:hover { background: var(--c-teal); }
-        .modal-title { font-size: 1.28rem; color: #ffffff; margin-bottom: 6px; font-weight: 800; }
+        .modal-close:hover { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+        .modal-title { font-size: 1.32rem; color: var(--ink-primary); margin-bottom: 6px; font-weight: 800; }
         .modal-meta-row {
             display: flex;
             flex-wrap: wrap;
@@ -691,14 +608,15 @@
             justify-content: space-between;
             gap: 10px;
         }
-        .modal-meta { color: var(--c-teal-bright); font-size: 0.82rem; font-weight: 700; }
+        .modal-meta { color: var(--accent-blue); font-size: 0.84rem; font-weight: 700; }
         .view-only-pill {
-            background: var(--c-amber-bright);
-            color: var(--c-navy);
-            padding: 3px 10px;
-            border-radius: 3px;
-            font-size: 0.68rem;
-            font-weight: 900;
+            background: #f0f9ff;
+            color: var(--accent-blue);
+            border: 1px solid #bae6fd;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 800;
             letter-spacing: 0.6px;
             text-transform: uppercase;
         }
@@ -714,27 +632,27 @@
         }
         .map-tab-btn {
             padding: 6px 12px;
-            border-radius: 4px;
-            border: 1px solid var(--border-line);
-            background: var(--surface);
-            color: var(--c-navy);
-            font-size: 0.75rem;
+            border-radius: 7px;
+            border: 1px solid var(--line-light);
+            background: var(--card-surface);
+            color: var(--ink-secondary);
+            font-size: 0.76rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.18s ease;
         }
         .map-tab-btn.active, .map-tab-btn:hover {
-            background: var(--c-teal);
+            background: var(--accent-blue);
             color: #ffffff;
-            border-color: var(--c-teal);
+            border-color: var(--accent-blue);
         }
 
         .map-viewport {
             width: 100%;
             height: 375px;
-            background: var(--c-navy);
-            border: 2px solid var(--c-navy);
-            border-radius: 8px;
+            background: #07172e;
+            border: 1px solid var(--line-light);
+            border-radius: 12px;
             overflow: hidden;
             position: relative;
             display: flex;
@@ -755,12 +673,12 @@
         }
         .missing-file-note {
             display: none;
-            color: #fef3c7;
+            color: #e0f2fe;
             font-size: 0.88rem;
-            background: rgba(15, 23, 42, 0.92);
-            border: 1px solid var(--c-amber-bright);
+            background: rgba(7, 23, 46, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.55);
             padding: 12px 16px;
-            border-radius: 6px;
+            border-radius: 8px;
             max-width: 520px;
         }
         .zoom-controls {
@@ -769,22 +687,23 @@
             right: 12px;
             display: flex;
             gap: 6px;
-            background: var(--surface);
+            background: var(--card-surface);
             padding: 5px;
-            border-radius: 6px;
-            border: 1px solid var(--border-line);
+            border-radius: 8px;
+            border: 1px solid var(--line-light);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
         .zoom-btn {
-            background: var(--c-navy);
-            color: #ffffff;
-            border: none;
+            background: var(--card-tint);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
             width: 32px; height: 32px;
-            border-radius: 4px;
-            font-size: 1.05rem;
+            border-radius: 6px;
+            font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
         }
-        .zoom-btn:hover { background: var(--c-teal); }
+        .zoom-btn:hover { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
 
         .modal-details-grid {
             display: grid;
@@ -793,30 +712,29 @@
             margin-bottom: 16px;
         }
         .detail-box {
-            background: var(--surface);
+            background: var(--card-surface);
             padding: 16px 18px;
-            border-radius: 6px;
-            border: 1px solid var(--border-line);
-            border-top: 4px solid var(--c-navy);
+            border-radius: 12px;
+            border: 1px solid var(--line-light);
+            border-left: 4px solid var(--accent-blue);
         }
-        .detail-box:nth-child(2) { border-top-color: var(--c-teal); }
-        .detail-box h4 { font-size: 0.72rem; color: var(--c-navy); text-transform: uppercase; margin-bottom: 6px; font-weight: 900; letter-spacing: 0.7px; }
-        .detail-box p { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.55; }
+        .detail-box:nth-child(2) { border-left-color: var(--accent-teal); }
+        .detail-box h4 { font-size: 0.74rem; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 6px; font-weight: 800; letter-spacing: 0.7px; }
+        .detail-box p { font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.55; }
 
         .view-files-card {
-            background: var(--surface);
-            border: 1px solid var(--border-line);
-            border-left: 5px solid var(--c-amber);
-            border-radius: 6px;
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
+            border-radius: 12px;
             padding: 16px 18px;
             margin-bottom: 16px;
         }
         .view-files-card h4 {
-            font-size: 0.72rem;
-            color: var(--c-navy);
+            font-size: 0.74rem;
+            color: var(--ink-muted);
             text-transform: uppercase;
             margin-bottom: 10px;
-            font-weight: 900;
+            font-weight: 800;
             letter-spacing: 0.7px;
         }
         .view-files-list {
@@ -828,27 +746,28 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: var(--c-navy);
-            border: 1px solid var(--c-navy);
-            color: #ffffff;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            color: #0369a1;
             padding: 7px 13px;
-            border-radius: 4px;
-            font-size: 0.76rem;
+            border-radius: 8px;
+            font-size: 0.78rem;
             font-weight: 700;
             text-decoration: none;
             cursor: pointer;
             transition: all 0.18s ease;
         }
         .download-file-btn:hover, .download-file-btn.active {
-            background: var(--c-teal);
-            border-color: var(--c-teal);
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
         }
         .file-inspector-panel {
             display: none;
             margin-top: 12px;
-            background: var(--surface-alt);
-            border: 1px solid var(--border-line);
-            border-radius: 6px;
+            background: var(--card-tint);
+            border: 1px solid var(--line-light);
+            border-radius: 10px;
             padding: 14px;
         }
         .file-inspector-header {
@@ -859,29 +778,30 @@
             gap: 8px;
             margin-bottom: 8px;
             padding-bottom: 8px;
-            border-bottom: 1px solid var(--border-soft);
+            border-bottom: 1px solid var(--line-light);
         }
         .file-inspector-title {
             font-size: 0.88rem;
             font-weight: 800;
-            color: var(--c-navy);
+            color: var(--ink-primary);
         }
         .file-inspector-badge {
-            font-size: 0.68rem;
-            font-weight: 900;
-            color: var(--c-navy);
-            background: var(--c-amber-bright);
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            background: #e0f2fe;
+            border: 1px solid #bae6fd;
             padding: 2px 8px;
-            border-radius: 3px;
+            border-radius: 6px;
             text-transform: uppercase;
         }
         .live-viewer-stage {
             width: 100%;
-            background: var(--surface);
-            border: 1px solid var(--border-soft);
-            border-radius: 4px;
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
+            border-radius: 8px;
             padding: 12px;
-            color: var(--ink-mid);
+            color: var(--ink-secondary);
             font-size: 0.84rem;
         }
 
@@ -892,118 +812,70 @@
             margin-bottom: 16px;
         }
         .video-card {
-            background: var(--surface);
-            border: 1px solid var(--border-line);
-            border-radius: 6px;
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
+            border-radius: 12px;
             padding: 12px;
         }
         .video-card p {
             font-size: 0.8rem;
-            color: var(--c-navy);
-            font-weight: 800;
+            color: var(--ink-primary);
+            font-weight: 700;
             margin-bottom: 8px;
         }
         .video-card video {
             width: 100%;
-            border-radius: 4px;
+            border-radius: 8px;
             background: #000;
         }
 
-        /* Graphic Split Expertise & Skill Cards with Numbered Index Blocks */
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
         .card {
-            background: var(--surface);
-            color: var(--ink-dark);
-            border: 1px solid var(--border-line);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 16px 32px rgba(2, 6, 23, 0.56);
+            background: var(--card-surface);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            border-top: 4px solid var(--accent-blue);
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: var(--shadow-card);
         }
-        .card-header-bar {
-            background: var(--c-navy);
-            color: var(--ink-light);
-            padding: 14px 20px;
-            border-bottom: 4px solid var(--c-teal);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .card#skills .card-header-bar {
-            border-bottom-color: var(--c-amber-bright);
-        }
-        .card-header-bar h3 {
-            color: #ffffff;
+        .card#skills { border-top-color: var(--accent-teal); }
+        .card h3 {
+            color: var(--ink-primary);
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--line-light);
+            padding-bottom: 10px;
             font-weight: 800;
             text-transform: uppercase;
-            font-size: 0.88rem;
-            letter-spacing: 0.8px;
-        }
-        .card-header-tag {
-            font-size: 0.66rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            padding: 3px 8px;
-            border-radius: 3px;
-            background: var(--c-teal);
-            color: #ffffff;
-        }
-        .card#skills .card-header-tag {
-            background: var(--c-amber-bright);
-            color: var(--c-navy);
-        }
-        .card-body-pad {
-            padding: 18px 20px;
+            font-size: 0.9rem;
+            letter-spacing: 0.7px;
         }
         .timeline-item {
             margin-bottom: 14px;
             padding: 12px 14px;
-            border-radius: 6px;
-            background: var(--surface-alt);
-            border: 1px solid var(--border-soft);
-            border-left: 5px solid var(--c-navy);
-            position: relative;
+            border-radius: 8px;
+            background: var(--card-tint);
+            border: 1px solid var(--line-light);
+            border-left: 3px solid var(--accent-teal);
         }
-        .timeline-item:nth-child(2) { border-left-color: var(--c-teal); }
-        .timeline-item:last-child { margin-bottom: 0; border-left-color: var(--c-amber); }
-        .timeline-item h4 { color: var(--c-navy); font-size: 0.94rem; font-weight: 800; margin-bottom: 4px; }
-        .timeline-item p { font-size: 0.85rem; color: var(--ink-mid); line-height: 1.52; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item h4 { color: var(--ink-primary); font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; }
+        .timeline-item p { font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.52; }
 
-        /* Graphic Contact Card */
         .contact-banner {
-            background: var(--surface);
-            color: var(--ink-dark);
-            border: 1px solid var(--border-line);
-            border-radius: 10px;
-            box-shadow: 0 18px 36px rgba(2, 6, 23, 0.6);
-            overflow: hidden;
-        }
-        .contact-top-strip {
-            background: var(--c-navy);
-            color: #ffffff;
-            padding: 11px 24px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            border-bottom: 4px solid var(--c-amber-bright);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .contact-top-strip span:last-child {
-            background: var(--c-teal);
-            color: #ffffff;
-            padding: 2px 9px;
-            border-radius: 3px;
-        }
-        .contact-main-pad {
-            padding: 36px 28px;
+            background: var(--card-surface);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            border-top: 4px solid var(--accent-blue);
             text-align: center;
+            padding: 44px 28px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
         }
         .contact-banner h2 {
-            font-size: 1.68rem;
-            font-weight: 900;
-            color: var(--c-navy);
+            font-size: 1.72rem;
+            font-weight: 800;
+            color: var(--ink-primary);
         }
         .contact-links {
             margin-top: 22px;
@@ -1013,25 +885,25 @@
             gap: 12px;
         }
         .contact-links a {
-            background: var(--c-navy);
-            border: 1px solid var(--c-navy);
-            color: #ffffff;
+            background: var(--card-tint);
+            border: 1px solid var(--line-light);
+            color: var(--ink-primary);
             padding: 10px 20px;
-            border-radius: 6px;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             transition: all 0.2s ease;
         }
-        .contact-links a:hover { background: var(--c-teal); border-color: var(--c-teal); }
+        .contact-links a:hover { background: var(--accent-blue); color: #ffffff; border-color: var(--accent-blue); }
 
         footer {
             text-align: center;
             padding: 24px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            color: #94a3b8;
+            border-top: 1px solid var(--line-dark);
+            color: var(--ink-on-dark-muted);
             font-size: 0.84rem;
-            background: var(--c-navy-deep);
+            background: rgba(2, 6, 23, 0.85);
         }
 
         @media (max-width: 1120px) {
@@ -1084,41 +956,35 @@
 
     <header id="profile">
         <aside class="left-sidebar-card">
-            <div class="sidebar-graphic-header">
-                <span>Spatial Profile</span>
-                <span>WGS84 / GIS</span>
-            </div>
-            <div class="sidebar-inner">
-                <div class="profile-photo-frame">
-                    <img id="profilePic" src="profile.jpg.png" alt="Rashid Menhas" draggable="false" onerror="handleProfilePicError(this)">
-                    <div class="profile-fallback" id="profileFallback">
-                        <strong>Rashid Menhas</strong>
-                        <span>Upload <code>profile.jpg.png</code> or <code>profile.jpg</code> in the root folder.</span>
-                    </div>
+            <div class="profile-photo-frame">
+                <img id="profilePic" src="profile.jpg.png" alt="Rashid Menhas" draggable="false" onerror="handleProfilePicError(this)">
+                <div class="profile-fallback" id="profileFallback">
+                    <strong>Rashid Menhas</strong>
+                    <span>Upload <code>profile.jpg.png</code> or <code>profile.jpg</code> in the root folder.</span>
                 </div>
-
-                <div class="profile-identity">
-                    <h2>Rashid Menhas</h2>
-                    <p>MPhil GIS & Remote Sensing • BS Applied Geology</p>
-                </div>
-
-                <div class="vertical-comp-heading">Core Competencies</div>
-                <ul class="vertical-competencies">
-                    <li>GIS Analysis, Spatial Modelling & Data Management</li>
-                    <li>Professional Cartography & Map Design</li>
-                    <li>Property, Parcel, Cadastral & Feature Digitization</li>
-                    <li>KML/KMZ, Google Earth & Historical Map Georeferencing</li>
-                    <li>Satellite Imagery & Remote Sensing Analysis</li>
-                    <li>Geological, Mineral & Lithological Mapping</li>
-                    <li>UAV/Drone, LiDAR & Point-Cloud Processing</li>
-                    <li>DEM, DSM, DTM, Contours & Terrain Analysis</li>
-                    <li>Orthomosaics, 3D Models & Volume Calculations</li>
-                    <li>Geological & Infrastructure Analysis</li>
-                    <li>Environmental Assessment & Land Suitability</li>
-                    <li>Geodatabases & Data Quality Control</li>
-                    <li>CAD/GIS Integration & 2D/3D Terrain Modelling</li>
-                </ul>
             </div>
+
+            <div class="profile-identity">
+                <h2>Rashid Menhas</h2>
+                <p>MPhil GIS & Remote Sensing • BS Applied Geology</p>
+            </div>
+
+            <div class="vertical-comp-heading">Core Competencies</div>
+            <ul class="vertical-competencies">
+                <li>GIS Analysis, Spatial Modelling & Data Management</li>
+                <li>Professional Cartography & Map Design</li>
+                <li>Property, Parcel, Cadastral & Feature Digitization</li>
+                <li>KML/KMZ, Google Earth & Historical Map Georeferencing</li>
+                <li>Satellite Imagery & Remote Sensing Analysis</li>
+                <li>Geological, Mineral & Lithological Mapping</li>
+                <li>UAV/Drone, LiDAR & Point-Cloud Processing</li>
+                <li>DEM, DSM, DTM, Contours & Terrain Analysis</li>
+                <li>Orthomosaics, 3D Models & Volume Calculations</li>
+                <li>Geological & Infrastructure Analysis</li>
+                <li>Environmental Assessment & Land Suitability</li>
+                <li>Geodatabases & Data Quality Control</li>
+                <li>CAD/GIS Integration & 2D/3D Terrain Modelling</li>
+            </ul>
         </aside>
 
         <div class="hero-main">
@@ -1126,15 +992,9 @@
             <h1>Rashid Menhas</h1>
             <div class="hero-subtitle">Geoscientist • GIS & Remote Sensing Specialist • 10+ Years Experience</div>
 
-            <div class="hero-summary">
-                <div class="hero-summary-bar">
-                    <span>Executive Dossier</span>
-                    <span>Geology & Remote Sensing</span>
-                </div>
-                <p>
-                    Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
-                </p>
-            </div>
+            <p class="hero-summary">
+                Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
+            </p>
 
             <div class="hero-btns">
                 <a href="#projects" class="btn">View 37+ Interactive Projects</a>
@@ -1144,22 +1004,10 @@
     </header>
 
     <div class="stats-bar">
-        <div class="stat-item">
-            <div class="stat-badge-box">10+</div>
-            <div class="stat-content"><p>Years Experience</p></div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-badge-box">37+</div>
-            <div class="stat-content"><p>Projects Delivered</p></div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-badge-box">20+</div>
-            <div class="stat-content"><p>Global Assignments</p></div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-badge-box">MPhil</div>
-            <div class="stat-content"><p>GIS & Remote Sensing</p></div>
-        </div>
+        <div class="stat-item"><h3>10+</h3><p>Years Experience</p></div>
+        <div class="stat-item"><h3>37+</h3><p>Projects Delivered</p></div>
+        <div class="stat-item"><h3>20+</h3><p>Global Assignments</p></div>
+        <div class="stat-item"><h3>MPhil</h3><p>GIS & Remote Sensing</p></div>
     </div>
 
     <section id="projects">
@@ -1180,12 +1028,13 @@
             <div class="project-card" data-category="infra" onclick="openModal('p15')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-15</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <rect x="2" y="2" width="76" height="36" stroke="#14b8a6" stroke-width="1" stroke-dasharray="3 2"/>
-                            <line x1="2" y1="20" x2="78" y2="20" stroke="#f59e0b" stroke-width="1"/>
-                            <line x1="40" y1="2" x2="40" y2="38" stroke="#14b8a6" stroke-width="0.8"/>
-                            <circle cx="40" cy="20" r="6" stroke="#f59e0b" stroke-width="1.5"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-15</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <rect x="4" y="4" width="76" height="36" rx="3" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>
+                            <circle cx="42" cy="22" r="10" stroke="#2dd4bf" stroke-width="1.3"/>
+                            <circle cx="42" cy="22" r="3" fill="#38bdf8"/>
+                            <line x1="12" y1="22" x2="72" y2="22" stroke="#7dd3fc" stroke-width="0.9"/>
+                            <line x1="42" y1="6" x2="42" y2="38" stroke="#7dd3fc" stroke-width="0.9"/>
                         </svg>
                         <span class="project-coord-label">INFRA / GIS</span>
                     </div>
@@ -1203,10 +1052,12 @@
             <div class="project-card" data-category="infra" onclick="openModal('p14')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-14</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <polygon points="8,32 28,10 52,26 72,8" stroke="#f59e0b" stroke-width="1.6"/>
-                            <rect x="6" y="6" width="68" height="28" stroke="#14b8a6" stroke-width="0.8"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-14</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <polygon points="10,34 32,10 56,28 74,10" stroke="#38bdf8" stroke-width="1.6"/>
+                            <polygon points="10,34 32,10 56,28" fill="rgba(45, 212, 191, 0.14)"/>
+                            <circle cx="32" cy="10" r="3" fill="#2dd4bf"/>
+                            <circle cx="56" cy="28" r="3" fill="#38bdf8"/>
                         </svg>
                         <span class="project-coord-label">MASTER PLAN</span>
                     </div>
@@ -1224,11 +1075,11 @@
             <div class="project-card" data-category="rs" onclick="openModal('p13')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-13</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <circle cx="24" cy="20" r="11" stroke="#14b8a6" stroke-width="1.2"/>
-                            <circle cx="52" cy="20" r="11" stroke="#f59e0b" stroke-width="1.2"/>
-                            <line x1="24" y1="20" x2="52" y2="20" stroke="#ffffff" stroke-width="1"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-13</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <circle cx="28" cy="22" r="12" stroke="#38bdf8" stroke-width="1.3"/>
+                            <circle cx="54" cy="22" r="12" stroke="#2dd4bf" stroke-width="1.3"/>
+                            <line x1="28" y1="22" x2="54" y2="22" stroke="#bae6fd" stroke-width="1" stroke-dasharray="2 2"/>
                         </svg>
                         <span class="project-coord-label">AGRO-SUITABILITY</span>
                     </div>
@@ -1246,10 +1097,11 @@
             <div class="project-card" data-category="mineral" onclick="openModal('p12')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-12</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <polygon points="40,4 72,20 40,36 8,20" stroke="#f59e0b" stroke-width="1.4"/>
-                            <circle cx="40" cy="20" r="4" fill="#14b8a6"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-12</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <polygon points="42,5 74,22 42,39 10,22" stroke="#38bdf8" stroke-width="1.4"/>
+                            <polygon points="42,12 60,22 42,32 24,22" stroke="#2dd4bf" stroke-width="1"/>
+                            <circle cx="42" cy="22" r="3.5" fill="#38bdf8"/>
                         </svg>
                         <span class="project-coord-label">MINERAL / KMZ</span>
                     </div>
@@ -1267,10 +1119,10 @@
             <div class="project-card" data-category="mineral" onclick="openModal('p10')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-10</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <path d="M6 30 Q26 6 46 22 T74 10" stroke="#f59e0b" stroke-width="1.6"/>
-                            <line x1="6" y1="34" x2="74" y2="34" stroke="#14b8a6" stroke-width="1"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-10</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <path d="M8 32 Q28 8 48 24 T76 11" stroke="#38bdf8" stroke-width="1.6"/>
+                            <path d="M8 36 Q28 16 48 28 T76 18" stroke="#2dd4bf" stroke-width="1.1"/>
                         </svg>
                         <span class="project-coord-label">27.06 KM² AOI</span>
                     </div>
@@ -1288,10 +1140,11 @@
             <div class="project-card" data-category="terrain" onclick="openModal('p7')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-07</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <rect x="10" y="8" width="28" height="24" stroke="#14b8a6" stroke-width="1.2"/>
-                            <rect x="42" y="12" width="28" height="20" stroke="#f59e0b" stroke-width="1.2"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-07</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <rect x="10" y="9" width="28" height="26" rx="2" stroke="#38bdf8" stroke-width="1.3"/>
+                            <rect x="44" y="13" width="28" height="22" rx="2" stroke="#2dd4bf" stroke-width="1.3"/>
+                            <line x1="38" y1="22" x2="44" y2="24" stroke="#bae6fd" stroke-width="1.2"/>
                         </svg>
                         <span class="project-coord-label">1850–1950 GIS</span>
                     </div>
@@ -1309,10 +1162,11 @@
             <div class="project-card" data-category="mineral" onclick="openModal('p1')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-01</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <line x1="40" y1="4" x2="40" y2="34" stroke="#f59e0b" stroke-width="1.8"/>
-                            <circle cx="40" cy="34" r="4" stroke="#14b8a6" stroke-width="1.5"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-01</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <line x1="42" y1="5" x2="42" y2="35" stroke="#38bdf8" stroke-width="1.8"/>
+                            <circle cx="42" cy="35" r="4.5" stroke="#2dd4bf" stroke-width="1.5"/>
+                            <circle cx="42" cy="35" r="9" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2 2"/>
                         </svg>
                         <span class="project-coord-label">HYDROGEOLOGY</span>
                     </div>
@@ -1330,10 +1184,11 @@
             <div class="project-card" data-category="terrain" onclick="openModal('p2')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-02</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <ellipse cx="40" cy="20" rx="30" ry="14" stroke="#14b8a6" stroke-width="1"/>
-                            <ellipse cx="40" cy="20" rx="18" ry="8" stroke="#f59e0b" stroke-width="1"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-02</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <ellipse cx="42" cy="22" rx="32" ry="15" stroke="#38bdf8" stroke-width="1.1"/>
+                            <ellipse cx="42" cy="22" rx="20" ry="9" stroke="#2dd4bf" stroke-width="1.1"/>
+                            <ellipse cx="42" cy="22" rx="9" ry="4" stroke="#bae6fd" stroke-width="1.1"/>
                         </svg>
                         <span class="project-coord-label">1M / 5M CONTOUR</span>
                     </div>
@@ -1351,13 +1206,14 @@
             <div class="project-card" data-category="infra" onclick="openModal('p3')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-03</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <line x1="16" y1="12" x2="46" y2="8" stroke="#14b8a6" stroke-width="1"/>
-                            <line x1="46" y1="8" x2="64" y2="28" stroke="#f59e0b" stroke-width="1"/>
-                            <circle cx="16" cy="12" r="4" fill="#f59e0b"/>
-                            <circle cx="46" cy="8" r="4" fill="#14b8a6"/>
-                            <circle cx="64" cy="28" r="4" fill="#f59e0b"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-03</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <line x1="18" y1="14" x2="48" y2="10" stroke="#38bdf8" stroke-width="1.1"/>
+                            <line x1="48" y1="10" x2="66" y2="30" stroke="#2dd4bf" stroke-width="1.1"/>
+                            <line x1="18" y1="14" x2="66" y2="30" stroke="#7dd3fc" stroke-width="0.9"/>
+                            <circle cx="18" cy="14" r="4" fill="#38bdf8"/>
+                            <circle cx="48" cy="10" r="4" fill="#2dd4bf"/>
+                            <circle cx="66" cy="30" r="4" fill="#38bdf8"/>
                         </svg>
                         <span class="project-coord-label">NETWORK GRAPH</span>
                     </div>
@@ -1375,11 +1231,11 @@
             <div class="project-card" data-category="mineral" onclick="openModal('p4')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-04</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <rect x="8" y="8" width="16" height="24" stroke="#14b8a6" stroke-width="1.2"/>
-                            <rect x="32" y="8" width="16" height="24" stroke="#f59e0b" stroke-width="1.2"/>
-                            <rect x="56" y="8" width="16" height="24" stroke="#14b8a6" stroke-width="1.2"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-04</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <rect x="10" y="9" width="17" height="26" rx="2" stroke="#38bdf8" stroke-width="1.3"/>
+                            <rect x="33" y="9" width="17" height="26" rx="2" stroke="#2dd4bf" stroke-width="1.3"/>
+                            <rect x="56" y="9" width="17" height="26" rx="2" stroke="#38bdf8" stroke-width="1.3"/>
                         </svg>
                         <span class="project-coord-label">HYPERSPECTRAL</span>
                     </div>
@@ -1397,11 +1253,11 @@
             <div class="project-card" data-category="infra" onclick="openModal('p5')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-05</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <line x1="12" y1="12" x2="68" y2="12" stroke="#14b8a6" stroke-width="1.5"/>
-                            <line x1="12" y1="20" x2="58" y2="20" stroke="#f59e0b" stroke-width="1.5"/>
-                            <line x1="12" y1="28" x2="48" y2="28" stroke="#14b8a6" stroke-width="1.5"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-05</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <line x1="14" y1="13" x2="70" y2="13" stroke="#38bdf8" stroke-width="1.5"/>
+                            <line x1="14" y1="22" x2="60" y2="22" stroke="#2dd4bf" stroke-width="1.5"/>
+                            <line x1="14" y1="31" x2="50" y2="31" stroke="#38bdf8" stroke-width="1.5"/>
                         </svg>
                         <span class="project-coord-label">PEER REVIEW</span>
                     </div>
@@ -1419,10 +1275,10 @@
             <div class="project-card" data-category="rs" onclick="openModal('p6')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-06</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <polyline points="8,30 24,18 40,24 56,10 72,16" stroke="#f59e0b" stroke-width="1.6"/>
-                            <circle cx="56" cy="10" r="3" fill="#14b8a6"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-06</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <polyline points="10,32 26,19 42,26 58,11 74,18" stroke="#38bdf8" stroke-width="1.6"/>
+                            <circle cx="58" cy="11" r="3.5" fill="#2dd4bf"/>
                         </svg>
                         <span class="project-coord-label">6-YR CLIMATE</span>
                     </div>
@@ -1440,10 +1296,10 @@
             <div class="project-card" data-category="mineral" onclick="openModal('p8')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-08</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <polygon points="40,6 54,20 40,34 26,20" stroke="#f59e0b" stroke-width="1.5"/>
-                            <circle cx="40" cy="20" r="2.5" fill="#f59e0b"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-08</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <polygon points="42,7 58,22 42,37 26,22" stroke="#38bdf8" stroke-width="1.5"/>
+                            <circle cx="42" cy="22" r="3" fill="#2dd4bf"/>
                         </svg>
                         <span class="project-coord-label">GOLD PLACER</span>
                     </div>
@@ -1461,10 +1317,10 @@
             <div class="project-card" data-category="mineral" onclick="openModal('p9')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-09</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <rect x="14" y="8" width="52" height="24" stroke="#14b8a6" stroke-width="1.3"/>
-                            <polygon points="34,14 48,20 34,26" fill="#f59e0b"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-09</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <rect x="14" y="9" width="56" height="26" rx="3" stroke="#38bdf8" stroke-width="1.3"/>
+                            <polygon points="36,15 50,22 36,29" fill="#2dd4bf"/>
                         </svg>
                         <span class="project-coord-label">TRAINING / PPTX</span>
                     </div>
@@ -1482,10 +1338,10 @@
             <div class="project-card" data-category="rs" onclick="openModal('p11')">
                 <div class="project-card-top">
                     <div class="project-graphic-rail">
-                        <span class="project-code-tag">PRJ-11</span>
-                        <svg class="project-grid-svg" viewBox="0 0 80 40" fill="none">
-                            <path d="M8 28 L24 14 L40 24 L56 10 L72 22" stroke="#14b8a6" stroke-width="1.6"/>
-                            <line x1="8" y1="32" x2="72" y2="32" stroke="#f59e0b" stroke-width="1"/>
+                        <div class="project-rail-top"><span class="project-code-tag">PRJ-11</span><span class="project-pulse-dot"></span></div>
+                        <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <path d="M10 30 L26 15 L42 25 L58 11 L74 23" stroke="#38bdf8" stroke-width="1.6"/>
+                            <line x1="10" y1="35" x2="74" y2="35" stroke="#2dd4bf" stroke-width="1"/>
                         </svg>
                         <span class="project-coord-label">GEE HYDROLOGY</span>
                     </div>
@@ -1508,44 +1364,34 @@
         </div>
         <div class="grid-2">
             <div class="card" id="hardware">
-                <div class="card-header-bar">
-                    <h3>Hardware, UAV & LiDAR Systems</h3>
-                    <span class="card-header-tag">Field Systems</span>
+                <h3>Hardware, UAV & LiDAR Systems</h3>
+                <div class="timeline-item">
+                    <h4>High-Precision UAV / Drone Surveys</h4>
+                    <p>Execution of professional aerial photogrammetry, multispectral drone mapping, GCP establishment, and orthomosaic generation for infrastructure and topography.</p>
                 </div>
-                <div class="card-body-pad">
-                    <div class="timeline-item">
-                        <h4>High-Precision UAV / Drone Surveys</h4>
-                        <p>Execution of professional aerial photogrammetry, multispectral drone mapping, GCP establishment, and orthomosaic generation for infrastructure and topography.</p>
-                    </div>
-                    <div class="timeline-item">
-                        <h4>LiDAR & Point-Cloud Processing</h4>
-                        <p>Processing 3D point clouds, bare-earth extraction, digital surface/terrain models (DSM/DTM), and high-accuracy contour generation.</p>
-                    </div>
-                    <div class="timeline-item">
-                        <h4>Geophysical & Geotechnical Instruments</h4>
-                        <p>Electrical Resistivity Tomography (ERT/ERS), seismic refraction equipment, SPT/CPT geotechnical integration, and Field Density Test (FDT) quality control apparatus.</p>
-                    </div>
+                <div class="timeline-item">
+                    <h4>LiDAR & Point-Cloud Processing</h4>
+                    <p>Processing 3D point clouds, bare-earth extraction, digital surface/terrain models (DSM/DTM), and high-accuracy contour generation.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Geophysical & Geotechnical Instruments</h4>
+                    <p>Electrical Resistivity Tomography (ERT/ERS), seismic refraction equipment, SPT/CPT geotechnical integration, and Field Density Test (FDT) quality control apparatus.</p>
                 </div>
             </div>
 
             <div class="card" id="skills">
-                <div class="card-header-bar">
-                    <h3>Advanced Skills & Software Stack</h3>
-                    <span class="card-header-tag">Spatial Tech</span>
+                <h3>Advanced Skills & Software Stack</h3>
+                <div class="timeline-item">
+                    <h4>Geospatial Software Proficiency</h4>
+                    <p>ArcGIS Pro, ArcGIS Desktop, QGIS, Google Earth Engine (GEE), ENVI, ERDAS Imagine, Global Mapper, EnMAP-Box, SNAP, AutoCAD, and Gephi.</p>
                 </div>
-                <div class="card-body-pad">
-                    <div class="timeline-item">
-                        <h4>Geospatial Software Proficiency</h4>
-                        <p>ArcGIS Pro, ArcGIS Desktop, QGIS, Google Earth Engine (GEE), ENVI, ERDAS Imagine, Global Mapper, EnMAP-Box, SNAP, AutoCAD, and Gephi.</p>
-                    </div>
-                    <div class="timeline-item">
-                        <h4>Remote Sensing & Spectral Analysis</h4>
-                        <p>Multispectral & Hyperspectral processing, Landsat 8/9, Sentinel-2, ASTER, MOD10A1, CHIRPS, SRTM, Principal Component Analysis (PCA), Crosta technique, and band ratios.</p>
-                    </div>
-                    <div class="timeline-item">
-                        <h4>Geological & Environmental Engineering</h4>
-                        <p>Mineral exploration, hydrothermal alteration mapping, landslide hazard assessment, IEE reporting, cadastral governance, and COGO parcel mapping.</p>
-                    </div>
+                <div class="timeline-item">
+                    <h4>Remote Sensing & Spectral Analysis</h4>
+                    <p>Multispectral & Hyperspectral processing, Landsat 8/9, Sentinel-2, ASTER, MOD10A1, CHIRPS, SRTM, Principal Component Analysis (PCA), Crosta technique, and band ratios.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Geological & Environmental Engineering</h4>
+                    <p>Mineral exploration, hydrothermal alteration mapping, landslide hazard assessment, IEE reporting, cadastral governance, and COGO parcel mapping.</p>
                 </div>
             </div>
         </div>
@@ -1553,19 +1399,13 @@
 
     <section id="contact">
         <div class="contact-banner">
-            <div class="contact-top-strip">
-                <span>Global Research & Geo-Consulting</span>
-                <span>Available Worldwide</span>
-            </div>
-            <div class="contact-main-pad">
-                <h2>Connect for Global Research & Geospatial Collaborations</h2>
-                <p style="color: var(--ink-mid); margin-top: 8px;">Available for PhD Research Opportunities, International GIS/Geology Roles, and Consultancy.</p>
-                <div class="contact-links">
-                    <a href="mailto:rashidgeologist55@gmail.com">rashidgeologist55@gmail.com</a>
-                    <a href="https://www.linkedin.com/in/rashid-menhas-669397158" target="_blank">LinkedIn</a>
-                    <a href="https://www.fiverr.com/rashidgeologist" target="_blank">Fiverr</a>
-                    <a href="tel:+923335598807">+92 333 5598807</a>
-                </div>
+            <h2>Connect for Global Research & Geospatial Collaborations</h2>
+            <p style="color: var(--ink-muted); margin-top: 8px;">Available for PhD Research Opportunities, International GIS/Geology Roles, and Consultancy.</p>
+            <div class="contact-links">
+                <a href="mailto:rashidgeologist55@gmail.com">rashidgeologist55@gmail.com</a>
+                <a href="https://www.linkedin.com/in/rashid-menhas-669397158" target="_blank">LinkedIn</a>
+                <a href="https://www.fiverr.com/rashidgeologist" target="_blank">Fiverr</a>
+                <a href="tel:+923335598807">+92 333 5598807</a>
             </div>
         </div>
     </section>
@@ -2422,7 +2262,7 @@
             titleEl.innerText = fileName;
             badgeEl.innerText = ext.toUpperCase() + ' DOWNLOAD';
             stage.innerHTML = `
-                <div style="color:#0d9488; font-weight:700; margin-bottom:4px;">
+                <div style="color:#059669; font-weight:700; margin-bottom:4px;">
                     Downloading "${escapeHtml(fileName)}"...
                 </div>
                 <div style="color:#334155; font-size:0.82rem;">
