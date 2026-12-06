@@ -56,7 +56,7 @@
         nav {
             background: rgba(15, 23, 42, 0.94);
             backdrop-filter: blur(14px);
-            border-bottom: 2px solid var(--c-teal);
+            border-bottom: 3px solid var(--c-teal);
             padding: 0.9rem 24px 0.9rem 16px;
             position: sticky;
             top: 0;
@@ -112,31 +112,21 @@
             align-items: start;
         }
 
-        /* Graphic Left Sidebar Card with Diagonal Split & Left Spine */
+        /* Graphic Left Sidebar Card with Angled Banner & Dual-Tone Spine */
         .left-sidebar-card {
             background: var(--surface);
             color: var(--ink-dark);
             border: 1px solid var(--border-line);
-            border-radius: 6px;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 18px 36px rgba(2, 6, 23, 0.55);
+            box-shadow: 0 18px 36px rgba(2, 6, 23, 0.58);
             width: 100%;
             position: relative;
-        }
-        .left-sidebar-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 6px;
-            height: 100%;
-            background: linear-gradient(180deg, var(--c-navy) 0%, var(--c-teal) 55%, var(--c-amber) 100%);
-            z-index: 3;
         }
         .sidebar-graphic-header {
             background: var(--c-navy);
             color: var(--ink-light);
-            padding: 12px 16px 12px 22px;
+            padding: 13px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -144,19 +134,23 @@
             font-weight: 800;
             letter-spacing: 1.2px;
             text-transform: uppercase;
-            border-bottom: 3px solid var(--c-amber);
+            border-bottom: 4px solid var(--c-amber);
+            clip-path: polygon(0 0, 100% 0, 100% 82%, 92% 100%, 0 100%);
         }
         .sidebar-graphic-header span:last-child {
-            color: var(--c-amber-bright);
+            background: var(--c-teal);
+            color: #ffffff;
+            padding: 2px 8px;
+            border-radius: 3px;
         }
         .sidebar-inner {
-            padding: 16px 18px 18px 22px;
+            padding: 16px 18px 18px;
         }
         .profile-photo-frame {
             width: 100%;
             aspect-ratio: 4 / 4.25;
             min-height: 285px;
-            border-radius: 6px;
+            border-radius: 8px;
             overflow: hidden;
             border: 2px solid var(--c-navy);
             background: var(--c-navy-soft);
@@ -165,6 +159,20 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 14px;
+        }
+        .profile-photo-frame::after {
+            content: 'ID // GEO-GIS';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--c-navy);
+            color: var(--c-amber-bright);
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            border-left: 3px solid var(--c-teal-bright);
         }
         .profile-photo-frame img {
             width: 100%;
@@ -191,21 +199,22 @@
             margin-bottom: 6px;
         }
         .profile-identity {
-            padding: 10px 12px;
+            padding: 11px 14px;
             margin-bottom: 14px;
-            background: var(--surface-alt);
-            border-left: 4px solid var(--c-teal);
-            border-radius: 0 6px 6px 0;
+            background: var(--c-navy);
+            color: #ffffff;
+            border-left: 5px solid var(--c-amber-bright);
+            border-radius: 6px;
         }
         .profile-identity h2 {
             font-size: 1.12rem;
             font-weight: 900;
-            color: var(--c-navy);
+            color: #ffffff;
             margin-bottom: 2px;
         }
         .profile-identity p {
-            font-size: 0.76rem;
-            color: var(--c-teal);
+            font-size: 0.75rem;
+            color: var(--c-teal-bright);
             font-weight: 800;
         }
 
@@ -222,9 +231,9 @@
         }
         .vertical-comp-heading::before {
             content: '';
-            width: 10px;
-            height: 3px;
-            background: var(--c-amber);
+            width: 12px;
+            height: 4px;
+            background: var(--c-teal);
             display: inline-block;
         }
         .vertical-competencies {
@@ -244,8 +253,11 @@
             border-radius: 4px;
             line-height: 1.32;
         }
-        .vertical-competencies li:nth-child(even) {
+        .vertical-competencies li:nth-child(3n+2) {
             border-left-color: var(--c-teal);
+        }
+        .vertical-competencies li:nth-child(3n) {
+            border-left-color: var(--c-amber);
         }
 
         .hero-main {
@@ -258,7 +270,7 @@
             display: inline-block;
             background: var(--c-navy);
             color: var(--c-amber-bright);
-            padding: 5px 14px;
+            padding: 6px 14px;
             border-radius: 4px;
             font-size: 0.72rem;
             font-weight: 800;
@@ -282,18 +294,37 @@
             margin-bottom: 18px;
         }
 
-        /* Graphic Summary Card with Left Accent Block */
+        /* Graphic Summary Card with Top Strip & Left Accent */
         .hero-summary {
             width: 100%;
             font-size: 0.91rem;
             color: var(--ink-mid);
             background: var(--surface);
-            padding: 18px 20px 18px 24px;
-            border-radius: 6px;
+            padding: 0 0 18px 0;
+            border-radius: 10px;
             border: 1px solid var(--border-line);
-            border-left: 6px solid var(--c-amber);
-            box-shadow: 0 14px 30px rgba(2, 6, 23, 0.5);
+            box-shadow: 0 14px 30px rgba(2, 6, 23, 0.52);
             margin-bottom: 22px;
+            overflow: hidden;
+        }
+        .hero-summary-bar {
+            background: var(--c-navy);
+            color: var(--c-amber-bright);
+            font-size: 0.66rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-bottom: 3px solid var(--c-teal);
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .hero-summary-bar span:last-child {
+            color: var(--c-teal-bright);
+        }
+        .hero-summary p {
+            padding: 0 20px;
         }
         .hero-btns {
             display: flex;
@@ -329,7 +360,7 @@
             color: var(--c-amber-bright);
         }
 
-        /* Graphic KPI Cards with Number Block */
+        /* Graphic KPI Cards with Badge Box */
         .stats-bar {
             max-width: 1080px;
             width: calc(100% - 32px);
@@ -344,36 +375,50 @@
             background: var(--surface);
             color: var(--ink-dark);
             border: 1px solid var(--border-line);
-            border-radius: 6px;
-            box-shadow: 0 14px 28px rgba(2, 6, 23, 0.5);
+            border-radius: 10px;
+            box-shadow: 0 14px 28px rgba(2, 6, 23, 0.52);
             display: flex;
-            align-items: stretch;
+            align-items: center;
             overflow: hidden;
+            padding: 12px;
+            gap: 14px;
         }
-        .stat-accent-tag {
-            width: 10px;
+        .stat-badge-box {
+            width: 58px;
+            height: 58px;
+            border-radius: 8px;
             background: var(--c-navy);
-            flex-shrink: 0;
-        }
-        .stat-item:nth-child(2) .stat-accent-tag { background: var(--c-teal); }
-        .stat-item:nth-child(3) .stat-accent-tag { background: var(--c-amber); }
-        .stat-item:nth-child(4) .stat-accent-tag { background: var(--c-navy-soft); }
-        .stat-content {
-            padding: 15px 18px;
-        }
-        .stat-item h3 {
-            font-size: 1.85rem;
-            color: var(--c-navy);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
             font-weight: 900;
-            line-height: 1.1;
+            flex-shrink: 0;
+            border-bottom: 3px solid var(--c-amber-bright);
         }
-        .stat-item p {
-            font-size: 0.7rem;
-            color: var(--ink-mid);
+        .stat-item:nth-child(2) .stat-badge-box {
+            background: var(--c-teal);
+            border-bottom-color: var(--c-navy);
+        }
+        .stat-item:nth-child(3) .stat-badge-box {
+            background: var(--c-amber);
+            color: var(--c-navy);
+            border-bottom-color: var(--c-navy);
+        }
+        .stat-item:nth-child(4) .stat-badge-box {
+            background: var(--c-navy);
+            color: var(--c-teal-bright);
+            font-size: 1.05rem;
+            border-bottom-color: var(--c-teal-bright);
+        }
+        .stat-content p {
+            font-size: 0.72rem;
+            color: var(--ink-dark);
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-top: 4px;
+            letter-spacing: 0.7px;
+            line-height: 1.35;
         }
 
         section {
@@ -405,7 +450,7 @@
         }
         .section-title::after {
             content: '';
-            width: 56px;
+            width: 60px;
             height: 4px;
             background: linear-gradient(90deg, var(--c-teal-bright), var(--c-amber-bright));
             display: block;
@@ -438,7 +483,7 @@
             border-color: var(--c-navy);
         }
 
-        /* New Graphic Split-Structure Project Cards */
+        /* Distinct Graphic Split + Diagonal Clip Project Cards */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -447,10 +492,10 @@
         .project-card {
             background: var(--surface);
             color: var(--ink-dark);
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
             border: 1px solid var(--border-line);
-            box-shadow: 0 16px 32px rgba(2, 6, 23, 0.55);
+            box-shadow: 0 16px 32px rgba(2, 6, 23, 0.56);
             display: flex;
             flex-direction: column;
             transition: all 0.24s ease;
@@ -459,23 +504,16 @@
         }
         .project-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 24px 44px rgba(2, 6, 23, 0.72);
-            border-color: var(--c-teal);
+            box-shadow: 0 24px 44px rgba(2, 6, 23, 0.74);
+            border-color: var(--c-amber);
         }
 
-        /* Graphic Top Band: Split Visual + Geometric Coordinate Ribbon */
         .project-card-top {
             display: grid;
-            grid-template-columns: 112px 1fr;
-            min-height: 124px;
+            grid-template-columns: 118px 1fr;
+            min-height: 132px;
             background: var(--c-navy);
-            border-bottom: 3px solid var(--c-teal);
-        }
-        .project-card:nth-child(3n+2) .project-card-top {
-            border-bottom-color: var(--c-amber);
-        }
-        .project-card:nth-child(3n) .project-card-top {
-            border-bottom-color: var(--c-teal-bright);
+            position: relative;
         }
 
         .project-graphic-rail {
@@ -485,9 +523,17 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border-right: 1px solid rgba(255, 255, 255, 0.14);
+            border-right: 3px solid var(--c-teal);
             position: relative;
         }
+        .project-card:nth-child(3n+2) .project-graphic-rail {
+            border-right-color: var(--c-amber-bright);
+        }
+        .project-card:nth-child(3n) .project-graphic-rail {
+            background: var(--c-navy-soft);
+            border-right-color: var(--c-teal-bright);
+        }
+
         .project-code-tag {
             font-size: 0.66rem;
             font-weight: 900;
@@ -497,26 +543,32 @@
         }
         .project-grid-svg {
             width: 100%;
-            height: 44px;
+            height: 46px;
             display: block;
             margin: 4px 0;
         }
         .project-coord-label {
-            font-size: 0.62rem;
-            font-weight: 700;
-            color: #94a3b8;
-            letter-spacing: 0.4px;
+            font-size: 0.6rem;
+            font-weight: 800;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 5px;
+            border-radius: 3px;
+            text-align: center;
+            letter-spacing: 0.5px;
         }
 
         .project-banner {
             height: 100%;
-            min-height: 124px;
+            min-height: 132px;
             background-color: var(--c-navy-soft);
             padding: 10px 12px;
             display: flex;
             align-items: flex-end;
             justify-content: flex-start;
             position: relative;
+            clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+            margin-left: -8px;
         }
         .project-loc {
             position: relative;
@@ -527,7 +579,7 @@
             letter-spacing: 0.25px;
             background: var(--c-navy);
             border-left: 3px solid var(--c-amber-bright);
-            padding: 4px 9px;
+            padding: 4px 10px 4px 14px;
             border-radius: 2px;
             max-width: 100%;
         }
@@ -554,7 +606,6 @@
             line-height: 1.54;
         }
 
-        /* Graphic Footer Action Bar */
         .inspect-hint {
             display: flex;
             justify-content: space-between;
@@ -566,6 +617,7 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.6px;
+            border-top: 3px solid var(--c-teal);
         }
         .inspect-hint span:first-child {
             color: var(--c-teal-bright);
@@ -857,27 +909,27 @@
             background: #000;
         }
 
-        /* Graphic Split Expertise & Skill Cards */
+        /* Graphic Split Expertise & Skill Cards with Numbered Index Blocks */
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
         .card {
             background: var(--surface);
             color: var(--ink-dark);
             border: 1px solid var(--border-line);
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 16px 32px rgba(2, 6, 23, 0.55);
+            box-shadow: 0 16px 32px rgba(2, 6, 23, 0.56);
         }
         .card-header-bar {
             background: var(--c-navy);
             color: var(--ink-light);
             padding: 14px 20px;
-            border-bottom: 3px solid var(--c-teal);
+            border-bottom: 4px solid var(--c-teal);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
         .card#skills .card-header-bar {
-            border-bottom-color: var(--c-amber);
+            border-bottom-color: var(--c-amber-bright);
         }
         .card-header-bar h3 {
             color: #ffffff;
@@ -900,17 +952,18 @@
             color: var(--c-navy);
         }
         .card-body-pad {
-            padding: 20px;
+            padding: 18px 20px;
         }
         .timeline-item {
             margin-bottom: 14px;
             padding: 12px 14px;
-            border-radius: 4px;
+            border-radius: 6px;
             background: var(--surface-alt);
             border: 1px solid var(--border-soft);
-            border-left: 4px solid var(--c-navy);
+            border-left: 5px solid var(--c-navy);
+            position: relative;
         }
-        .timeline-item:nth-child(even) { border-left-color: var(--c-teal); }
+        .timeline-item:nth-child(2) { border-left-color: var(--c-teal); }
         .timeline-item:last-child { margin-bottom: 0; border-left-color: var(--c-amber); }
         .timeline-item h4 { color: var(--c-navy); font-size: 0.94rem; font-weight: 800; margin-bottom: 4px; }
         .timeline-item p { font-size: 0.85rem; color: var(--ink-mid); line-height: 1.52; }
@@ -920,25 +973,28 @@
             background: var(--surface);
             color: var(--ink-dark);
             border: 1px solid var(--border-line);
-            border-top: 5px solid var(--c-teal);
-            border-radius: 8px;
+            border-radius: 10px;
             box-shadow: 0 18px 36px rgba(2, 6, 23, 0.6);
             overflow: hidden;
         }
         .contact-top-strip {
             background: var(--c-navy);
             color: #ffffff;
-            padding: 10px 24px;
+            padding: 11px 24px;
             font-size: 0.7rem;
             font-weight: 800;
             letter-spacing: 1.2px;
             text-transform: uppercase;
+            border-bottom: 4px solid var(--c-amber-bright);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
         .contact-top-strip span:last-child {
-            color: var(--c-amber-bright);
+            background: var(--c-teal);
+            color: #ffffff;
+            padding: 2px 9px;
+            border-radius: 3px;
         }
         .contact-main-pad {
             padding: 36px 28px;
@@ -1070,9 +1126,15 @@
             <h1>Rashid Menhas</h1>
             <div class="hero-subtitle">Geoscientist • GIS & Remote Sensing Specialist • 10+ Years Experience</div>
 
-            <p class="hero-summary">
-                Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
-            </p>
+            <div class="hero-summary">
+                <div class="hero-summary-bar">
+                    <span>Executive Dossier</span>
+                    <span>Geology & Remote Sensing</span>
+                </div>
+                <p>
+                    Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
+                </p>
+            </div>
 
             <div class="hero-btns">
                 <a href="#projects" class="btn">View 37+ Interactive Projects</a>
@@ -1083,20 +1145,20 @@
 
     <div class="stats-bar">
         <div class="stat-item">
-            <div class="stat-accent-tag"></div>
-            <div class="stat-content"><h3>10+</h3><p>Years Experience</p></div>
+            <div class="stat-badge-box">10+</div>
+            <div class="stat-content"><p>Years Experience</p></div>
         </div>
         <div class="stat-item">
-            <div class="stat-accent-tag"></div>
-            <div class="stat-content"><h3>37+</h3><p>Projects Delivered</p></div>
+            <div class="stat-badge-box">37+</div>
+            <div class="stat-content"><p>Projects Delivered</p></div>
         </div>
         <div class="stat-item">
-            <div class="stat-accent-tag"></div>
-            <div class="stat-content"><h3>20+</h3><p>Global Assignments</p></div>
+            <div class="stat-badge-box">20+</div>
+            <div class="stat-content"><p>Global Assignments</p></div>
         </div>
         <div class="stat-item">
-            <div class="stat-accent-tag"></div>
-            <div class="stat-content"><h3>MPhil</h3><p>GIS & Remote Sensing</p></div>
+            <div class="stat-badge-box">MPhil</div>
+            <div class="stat-content"><p>GIS & Remote Sensing</p></div>
         </div>
     </div>
 
