@@ -9,17 +9,22 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
     <style>
         :root {
-            --bg-dark: #030712;
-            --bg-panel: rgba(11, 19, 36, 0.86);
-            --bg-card: rgba(15, 24, 45, 0.90);
-            --bg-card-elevated: rgba(20, 32, 58, 0.94);
-            --accent: #00f2fe;
-            --accent-secondary: #10b981;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-subtle: rgba(148, 163, 184, 0.16);
-            --border-strong: rgba(148, 163, 184, 0.28);
-            --border-glow: rgba(0, 242, 254, 0.34);
+            --bg-canvas: #030712;
+            --card-surface: #ffffff;
+            --card-tint: #f8fafc;
+            --card-sub: #f1f5f9;
+            --ink-primary: #0f172a;
+            --ink-secondary: #334155;
+            --ink-muted: #64748b;
+            --ink-on-dark: #f8fafc;
+            --ink-on-dark-muted: #94a3b8;
+            --accent-cyan: #0284c7;
+            --accent-teal: #0d9488;
+            --accent-emerald: #059669;
+            --line-light: #e2e8f0;
+            --line-dark: rgba(148, 163, 184, 0.18);
+            --shadow-card: 0 12px 28px -6px rgba(2, 6, 23, 0.45), 0 4px 10px -2px rgba(2, 6, 23, 0.25);
+            --shadow-card-hover: 0 22px 42px -8px rgba(2, 6, 23, 0.62), 0 0 0 1px rgba(2, 132, 199, 0.45);
         }
 
         * {
@@ -31,8 +36,8 @@
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
+            background-color: var(--bg-canvas);
+            color: var(--ink-on-dark);
             line-height: 1.65;
             overflow-x: hidden;
             position: relative;
@@ -49,9 +54,9 @@
         }
 
         nav {
-            background: rgba(3, 7, 18, 0.90);
+            background: rgba(3, 7, 18, 0.92);
             backdrop-filter: blur(18px);
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--line-dark);
             padding: 0.95rem 24px 0.95rem 16px;
             position: sticky;
             top: 0;
@@ -61,10 +66,10 @@
             align-items: center;
         }
         nav .logo {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
             letter-spacing: 2px;
-            color: var(--text-main);
+            color: var(--ink-on-dark);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -73,8 +78,8 @@
             width: 9px;
             height: 9px;
             border-radius: 50%;
-            background: var(--accent);
-            box-shadow: 0 0 12px var(--accent);
+            background: #38bdf8;
+            box-shadow: 0 0 12px #38bdf8;
             display: inline-block;
         }
         nav ul {
@@ -84,16 +89,16 @@
             flex-wrap: wrap;
         }
         nav ul li a {
-            color: var(--text-muted);
+            color: var(--ink-on-dark-muted);
             text-decoration: none;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.7px;
-            transition: color 0.25s ease;
+            transition: color 0.2s ease;
         }
         nav ul li a:hover {
-            color: var(--accent);
+            color: #38bdf8;
         }
 
         header {
@@ -102,36 +107,35 @@
             margin: 0;
             padding: 36px 24px 36px 16px;
             display: grid;
-            grid-template-columns: 315px minmax(300px, 540px) 1fr;
+            grid-template-columns: 320px minmax(320px, 560px) 1fr;
             gap: 28px;
             align-items: start;
         }
 
-        /* Professional Sidebar Card */
+        /* Standard Executive Left Sidebar Card */
         .left-sidebar-card {
-            background: linear-gradient(180deg, rgba(17, 27, 50, 0.92), rgba(10, 17, 33, 0.94));
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border-strong);
-            border-top: 3px solid var(--accent);
-            border-radius: 18px;
+            background: var(--card-surface);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            border-top: 4px solid var(--accent-cyan);
+            border-radius: 14px;
             padding: 20px;
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            box-shadow: var(--shadow-card);
             width: 100%;
         }
         .profile-photo-frame {
             width: 100%;
             aspect-ratio: 4 / 4.35;
-            min-height: 295px;
-            border-radius: 14px;
+            min-height: 290px;
+            border-radius: 10px;
             overflow: hidden;
-            border: 1px solid rgba(148, 163, 184, 0.24);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-            background: linear-gradient(145deg, rgba(14, 116, 144, 0.25), rgba(15, 23, 42, 0.96));
+            border: 1px solid var(--line-light);
+            background: var(--card-sub);
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .profile-photo-frame img {
             width: 100%;
@@ -149,109 +153,100 @@
             justify-content: center;
             text-align: center;
             padding: 16px;
-            color: var(--text-muted);
+            color: var(--ink-muted);
             font-size: 0.82rem;
         }
         .profile-fallback strong {
-            color: var(--accent);
+            color: var(--accent-cyan);
             font-size: 0.98rem;
             margin-bottom: 6px;
         }
         .profile-identity {
-            padding-bottom: 14px;
-            margin-bottom: 16px;
-            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--line-light);
         }
         .profile-identity h2 {
             font-size: 1.15rem;
             font-weight: 800;
-            color: #fff;
-            margin-bottom: 4px;
-            letter-spacing: -0.2px;
+            color: var(--ink-primary);
+            margin-bottom: 3px;
         }
         .profile-identity p {
-            font-size: 0.82rem;
-            color: var(--accent-secondary);
+            font-size: 0.78rem;
+            color: var(--accent-teal);
             font-weight: 700;
         }
 
         .vertical-comp-heading {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 800;
-            letter-spacing: 1.25px;
+            letter-spacing: 1.1px;
             text-transform: uppercase;
-            color: var(--accent);
+            color: var(--ink-muted);
             margin-bottom: 10px;
         }
         .vertical-competencies {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 6px;
         }
         .vertical-competencies li {
-            font-size: 0.81rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            color: #e2e8f0;
-            background: rgba(15, 23, 42, 0.82);
-            border: 1px solid rgba(148, 163, 184, 0.14);
-            border-left: 3px solid var(--accent-secondary);
-            padding: 8px 11px;
-            border-radius: 8px;
+            color: var(--ink-secondary);
+            background: var(--card-tint);
+            border: 1px solid var(--line-light);
+            border-left: 3px solid var(--accent-cyan);
+            padding: 7px 10px;
+            border-radius: 6px;
             line-height: 1.35;
-            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-        }
-        .vertical-competencies li:hover {
-            background: rgba(30, 41, 59, 0.85);
-            border-color: rgba(0, 242, 254, 0.28);
-            transform: translateX(2px);
         }
 
         .hero-main {
             padding-top: 6px;
             text-align: left;
-            max-width: 540px;
+            max-width: 560px;
             width: 100%;
         }
         .badge-hero {
             display: inline-block;
-            background: rgba(0, 242, 254, 0.10);
-            color: var(--accent);
+            background: rgba(2, 132, 199, 0.16);
+            color: #7dd3fc;
             padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 0.74rem;
+            border-radius: 6px;
+            font-size: 0.72rem;
             font-weight: 800;
             letter-spacing: 1.1px;
             text-transform: uppercase;
             margin-bottom: 14px;
-            border: 1px solid var(--border-glow);
+            border: 1px solid rgba(56, 189, 248, 0.35);
         }
         header h1 {
             font-size: 2.85rem;
             font-weight: 900;
             line-height: 1.12;
             margin-bottom: 10px;
-            background: linear-gradient(90deg, #ffffff 0%, #e0f2fe 45%, #5eead4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
+            color: #ffffff;
+            letter-spacing: -0.4px;
         }
         .hero-subtitle {
-            font-size: 1.02rem;
-            color: var(--accent-secondary);
+            font-size: 1rem;
+            color: #5eead4;
             font-weight: 700;
             margin-bottom: 18px;
         }
         .hero-summary {
             width: 100%;
             font-size: 0.92rem;
-            color: #cbd5e1;
-            background: linear-gradient(180deg, rgba(17, 27, 50, 0.88), rgba(10, 17, 33, 0.92));
-            backdrop-filter: blur(14px);
+            color: var(--ink-secondary);
+            background: var(--card-surface);
             padding: 18px 20px;
-            border-radius: 16px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            border: 1px solid var(--line-light);
+            border-left: 4px solid var(--accent-teal);
+            box-shadow: var(--shadow-card);
             margin-bottom: 22px;
         }
         .hero-btns {
@@ -261,73 +256,72 @@
         }
         .btn {
             padding: 11px 20px;
-            background: linear-gradient(135deg, #0284c7, #0d9488);
-            color: #fff;
+            background: var(--accent-cyan);
+            color: #ffffff;
             text-decoration: none;
-            border-radius: 10px;
+            border-radius: 8px;
             font-weight: 700;
-            font-size: 0.82rem;
-            border: 1px solid rgba(0, 242, 254, 0.45);
-            transition: all 0.25s ease;
-            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.28);
+            font-size: 0.8rem;
+            border: 1px solid var(--accent-cyan);
+            transition: all 0.2s ease;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
             display: inline-block;
         }
         .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 26px rgba(0, 242, 254, 0.35);
+            background: #0369a1;
+            border-color: #0369a1;
+            transform: translateY(-1px);
         }
         .btn-outline {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid var(--border-strong);
-            color: var(--text-main);
-            box-shadow: none;
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
+            color: var(--ink-primary);
         }
         .btn-outline:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: rgba(0, 242, 254, 0.10);
+            background: var(--card-sub);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
         }
 
-        /* Professional Stats Bar Card */
+        /* Standard Stats Bar Cards */
         .stats-bar {
-            background: linear-gradient(180deg, rgba(17, 27, 50, 0.90), rgba(10, 17, 33, 0.94));
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border-strong);
-            max-width: 1060px;
+            max-width: 1080px;
             width: calc(100% - 32px);
             margin: 16px auto 0;
-            border-radius: 18px;
-            padding: 22px 24px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-            gap: 20px;
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-            text-align: center;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
             position: relative;
             z-index: 10;
         }
         .stat-item {
-            padding: 6px 10px;
+            background: var(--card-surface);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            border-top: 3px solid var(--accent-cyan);
+            padding: 18px 20px;
             border-radius: 12px;
-            background: rgba(15, 23, 42, 0.45);
-            border: 1px solid rgba(148, 163, 184, 0.10);
+            box-shadow: var(--shadow-card);
+            text-align: left;
         }
+        .stat-item:nth-child(2) { border-top-color: var(--accent-teal); }
+        .stat-item:nth-child(3) { border-top-color: var(--accent-emerald); }
+        .stat-item:nth-child(4) { border-top-color: #2563eb; }
         .stat-item h3 {
-            font-size: 2.15rem;
-            color: var(--accent);
+            font-size: 1.95rem;
+            color: var(--ink-primary);
             font-weight: 900;
-            line-height: 1.15;
+            line-height: 1.1;
         }
         .stat-item p {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            font-weight: 700;
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.85px;
-            margin-top: 4px;
+            letter-spacing: 0.8px;
+            margin-top: 5px;
         }
 
         section {
@@ -337,31 +331,31 @@
         }
         .section-header {
             text-align: center;
-            margin-bottom: 42px;
+            margin-bottom: 38px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
         .section-title {
-            font-size: 2.1rem;
-            color: #fff;
+            font-size: 2.05rem;
+            color: #ffffff;
             font-weight: 800;
             letter-spacing: -0.3px;
             text-align: center;
         }
         .section-subtitle {
-            color: var(--text-muted);
+            color: var(--ink-on-dark-muted);
             max-width: 720px;
             width: 100%;
             margin: 10px auto 0;
-            font-size: 1rem;
+            font-size: 0.96rem;
             text-align: center;
         }
         .section-title::after {
             content: '';
-            width: 56px;
+            width: 52px;
             height: 3px;
-            background: var(--accent);
+            background: #38bdf8;
             display: block;
             margin: 12px auto 0;
             border-radius: 2px;
@@ -372,124 +366,117 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 34px;
+            margin-bottom: 32px;
         }
         .filter-btn {
-            padding: 8px 18px;
-            border: 1px solid var(--border-subtle);
-            background: var(--bg-panel);
-            color: var(--text-muted);
-            border-radius: 999px;
+            padding: 8px 16px;
+            border: 1px solid var(--line-light);
+            background: var(--card-surface);
+            color: var(--ink-secondary);
+            border-radius: 8px;
             cursor: pointer;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 700;
+            box-shadow: 0 4px 12px rgba(2, 6, 23, 0.35);
             transition: all 0.2s ease;
         }
         .filter-btn.active, .filter-btn:hover {
-            background: rgba(0, 242, 254, 0.14);
-            color: var(--accent);
-            border-color: var(--accent);
+            background: var(--accent-cyan);
+            color: #ffffff;
+            border-color: var(--accent-cyan);
         }
 
-        /* Upgraded Professional Project Cards */
+        /* Standard Enterprise Project Cards */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 26px;
+            gap: 24px;
         }
         .project-card {
-            background: linear-gradient(180deg, rgba(18, 29, 54, 0.92), rgba(11, 18, 36, 0.95));
-            backdrop-filter: blur(14px);
-            border-radius: 16px;
+            background: var(--card-surface);
+            color: var(--ink-primary);
+            border-radius: 14px;
             overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line-light);
+            box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.22s ease;
             cursor: pointer;
         }
         .project-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--border-glow);
-            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.62), 0 0 24px rgba(0, 242, 254, 0.14);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
         }
         .project-banner {
-            height: 164px;
-            background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(2, 6, 23, 0.95));
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 16px;
+            height: 168px;
+            background-color: #0f172a;
+            border-bottom: 1px solid var(--line-light);
+            padding: 12px 14px;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
+            justify-content: flex-start;
+            align-items: flex-start;
             position: relative;
-        }
-        .project-banner::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(3, 7, 18, 0.78) 0%, rgba(3, 7, 18, 0.12) 60%, transparent 100%);
-            pointer-events: none;
         }
         .project-loc {
             position: relative;
             z-index: 2;
-            font-size: 0.75rem;
-            color: #6ee7b7;
+            font-size: 0.7rem;
+            color: #ffffff;
             font-weight: 700;
             letter-spacing: 0.3px;
-            background: rgba(3, 7, 18, 0.86);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(16, 185, 129, 0.36);
-            padding: 5px 11px;
-            border-radius: 7px;
-            align-self: flex-start;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 4px 10px;
+            border-radius: 6px;
         }
         .project-body {
-            padding: 20px 22px 18px;
+            padding: 18px 20px 14px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
+            background: var(--card-surface);
         }
         .project-body h3 {
-            font-size: 1.08rem;
-            color: #fff;
-            margin-bottom: 9px;
-            line-height: 1.38;
+            font-size: 1.04rem;
+            color: var(--ink-primary);
+            margin-bottom: 8px;
+            line-height: 1.35;
             font-weight: 800;
-            letter-spacing: -0.15px;
         }
         .project-body p {
-            font-size: 0.87rem;
-            color: var(--text-muted);
-            margin-bottom: 18px;
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+            margin-bottom: 16px;
             flex-grow: 1;
-            line-height: 1.58;
+            line-height: 1.55;
         }
         .inspect-hint {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 13px;
-            border-top: 1px solid rgba(148, 163, 184, 0.14);
-            font-size: 0.74rem;
-            color: var(--accent);
+            padding: 12px 20px;
+            background: var(--card-tint);
+            border-top: 1px solid var(--line-light);
+            font-size: 0.72rem;
+            color: var(--accent-cyan);
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
         }
         .inspect-hint span:last-child {
-            color: #cbd5e1;
-            background: rgba(148, 163, 184, 0.10);
-            border: 1px solid rgba(148, 163, 184, 0.18);
+            color: var(--ink-secondary);
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
             padding: 3px 9px;
-            border-radius: 999px;
+            border-radius: 6px;
             font-size: 0.7rem;
-            letter-spacing: 0.3px;
+            font-weight: 700;
             text-transform: none;
         }
 
-        /* Modal Popup */
+        /* Modal Popup with Crisp Light Cards */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -497,49 +484,51 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(2, 6, 23, 0.90);
-            backdrop-filter: blur(12px);
+            background: rgba(2, 6, 23, 0.86);
+            backdrop-filter: blur(8px);
             z-index: 2000;
             justify-content: center;
             align-items: center;
             padding: 20px;
         }
         .modal-box {
-            background: linear-gradient(160deg, rgba(16, 26, 48, 0.98), rgba(4, 9, 20, 0.99));
-            border: 1px solid var(--border-glow);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 242, 254, 0.18);
-            border-radius: 20px;
+            background: var(--card-tint);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+            border-radius: 16px;
             max-width: 960px;
             width: 100%;
             max-height: 92vh;
             overflow-y: auto;
-            padding: 28px;
+            padding: 24px;
             position: relative;
         }
         .modal-header-card {
-            background: linear-gradient(135deg, rgba(22, 35, 64, 0.92), rgba(13, 21, 41, 0.95));
-            border: 1px solid var(--border-strong);
-            border-top: 3px solid var(--accent);
-            border-radius: 14px;
-            padding: 18px 46px 18px 20px;
-            margin-bottom: 16px;
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
+            border-top: 4px solid var(--accent-cyan);
+            border-radius: 12px;
+            padding: 16px 46px 16px 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
         }
         .modal-close {
             position: absolute;
-            top: 20px;
-            right: 22px;
-            background: rgba(239, 68, 68, 0.16);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.5);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            font-size: 1.3rem;
+            top: 18px;
+            right: 18px;
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            font-size: 1.25rem;
             cursor: pointer;
             font-weight: bold;
         }
-        .modal-close:hover { background: #ef4444; color: #fff; }
-        .modal-title { font-size: 1.42rem; color: #fff; margin-bottom: 6px; font-weight: 800; }
+        .modal-close:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+        .modal-title { font-size: 1.32rem; color: var(--ink-primary); margin-bottom: 6px; font-weight: 800; }
         .modal-meta-row {
             display: flex;
             flex-wrap: wrap;
@@ -547,61 +536,60 @@
             justify-content: space-between;
             gap: 10px;
         }
-        .modal-meta { color: var(--accent); font-size: 0.86rem; font-weight: 700; }
+        .modal-meta { color: var(--accent-cyan); font-size: 0.84rem; font-weight: 700; }
         .view-only-pill {
-            background: rgba(16, 185, 129, 0.14);
-            color: var(--accent-secondary);
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            padding: 4px 11px;
-            border-radius: 999px;
-            font-size: 0.72rem;
+            background: #ecfdf5;
+            color: var(--accent-emerald);
+            border: 1px solid #a7f3d0;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
             font-weight: 800;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
         }
 
         .map-switcher {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
-            max-height: 120px;
+            gap: 7px;
+            margin-bottom: 12px;
+            max-height: 116px;
             overflow-y: auto;
             padding-right: 4px;
         }
         .map-tab-btn {
             padding: 6px 12px;
-            border-radius: 8px;
-            border: 1px solid var(--border-subtle);
-            background: rgba(15, 23, 42, 0.92);
-            color: var(--text-muted);
-            font-size: 0.78rem;
+            border-radius: 7px;
+            border: 1px solid var(--line-light);
+            background: var(--card-surface);
+            color: var(--ink-secondary);
+            font-size: 0.76rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
         }
         .map-tab-btn.active, .map-tab-btn:hover {
-            background: rgba(0, 242, 254, 0.16);
-            color: var(--accent);
-            border-color: var(--accent);
+            background: var(--accent-cyan);
+            color: #ffffff;
+            border-color: var(--accent-cyan);
         }
 
         .map-viewport {
             width: 100%;
             height: 375px;
-            background: #020617;
-            border: 1px solid var(--border-strong);
-            border-radius: 16px;
+            background: #0f172a;
+            border: 1px solid var(--line-light);
+            border-radius: 12px;
             overflow: hidden;
             position: relative;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             padding: 12px;
             text-align: center;
-            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.65);
         }
         .map-viewport img {
             max-width: 100%;
@@ -613,103 +601,102 @@
         }
         .missing-file-note {
             display: none;
-            color: #fbbf24;
-            font-size: 0.9rem;
-            background: rgba(120, 53, 15, 0.35);
-            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fef08a;
+            font-size: 0.88rem;
+            background: rgba(120, 53, 15, 0.65);
+            border: 1px solid rgba(251, 191, 36, 0.5);
             padding: 12px 16px;
             border-radius: 8px;
             max-width: 520px;
         }
         .zoom-controls {
             position: absolute;
-            bottom: 14px;
-            right: 14px;
+            bottom: 12px;
+            right: 12px;
             display: flex;
-            gap: 8px;
-            background: rgba(15, 23, 42, 0.95);
-            padding: 6px;
-            border-radius: 10px;
-            border: 1px solid var(--border-strong);
+            gap: 6px;
+            background: var(--card-surface);
+            padding: 5px;
+            border-radius: 8px;
+            border: 1px solid var(--line-light);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
         .zoom-btn {
-            background: rgba(0, 242, 254, 0.18);
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            width: 34px; height: 34px;
-            border-radius: 7px;
-            font-size: 1.2rem;
+            background: var(--card-tint);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            width: 32px; height: 32px;
+            border-radius: 6px;
+            font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
         }
-        .zoom-btn:hover { background: var(--accent); color: #000; }
+        .zoom-btn:hover { background: var(--accent-cyan); color: #fff; border-color: var(--accent-cyan); }
 
         .modal-details-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 18px;
+            gap: 14px;
+            margin-bottom: 16px;
         }
         .detail-box {
-            background: linear-gradient(180deg, rgba(18, 29, 54, 0.90), rgba(12, 20, 38, 0.95));
-            padding: 18px 20px;
-            border-radius: 14px;
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--accent);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            background: var(--card-surface);
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--line-light);
+            border-left: 4px solid var(--accent-cyan);
         }
-        .detail-box h4 { font-size: 0.78rem; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; font-weight: 800; letter-spacing: 0.7px; }
-        .detail-box p { font-size: 0.9rem; color: #e2e8f0; line-height: 1.58; }
+        .detail-box:nth-child(2) { border-left-color: var(--accent-teal); }
+        .detail-box h4 { font-size: 0.74rem; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 6px; font-weight: 800; letter-spacing: 0.7px; }
+        .detail-box p { font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.55; }
 
-        /* Project Files Download Card */
         .view-files-card {
-            background: linear-gradient(180deg, rgba(18, 29, 54, 0.90), rgba(12, 20, 38, 0.95));
-            border: 1px solid var(--border-strong);
-            border-radius: 14px;
-            padding: 18px 20px;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
         }
         .view-files-card h4 {
-            font-size: 0.78rem;
-            color: var(--accent);
+            font-size: 0.74rem;
+            color: var(--ink-muted);
             text-transform: uppercase;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             font-weight: 800;
             letter-spacing: 0.7px;
         }
         .view-files-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 9px;
+            gap: 8px;
         }
         .download-file-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.42);
-            color: #6ee7b7;
-            padding: 8px 14px;
-            border-radius: 9px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 7px 13px;
+            border-radius: 8px;
             font-size: 0.78rem;
             font-weight: 700;
             text-decoration: none;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
         }
         .download-file-btn:hover, .download-file-btn.active {
-            background: var(--accent-secondary);
-            color: #020617;
-            border-color: var(--accent-secondary);
+            background: var(--accent-emerald);
+            color: #ffffff;
+            border-color: var(--accent-emerald);
         }
         .file-inspector-panel {
             display: none;
-            margin-top: 14px;
-            background: rgba(2, 6, 23, 0.96);
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            border-radius: 12px;
-            padding: 16px;
+            margin-top: 12px;
+            background: var(--card-tint);
+            border: 1px solid var(--line-light);
+            border-radius: 10px;
+            padding: 14px;
         }
         .file-inspector-header {
             display: flex;
@@ -717,51 +704,50 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             padding-bottom: 8px;
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--line-light);
         }
         .file-inspector-title {
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-weight: 800;
-            color: var(--accent-secondary);
+            color: var(--ink-primary);
         }
         .file-inspector-badge {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 800;
-            color: var(--accent);
-            background: rgba(0, 242, 254, 0.12);
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            padding: 3px 9px;
+            color: var(--accent-cyan);
+            background: #e0f2fe;
+            border: 1px solid #bae6fd;
+            padding: 2px 8px;
             border-radius: 6px;
             text-transform: uppercase;
         }
         .live-viewer-stage {
             width: 100%;
-            min-height: 70px;
-            background: #040b1a;
-            border: 1px solid var(--border-subtle);
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
             border-radius: 8px;
-            padding: 14px;
-            color: #e2e8f0;
-            font-size: 0.86rem;
+            padding: 12px;
+            color: var(--ink-secondary);
+            font-size: 0.84rem;
         }
 
         .videos-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 14px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         .video-card {
-            background: linear-gradient(180deg, rgba(18, 29, 54, 0.92), rgba(11, 18, 36, 0.96));
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 14px;
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
+            border-radius: 12px;
+            padding: 12px;
         }
         .video-card p {
-            font-size: 0.82rem;
-            color: var(--accent);
+            font-size: 0.8rem;
+            color: var(--ink-primary);
             font-weight: 700;
             margin-bottom: 8px;
         }
@@ -771,88 +757,83 @@
             background: #000;
         }
 
-        /* Upgraded Expertise & Skill Cards */
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+        /* Standard Expertise & Skill Cards */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
         .card {
-            background: linear-gradient(180deg, rgba(18, 29, 54, 0.90), rgba(11, 18, 36, 0.95));
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border-strong);
-            border-top: 3px solid var(--accent);
-            padding: 28px;
-            border-radius: 16px;
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-            transition: transform 0.25s ease, border-color 0.25s ease;
+            background: var(--card-surface);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            border-top: 4px solid var(--accent-cyan);
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: var(--shadow-card);
         }
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-glow);
-        }
+        .card#skills { border-top-color: var(--accent-teal); }
         .card h3 {
-            color: var(--accent);
-            margin-bottom: 20px;
-            border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 12px;
+            color: var(--ink-primary);
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--line-light);
+            padding-bottom: 10px;
             font-weight: 800;
             text-transform: uppercase;
-            font-size: 0.96rem;
-            letter-spacing: 0.8px;
+            font-size: 0.9rem;
+            letter-spacing: 0.7px;
         }
         .timeline-item {
-            margin-bottom: 18px;
-            padding: 12px 16px;
-            border-radius: 10px;
-            background: rgba(15, 23, 42, 0.55);
-            border: 1px solid rgba(148, 163, 184, 0.10);
-            border-left: 3px solid var(--accent-secondary);
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: var(--card-tint);
+            border: 1px solid var(--line-light);
+            border-left: 3px solid var(--accent-teal);
         }
         .timeline-item:last-child { margin-bottom: 0; }
-        .timeline-item h4 { color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
-        .timeline-item p { font-size: 0.89rem; color: #cbd5e1; line-height: 1.55; }
+        .timeline-item h4 { color: var(--ink-primary); font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; }
+        .timeline-item p { font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.52; }
 
-        /* Upgraded Contact Banner Card */
+        /* Standard Contact Banner Card */
         .contact-banner {
-            background: linear-gradient(135deg, rgba(16, 32, 62, 0.92), rgba(10, 18, 36, 0.96));
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border-strong);
-            border-top: 3px solid var(--accent-secondary);
+            background: var(--card-surface);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            border-top: 4px solid var(--accent-cyan);
             text-align: center;
-            padding: 50px 28px;
-            border-radius: 20px;
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            padding: 44px 28px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
         }
         .contact-banner h2 {
-            font-size: 1.78rem;
+            font-size: 1.72rem;
             font-weight: 800;
-            color: #fff;
-            letter-spacing: -0.25px;
+            color: var(--ink-primary);
         }
         .contact-links {
-            margin-top: 26px;
+            margin-top: 22px;
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 12px;
         }
         .contact-links a {
-            background: rgba(15, 23, 42, 0.88);
-            border: 1px solid var(--border-strong);
-            color: #f8fafc;
-            padding: 11px 22px;
-            border-radius: 10px;
+            background: var(--card-tint);
+            border: 1px solid var(--line-light);
+            color: var(--ink-primary);
+            padding: 10px 20px;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.86rem;
-            transition: all 0.25s ease;
+            font-size: 0.84rem;
+            transition: all 0.2s ease;
         }
-        .contact-links a:hover { background: var(--accent); color: #020617; border-color: var(--accent); transform: translateY(-2px); }
+        .contact-links a:hover { background: var(--accent-cyan); color: #ffffff; border-color: var(--accent-cyan); }
 
         footer {
             text-align: center;
             padding: 24px;
-            border-top: 1px solid var(--border-subtle);
-            color: var(--text-muted);
-            font-size: 0.86rem;
-            background: rgba(2, 6, 23, 0.75);
+            border-top: 1px solid var(--line-dark);
+            color: var(--ink-on-dark-muted);
+            font-size: 0.84rem;
+            background: rgba(2, 6, 23, 0.85);
         }
 
         @media (max-width: 1120px) {
@@ -975,168 +956,168 @@
 
         <div class="projects-grid">
             <div class="project-card" data-category="infra" onclick="openModal('p15')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('RUDA_IRRIGATION.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('RUDA_IRRIGATION.jpg') center/cover no-repeat;">
                     <span class="project-loc">Cholistan, RUDA & CBD Punjab</span>
                 </div>
                 <div class="project-body">
                     <h3>Green Initiative Cholistan, RUDA & CBD Punjab Mapping</h3>
                     <p>RUDA master plan elevation, irrigation, packages & channels, CBD topographic survey, crop mapping, aquatic system degradation, erosion & accretion, and forest change detection.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>11 Maps + Zoom</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>11 Maps + Zoom</span></div>
             </div>
 
             <div class="project-card" data-category="infra" onclick="openModal('p14')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Existing Settlements Map.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Existing Settlements Map.jpg') center/cover no-repeat;">
                     <span class="project-loc">Ravi Riverfront Urban Development (RUDA)</span>
                 </div>
                 <div class="project-body">
                     <h3>Ravi Riverfront Urban Development Master Plan Maps</h3>
                     <p>Comprehensive planning maps including existing settlements, regional & detailed surface geology, regional soil, slope, seismic zoning, phases, zoning map, cities, sectors, roads, transit, drainage, wet weather channel, WWTP, land use plan, and hydraulic profile.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>18 Maps + Zoom</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>18 Maps + Zoom</span></div>
             </div>
 
             <div class="project-card" data-category="rs" onclick="openModal('p13')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Site_Suitablility_Indonesia.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Site_Suitablility_Indonesia.jpg') center/cover no-repeat;">
                     <span class="project-loc">Malaysia, Thailand & Indonesia</span>
                 </div>
                 <div class="project-body">
                     <h3>Agro-Climatic Biofuel Crop Suitability (Jatropha & Pongamia)</h3>
                     <p>Topsoil analysis for farming, rainy/dry season zoning, existing and potential plantation mapping for biofuel crops (Jatropha, Pongamia) across SE Asia.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + Zoom</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + Zoom</span></div>
             </div>
 
             <div class="project-card" data-category="mineral" onclick="openModal('p12')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Granite_1.png') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Granite_1.png') center/cover no-repeat;">
                     <span class="project-loc">Brazil | Resource Assessment</span>
                 </div>
                 <div class="project-body">
                     <h3>Natural Resource Identification (Granite, Marble, Quartzite)</h3>
                     <p>Remote sensing & terrain analysis for identifying Granite, Marble, Quartzite, and Elevation in Brazil with visual maps and downloadable KMZ layers.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + KMZ Download</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + KMZ Download</span></div>
             </div>
 
             <div class="project-card" data-category="mineral" onclick="openModal('p10')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Band Ratios_Alteration.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Band Ratios_Alteration.jpg') center/cover no-repeat;">
                     <span class="project-loc">Sharmarke & Stedsmarkering Uten Navn (27.06 km²)</span>
                 </div>
                 <div class="project-body">
                     <h3>Hydrothermal Alteration & Mineral Identification</h3>
                     <p>Remote sensing & GIS mineral identification (PCA, band ratios, Landsat-8 & Sentinel-2, Li pegmatites, DEM, geology, spatial layers & report) for 27.06 km² AOI.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + KMZ Download</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + KMZ Download</span></div>
             </div>
 
             <div class="project-card" data-category="terrain" onclick="openModal('p7')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('1860_map of Newport.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('1860_map of Newport.jpg') center/cover no-repeat;">
                     <span class="project-loc">Newport, Rhode Island (USA)</span>
                 </div>
                 <div class="project-body">
                     <h3>Historic Waterfront Map Georeferencing</h3>
                     <p>Georeferencing historic Newport maps (1850–1950) with visual overlays, historical comparison maps, downloadable KMZ layers, PPTX presentation, ECW ZIP archive, and videos.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>KMZ + PPTX + ZIP</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>KMZ + PPTX + ZIP</span></div>
             </div>
 
             <div class="project-card" data-category="mineral" onclick="openModal('p1')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Tube_Well_Img.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Tube_Well_Img.jpg') center/cover no-repeat;">
                     <span class="project-loc">Syria, Aleppo Governorate, Al-Bab</span>
                 </div>
                 <div class="project-body">
                     <h3>Comprehensive Exploration Analysis & Groundwater Potential</h3>
                     <p>Multi-source data analysis, actionable spatial insights, groundwater potential mapping, and best recommended drilling points.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + ZIP Download</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + ZIP Download</span></div>
             </div>
 
             <div class="project-card" data-category="terrain" onclick="openModal('p2')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Geographical Map with Image.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Geographical Map with Image.jpg') center/cover no-repeat;">
                     <span class="project-loc">Site & Regional Survey Area</span>
                 </div>
                 <div class="project-body">
                     <h3>Boundary Georeferencing & Multi-Radius Contours</h3>
                     <p>1-meter contour generation within site, 5m contour on 7-10km radius, 20km radius georeferenced aerials, buildings, rivers & lakes on QGIS projects.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + ZIP Download</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + ZIP Download</span></div>
             </div>
 
             <div class="project-card" data-category="infra" onclick="openModal('p3')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Gephi 1.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Gephi 1.jpg') center/cover no-repeat;">
                     <span class="project-loc">Environmental Risk Modeling</span>
                 </div>
                 <div class="project-body">
                     <h3>Research Paper on Environmental Risk Using Gephi</h3>
                     <p>Advanced network analysis and graph visualization of environmental risk factors using Gephi spatial-relational modeling.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Graphs + ZIP Download</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Graphs + ZIP Download</span></div>
             </div>
 
             <div class="project-card" data-category="mineral" onclick="openModal('p4')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Enmap%20box.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Enmap%20box.jpg') center/cover no-repeat;">
                     <span class="project-loc">EnMAP-Box | Hyperspectral Mineral GIS</span>
                 </div>
                 <div class="project-body">
                     <h3>EnMAP-Box Hyperspectral Data Workflows & Mineral Mapping</h3>
                     <p>End-to-end hyperspectral workflows in EnMAP-Box covering data preprocessing, mineral mapping via spectral libraries and spectral matching, and pixel-based classification.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + Zoom</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + Zoom</span></div>
             </div>
 
             <div class="project-card" data-category="infra" onclick="openModal('p5')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Blog Post.jpeg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Blog Post.jpeg') center/cover no-repeat;">
                     <span class="project-loc">Technical Peer Evaluation & Omdena</span>
                 </div>
                 <div class="project-body">
                     <h3>Manuscript Assessment & Blog Post Analysis</h3>
                     <p>Assessment of manuscript and blog post for factual accuracy, conceptual coherence, introduction, and Omdena documentation.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Preview + Zoom</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Preview + Zoom</span></div>
             </div>
 
             <div class="project-card" data-category="rs" onclick="openModal('p6')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Hail Events Location.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Hail Events Location.jpg') center/cover no-repeat;">
                     <span class="project-loc">New Mexico, USA | Remote Sensing & Climate</span>
                 </div>
                 <div class="project-body">
                     <h3>6-Year Spatiotemporal Hail Weather Analysis</h3>
                     <p>Spatiotemporal analysis of hail and high-wind events in New Mexico including event locations, yearly distribution, trend analysis, graphs, KDE hotspots, and dataset.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>10 Maps + Zoom</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>10 Maps + Zoom</span></div>
             </div>
 
             <div class="project-card" data-category="mineral" onclick="openModal('p8')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Central African Republic.jpg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Central African Republic.jpg') center/cover no-repeat;">
                     <span class="project-loc">Central African Republic | Gold Placer & Mineral GIS</span>
                 </div>
                 <div class="project-body">
                     <h3>Gold Placer Searching Points & Regional Mapping</h3>
                     <p>Geospatial mapping for Central African Republic including gold placer points, deep searching points layers, and regional/AOI maps.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + KMZ Download</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + KMZ Download</span></div>
             </div>
 
             <div class="project-card" data-category="mineral" onclick="openModal('p9')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Earth.jpeg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Earth.jpeg') center/cover no-repeat;">
                     <span class="project-loc">Online Training | Fiverr • 3 Visuals</span>
                 </div>
                 <div class="project-body">
                     <h3>Remote Sensing & Mineral Exploration – Online Training</h3>
                     <p>Designed and delivered a client-based online training course with PowerPoint presentations, learning guides, and hands-on workflows in preprocessing, band ratios, PCA, Crosta, and spectral analysis across ArcGIS, QGIS, and ENVI.</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Visuals + PPTX Download</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Visuals + PPTX Download</span></div>
             </div>
 
             <div class="project-card" data-category="rs" onclick="openModal('p11')">
-                <div class="project-banner" style="background: linear-gradient(to top, rgba(2,6,23,0.92), rgba(2,6,23,0.2)), url('Snow%20Cover.jpeg') center/cover no-repeat;">
+                <div class="project-banner" style="background: url('Snow%20Cover.jpeg') center/cover no-repeat;">
                     <span class="project-loc">British Columbia, Canada (~1000 km²)</span>
                 </div>
                 <div class="project-body">
                     <h3>Google Earth Engine: Snow Cover Duration & Hydrology</h3>
                     <p>Executed custom GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).</p>
-                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + Zoom</span></div>
                 </div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + Zoom</span></div>
             </div>
         </div>
     </section>
@@ -1183,7 +1164,7 @@
     <section id="contact">
         <div class="contact-banner">
             <h2>Connect for Global Research & Geospatial Collaborations</h2>
-            <p style="color: var(--text-muted); margin-top: 8px;">Available for PhD Research Opportunities, International GIS/Geology Roles, and Consultancy.</p>
+            <p style="color: var(--ink-muted); margin-top: 8px;">Available for PhD Research Opportunities, International GIS/Geology Roles, and Consultancy.</p>
             <div class="contact-links">
                 <a href="mailto:rashidgeologist55@gmail.com">rashidgeologist55@gmail.com</a>
                 <a href="https://www.linkedin.com/in/rashid-menhas-669397158" target="_blank">LinkedIn</a>
@@ -2045,10 +2026,10 @@
             titleEl.innerText = fileName;
             badgeEl.innerText = ext.toUpperCase() + ' DOWNLOAD';
             stage.innerHTML = `
-                <div style="color:#10b981; font-weight:700; margin-bottom:4px;">
+                <div style="color:#059669; font-weight:700; margin-bottom:4px;">
                     Downloading "${escapeHtml(fileName)}"...
                 </div>
-                <div style="color:#cbd5e1; font-size:0.83rem;">
+                <div style="color:#334155; font-size:0.82rem;">
                     Source file: <code>${escapeHtml(fileName)}</code>
                 </div>
             `;
