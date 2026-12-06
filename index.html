@@ -9,15 +9,17 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
     <style>
         :root {
-            --bg-dark: #020617;
-            --bg-panel: rgba(10, 18, 36, 0.80);
-            --bg-card: rgba(15, 23, 42, 0.86);
+            --bg-dark: #030712;
+            --bg-panel: rgba(11, 19, 36, 0.86);
+            --bg-card: rgba(15, 24, 45, 0.90);
+            --bg-card-elevated: rgba(20, 32, 58, 0.94);
             --accent: #00f2fe;
             --accent-secondary: #10b981;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border-subtle: rgba(148, 163, 184, 0.18);
-            --border-glow: rgba(0, 242, 254, 0.28);
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --border-strong: rgba(148, 163, 184, 0.28);
+            --border-glow: rgba(0, 242, 254, 0.34);
         }
 
         * {
@@ -47,8 +49,8 @@
         }
 
         nav {
-            background: rgba(2, 6, 23, 0.88);
-            backdrop-filter: blur(16px);
+            background: rgba(3, 7, 18, 0.90);
+            backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border-subtle);
             padding: 0.95rem 24px 0.95rem 16px;
             position: sticky;
@@ -105,28 +107,31 @@
             align-items: start;
         }
 
+        /* Professional Sidebar Card */
         .left-sidebar-card {
-            background: var(--bg-panel);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border-glow);
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            background: linear-gradient(180deg, rgba(17, 27, 50, 0.92), rgba(10, 17, 33, 0.94));
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-strong);
+            border-top: 3px solid var(--accent);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
             width: 100%;
         }
         .profile-photo-frame {
             width: 100%;
             aspect-ratio: 4 / 4.35;
             min-height: 295px;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
-            border: 1px solid rgba(0, 242, 254, 0.35);
-            background: linear-gradient(145deg, rgba(14, 116, 144, 0.28), rgba(15, 23, 42, 0.95));
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            background: linear-gradient(145deg, rgba(14, 116, 144, 0.25), rgba(15, 23, 42, 0.96));
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
         .profile-photo-frame img {
             width: 100%;
@@ -153,26 +158,27 @@
             margin-bottom: 6px;
         }
         .profile-identity {
-            padding-bottom: 12px;
-            margin-bottom: 14px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
             border-bottom: 1px solid var(--border-subtle);
         }
         .profile-identity h2 {
-            font-size: 1.12rem;
+            font-size: 1.15rem;
             font-weight: 800;
             color: #fff;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
+            letter-spacing: -0.2px;
         }
         .profile-identity p {
             font-size: 0.82rem;
             color: var(--accent-secondary);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .vertical-comp-heading {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 800;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.25px;
             text-transform: uppercase;
             color: var(--accent);
             margin-bottom: 10px;
@@ -184,15 +190,21 @@
             gap: 7px;
         }
         .vertical-competencies li {
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             font-weight: 600;
             color: #e2e8f0;
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid rgba(148, 163, 184, 0.16);
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.14);
             border-left: 3px solid var(--accent-secondary);
-            padding: 7px 10px;
-            border-radius: 7px;
+            padding: 8px 11px;
+            border-radius: 8px;
             line-height: 1.35;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+        .vertical-competencies li:hover {
+            background: rgba(30, 41, 59, 0.85);
+            border-color: rgba(0, 242, 254, 0.28);
+            transform: translateX(2px);
         }
 
         .hero-main {
@@ -234,13 +246,13 @@
             width: 100%;
             font-size: 0.92rem;
             color: #cbd5e1;
-            background: var(--bg-panel);
-            backdrop-filter: blur(12px);
+            background: linear-gradient(180deg, rgba(17, 27, 50, 0.88), rgba(10, 17, 33, 0.92));
+            backdrop-filter: blur(14px);
             padding: 18px 20px;
-            border-radius: 14px;
+            border-radius: 16px;
             border: 1px solid var(--border-subtle);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
             margin-bottom: 22px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
         }
         .hero-btns {
             display: flex;
@@ -252,7 +264,7 @@
             background: linear-gradient(135deg, #0284c7, #0d9488);
             color: #fff;
             text-decoration: none;
-            border-radius: 9px;
+            border-radius: 10px;
             font-weight: 700;
             font-size: 0.82rem;
             border: 1px solid rgba(0, 242, 254, 0.45);
@@ -268,8 +280,8 @@
             box-shadow: 0 10px 26px rgba(0, 242, 254, 0.35);
         }
         .btn-outline {
-            background: rgba(15, 23, 42, 0.82);
-            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border-strong);
             color: var(--text-main);
             box-shadow: none;
         }
@@ -279,34 +291,43 @@
             background: rgba(0, 242, 254, 0.10);
         }
 
+        /* Professional Stats Bar Card */
         .stats-bar {
-            background: var(--bg-panel);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border-subtle);
+            background: linear-gradient(180deg, rgba(17, 27, 50, 0.90), rgba(10, 17, 33, 0.94));
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-strong);
             max-width: 1060px;
             width: calc(100% - 32px);
             margin: 16px auto 0;
-            border-radius: 16px;
-            padding: 20px 24px;
+            border-radius: 18px;
+            padding: 22px 24px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
             gap: 20px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.05);
             text-align: center;
             position: relative;
             z-index: 10;
+        }
+        .stat-item {
+            padding: 6px 10px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.10);
         }
         .stat-item h3 {
             font-size: 2.15rem;
             color: var(--accent);
             font-weight: 900;
+            line-height: 1.15;
         }
         .stat-item p {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.85px;
+            margin-top: 4px;
         }
 
         section {
@@ -370,77 +391,102 @@
             border-color: var(--accent);
         }
 
+        /* Upgraded Professional Project Cards */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 24px;
+            gap: 26px;
         }
         .project-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            border-radius: 14px;
+            background: linear-gradient(180deg, rgba(18, 29, 54, 0.92), rgba(11, 18, 36, 0.95));
+            backdrop-filter: blur(14px);
+            border-radius: 16px;
             overflow: hidden;
             border: 1px solid var(--border-subtle);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.04);
             display: flex;
             flex-direction: column;
-            transition: all 0.25s ease;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             cursor: pointer;
         }
         .project-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
             border-color: var(--border-glow);
-            box-shadow: 0 14px 32px rgba(0, 242, 254, 0.16);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.62), 0 0 24px rgba(0, 242, 254, 0.14);
         }
         .project-banner {
-            height: 152px;
+            height: 164px;
             background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(2, 6, 23, 0.95));
             border-bottom: 1px solid var(--border-subtle);
-            padding: 15px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
+            position: relative;
+        }
+        .project-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(3, 7, 18, 0.78) 0%, rgba(3, 7, 18, 0.12) 60%, transparent 100%);
+            pointer-events: none;
         }
         .project-loc {
-            font-size: 0.78rem;
-            color: var(--accent-secondary);
+            position: relative;
+            z-index: 2;
+            font-size: 0.75rem;
+            color: #6ee7b7;
             font-weight: 700;
-            background: rgba(2, 6, 23, 0.82);
-            border: 1px solid rgba(16, 185, 129, 0.25);
-            padding: 4px 10px;
-            border-radius: 6px;
+            letter-spacing: 0.3px;
+            background: rgba(3, 7, 18, 0.86);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(16, 185, 129, 0.36);
+            padding: 5px 11px;
+            border-radius: 7px;
             align-self: flex-start;
         }
         .project-body {
-            padding: 20px;
+            padding: 20px 22px 18px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
         }
         .project-body h3 {
-            font-size: 1.06rem;
+            font-size: 1.08rem;
             color: #fff;
-            margin-bottom: 8px;
-            line-height: 1.4;
+            margin-bottom: 9px;
+            line-height: 1.38;
             font-weight: 800;
+            letter-spacing: -0.15px;
         }
         .project-body p {
             font-size: 0.87rem;
             color: var(--text-muted);
-            margin-bottom: 16px;
+            margin-bottom: 18px;
             flex-grow: 1;
+            line-height: 1.58;
         }
         .inspect-hint {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-subtle);
-            font-size: 0.78rem;
+            padding-top: 13px;
+            border-top: 1px solid rgba(148, 163, 184, 0.14);
+            font-size: 0.74rem;
             color: var(--accent);
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
+        }
+        .inspect-hint span:last-child {
+            color: #cbd5e1;
+            background: rgba(148, 163, 184, 0.10);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            letter-spacing: 0.3px;
+            text-transform: none;
         }
 
         /* Modal Popup */
@@ -459,10 +505,10 @@
             padding: 20px;
         }
         .modal-box {
-            background: linear-gradient(160deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.98));
+            background: linear-gradient(160deg, rgba(16, 26, 48, 0.98), rgba(4, 9, 20, 0.99));
             border: 1px solid var(--border-glow);
-            box-shadow: 0 0 50px rgba(0, 242, 254, 0.24);
-            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 242, 254, 0.18);
+            border-radius: 20px;
             max-width: 960px;
             width: 100%;
             max-height: 92vh;
@@ -471,8 +517,9 @@
             position: relative;
         }
         .modal-header-card {
-            background: rgba(15, 23, 42, 0.82);
-            border: 1px solid var(--border-subtle);
+            background: linear-gradient(135deg, rgba(22, 35, 64, 0.92), rgba(13, 21, 41, 0.95));
+            border: 1px solid var(--border-strong);
+            border-top: 3px solid var(--accent);
             border-radius: 14px;
             padding: 18px 46px 18px 20px;
             margin-bottom: 16px;
@@ -524,7 +571,7 @@
         }
         .map-tab-btn {
             padding: 6px 12px;
-            border-radius: 7px;
+            border-radius: 8px;
             border: 1px solid var(--border-subtle);
             background: rgba(15, 23, 42, 0.92);
             color: var(--text-muted);
@@ -543,8 +590,8 @@
             width: 100%;
             height: 375px;
             background: #020617;
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
             overflow: hidden;
             position: relative;
             display: flex;
@@ -554,6 +601,7 @@
             margin-bottom: 20px;
             padding: 12px;
             text-align: center;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.65);
         }
         .map-viewport img {
             max-width: 100%;
@@ -581,15 +629,15 @@
             gap: 8px;
             background: rgba(15, 23, 42, 0.95);
             padding: 6px;
-            border-radius: 8px;
-            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
         }
         .zoom-btn {
             background: rgba(0, 242, 254, 0.18);
             color: var(--accent);
             border: 1px solid var(--accent);
             width: 34px; height: 34px;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 1.2rem;
             font-weight: bold;
             cursor: pointer;
@@ -603,45 +651,47 @@
             margin-bottom: 18px;
         }
         .detail-box {
-            background: rgba(15, 23, 42, 0.85);
-            padding: 18px;
-            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(18, 29, 54, 0.90), rgba(12, 20, 38, 0.95));
+            padding: 18px 20px;
+            border-radius: 14px;
             border: 1px solid var(--border-subtle);
             border-left: 3px solid var(--accent);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
-        .detail-box h4 { font-size: 0.8rem; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; font-weight: 800; letter-spacing: 0.6px; }
-        .detail-box p { font-size: 0.9rem; color: #e2e8f0; }
+        .detail-box h4 { font-size: 0.78rem; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; font-weight: 800; letter-spacing: 0.7px; }
+        .detail-box p { font-size: 0.9rem; color: #e2e8f0; line-height: 1.58; }
 
         /* Project Files Download Card */
         .view-files-card {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 16px 18px;
+            background: linear-gradient(180deg, rgba(18, 29, 54, 0.90), rgba(12, 20, 38, 0.95));
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            padding: 18px 20px;
             margin-bottom: 18px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
         }
         .view-files-card h4 {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--accent);
             text-transform: uppercase;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             font-weight: 800;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.7px;
         }
         .view-files-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 9px;
         }
         .download-file-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(16, 185, 129, 0.16);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            color: var(--accent-secondary);
-            padding: 7px 13px;
-            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.42);
+            color: #6ee7b7;
+            padding: 8px 14px;
+            border-radius: 9px;
             font-size: 0.78rem;
             font-weight: 700;
             text-decoration: none;
@@ -651,6 +701,7 @@
         .download-file-btn:hover, .download-file-btn.active {
             background: var(--accent-secondary);
             color: #020617;
+            border-color: var(--accent-secondary);
         }
         .file-inspector-panel {
             display: none;
@@ -703,10 +754,10 @@
             margin-bottom: 18px;
         }
         .video-card {
-            background: rgba(15, 23, 42, 0.88);
+            background: linear-gradient(180deg, rgba(18, 29, 54, 0.92), rgba(11, 18, 36, 0.96));
             border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 12px;
+            border-radius: 14px;
+            padding: 14px;
         }
         .video-card p {
             font-size: 0.82rem;
@@ -720,61 +771,80 @@
             background: #000;
         }
 
+        /* Upgraded Expertise & Skill Cards */
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
         .card {
-            background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-subtle);
+            background: linear-gradient(180deg, rgba(18, 29, 54, 0.90), rgba(11, 18, 36, 0.95));
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-strong);
+            border-top: 3px solid var(--accent);
             padding: 28px;
-            border-radius: 14px;
+            border-radius: 16px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-glow);
         }
         .card h3 {
             color: var(--accent);
             margin-bottom: 20px;
             border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 10px;
+            padding-bottom: 12px;
             font-weight: 800;
             text-transform: uppercase;
-            font-size: 1rem;
-            letter-spacing: 0.6px;
+            font-size: 0.96rem;
+            letter-spacing: 0.8px;
         }
-        .timeline-item { margin-bottom: 20px; padding-left: 16px; border-left: 3px solid var(--accent-secondary); }
+        .timeline-item {
+            margin-bottom: 18px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.10);
+            border-left: 3px solid var(--accent-secondary);
+        }
         .timeline-item:last-child { margin-bottom: 0; }
-        .timeline-item h4 { color: #fff; font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
-        .timeline-item p { font-size: 0.9rem; color: #cbd5e1; }
+        .timeline-item h4 { color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+        .timeline-item p { font-size: 0.89rem; color: #cbd5e1; line-height: 1.55; }
 
+        /* Upgraded Contact Banner Card */
         .contact-banner {
-            background: linear-gradient(135deg, rgba(14, 116, 144, 0.32), rgba(15, 23, 42, 0.92));
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border-glow);
+            background: linear-gradient(135deg, rgba(16, 32, 62, 0.92), rgba(10, 18, 36, 0.96));
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-strong);
+            border-top: 3px solid var(--accent-secondary);
             text-align: center;
-            padding: 48px 25px;
-            border-radius: 18px;
+            padding: 50px 28px;
+            border-radius: 20px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
         .contact-banner h2 {
-            font-size: 1.75rem;
+            font-size: 1.78rem;
             font-weight: 800;
             color: #fff;
+            letter-spacing: -0.25px;
         }
         .contact-links {
-            margin-top: 24px;
+            margin-top: 26px;
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 14px;
         }
         .contact-links a {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid var(--border-glow);
-            color: #fff;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid var(--border-strong);
+            color: #f8fafc;
             padding: 11px 22px;
-            border-radius: 9px;
+            border-radius: 10px;
             text-decoration: none;
             font-weight: 700;
             font-size: 0.86rem;
             transition: all 0.25s ease;
         }
-        .contact-links a:hover { background: var(--accent); color: #020617; border-color: var(--accent); }
+        .contact-links a:hover { background: var(--accent); color: #020617; border-color: var(--accent); transform: translateY(-2px); }
 
         footer {
             text-align: center;
@@ -911,7 +981,7 @@
                 <div class="project-body">
                     <h3>Green Initiative Cholistan, RUDA & CBD Punjab Mapping</h3>
                     <p>RUDA master plan elevation, irrigation, packages & channels, CBD topographic survey, crop mapping, aquatic system degradation, erosion & accretion, and forest change detection.</p>
-                    <div class="inspect-hint"><span>Click to View Maps</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>11 Maps + Zoom</span></div>
                 </div>
             </div>
 
@@ -922,7 +992,7 @@
                 <div class="project-body">
                     <h3>Ravi Riverfront Urban Development Master Plan Maps</h3>
                     <p>Comprehensive planning maps including existing settlements, regional & detailed surface geology, regional soil, slope, seismic zoning, phases, zoning map, cities, sectors, roads, transit, drainage, wet weather channel, WWTP, land use plan, and hydraulic profile.</p>
-                    <div class="inspect-hint"><span>Click to View Maps</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>18 Maps + Zoom</span></div>
                 </div>
             </div>
 
@@ -933,7 +1003,7 @@
                 <div class="project-body">
                     <h3>Agro-Climatic Biofuel Crop Suitability (Jatropha & Pongamia)</h3>
                     <p>Topsoil analysis for farming, rainy/dry season zoning, existing and potential plantation mapping for biofuel crops (Jatropha, Pongamia) across SE Asia.</p>
-                    <div class="inspect-hint"><span>Click to View Maps</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + Zoom</span></div>
                 </div>
             </div>
 
@@ -944,7 +1014,7 @@
                 <div class="project-body">
                     <h3>Natural Resource Identification (Granite, Marble, Quartzite)</h3>
                     <p>Remote sensing & terrain analysis for identifying Granite, Marble, Quartzite, and Elevation in Brazil with visual maps and downloadable KMZ layers.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>KMZ Download + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + KMZ Download</span></div>
                 </div>
             </div>
 
@@ -955,7 +1025,7 @@
                 <div class="project-body">
                     <h3>Hydrothermal Alteration & Mineral Identification</h3>
                     <p>Remote sensing & GIS mineral identification (PCA, band ratios, Landsat-8 & Sentinel-2, Li pegmatites, DEM, geology, spatial layers & report) for 27.06 km² AOI.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>KMZ Download + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + KMZ Download</span></div>
                 </div>
             </div>
 
@@ -966,7 +1036,7 @@
                 <div class="project-body">
                     <h3>Historic Waterfront Map Georeferencing</h3>
                     <p>Georeferencing historic Newport maps (1850–1950) with visual overlays, historical comparison maps, downloadable KMZ layers, PPTX presentation, ECW ZIP archive, and videos.</p>
-                    <div class="inspect-hint"><span>Click to View Maps, KMZ, PPT & ZIP</span><span>KMZ + PPT + ZIP</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>KMZ + PPTX + ZIP</span></div>
                 </div>
             </div>
 
@@ -977,7 +1047,7 @@
                 <div class="project-body">
                     <h3>Comprehensive Exploration Analysis & Groundwater Potential</h3>
                     <p>Multi-source data analysis, actionable spatial insights, groundwater potential mapping, and best recommended drilling points.</p>
-                    <div class="inspect-hint"><span>Click to View Map & ZIP</span><span>ZIP Download + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + ZIP Download</span></div>
                 </div>
             </div>
 
@@ -988,7 +1058,7 @@
                 <div class="project-body">
                     <h3>Boundary Georeferencing & Multi-Radius Contours</h3>
                     <p>1-meter contour generation within site, 5m contour on 7-10km radius, 20km radius georeferenced aerials, buildings, rivers & lakes on QGIS projects.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & ZIP</span><span>ZIP Download + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + ZIP Download</span></div>
                 </div>
             </div>
 
@@ -999,7 +1069,7 @@
                 <div class="project-body">
                     <h3>Research Paper on Environmental Risk Using Gephi</h3>
                     <p>Advanced network analysis and graph visualization of environmental risk factors using Gephi spatial-relational modeling.</p>
-                    <div class="inspect-hint"><span>Click to View Graphs & ZIP</span><span>ZIP Download + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Graphs + ZIP Download</span></div>
                 </div>
             </div>
 
@@ -1010,7 +1080,7 @@
                 <div class="project-body">
                     <h3>EnMAP-Box Hyperspectral Data Workflows & Mineral Mapping</h3>
                     <p>End-to-end hyperspectral workflows in EnMAP-Box covering data preprocessing, mineral mapping via spectral libraries and spectral matching, and pixel-based classification.</p>
-                    <div class="inspect-hint"><span>Click to View Map</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + Zoom</span></div>
                 </div>
             </div>
 
@@ -1021,7 +1091,7 @@
                 <div class="project-body">
                     <h3>Manuscript Assessment & Blog Post Analysis</h3>
                     <p>Assessment of manuscript and blog post for factual accuracy, conceptual coherence, introduction, and Omdena documentation.</p>
-                    <div class="inspect-hint"><span>Click to View Preview</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Preview + Zoom</span></div>
                 </div>
             </div>
 
@@ -1032,7 +1102,7 @@
                 <div class="project-body">
                     <h3>6-Year Spatiotemporal Hail Weather Analysis</h3>
                     <p>Spatiotemporal analysis of hail and high-wind events in New Mexico including event locations, yearly distribution, trend analysis, graphs, KDE hotspots, and dataset.</p>
-                    <div class="inspect-hint"><span>Click to View Maps</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>10 Maps + Zoom</span></div>
                 </div>
             </div>
 
@@ -1043,7 +1113,7 @@
                 <div class="project-body">
                     <h3>Gold Placer Searching Points & Regional Mapping</h3>
                     <p>Geospatial mapping for Central African Republic including gold placer points, deep searching points layers, and regional/AOI maps.</p>
-                    <div class="inspect-hint"><span>Click to View Maps & KMZ</span><span>KMZ Download + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + KMZ Download</span></div>
                 </div>
             </div>
 
@@ -1054,7 +1124,7 @@
                 <div class="project-body">
                     <h3>Remote Sensing & Mineral Exploration – Online Training</h3>
                     <p>Designed and delivered a client-based online training course with PowerPoint presentations, learning guides, and hands-on workflows in preprocessing, band ratios, PCA, Crosta, and spectral analysis across ArcGIS, QGIS, and ENVI.</p>
-                    <div class="inspect-hint"><span>Click to View Visuals & PPTX</span><span>PPTX Download + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Visuals + PPTX Download</span></div>
                 </div>
             </div>
 
@@ -1065,7 +1135,7 @@
                 <div class="project-body">
                     <h3>Google Earth Engine: Snow Cover Duration & Hydrology</h3>
                     <p>Executed custom GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).</p>
-                    <div class="inspect-hint"><span>Click to View Map</span><span>Live Viewer + Zoom</span></div>
+                    <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + Zoom</span></div>
                 </div>
             </div>
         </div>
