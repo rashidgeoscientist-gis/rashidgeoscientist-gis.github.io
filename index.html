@@ -1543,21 +1543,24 @@
 
         buildFallbackSatelliteTexture();
 
+        function applyLoadedEarthTexture(imgEl) {
+            loadedEarthImage = imgEl;
+            try {
+                texCtx.clearRect(0, 0, TEX_W, TEX_H);
+                texCtx.drawImage(imgEl, 0, 0, TEX_W, TEX_H);
+            } catch (_) {}
+        }
+
         function tryLoadEarthCandidates(candidates, idx) {
             if (idx >= candidates.length) return;
             const probe = new Image();
-            probe.onload = () => {
-                loadedEarthImage = probe;
-                try {
-                    texCtx.clearRect(0, 0, TEX_W, TEX_H);
-                    texCtx.drawImage(probe, 0, 0, TEX_W, TEX_H);
-                } catch (_) {}
-            };
+            probe.onload = () => applyLoadedEarthTexture(probe);
             probe.onerror = () => tryLoadEarthCandidates(candidates, idx + 1);
             probe.src = candidates[idx];
         }
 
-        tryLoadEarthCandidates(['earth.jpg', 'Earth.jpg', 'Earth.jpeg', 'earth.jpeg', 'earth.png'], 0);
+        // Earth.jpg loaded first as primary globe texture, with fallback candidates
+        tryLoadEarthCandidates(['Earth.jpg', 'earth.jpg', 'Earth.jpeg', 'earth.jpeg', 'earth.png'], 0);
 
         function resize() {
             width = canvas.width = window.innerWidth;
@@ -1636,7 +1639,7 @@
             return { x: cx + lx * cosT - ly * sinT, y: cy + lx * sinT + ly * cosT, depth: Math.sin(angle) };
         }
 
-        // Smooth equirectangular + spherical projection without blocky strip slicing
+        // Smooth spherical globe rendering with Earth.jpg texture
         function drawCleanSatelliteGlobeSurface(cx, cy, radius, rotY) {
             const sourceObj = loadedEarthImage && loadedEarthImage.naturalWidth ? loadedEarthImage : texCanvas;
             const sw = sourceObj.naturalWidth || TEX_W;
@@ -1674,17 +1677,6 @@
                     0, 0, shiftPx, sh,
                     leftX + drawW * part1Ratio, topY, drawW * part2Ratio, drawH
                 );
-            }
-
-            // Subtle lat/lon graticule lines for geoscientific polish
-            ctx.strokeStyle = 'rgba(186, 230, 253, 0.14)';
-            ctx.lineWidth = 0.8;
-            for (let latDeg = -60; latDeg <= 60; latDeg += 30) {
-                const yLat = cy - Math.sin(deg2rad(latDeg)) * radius;
-                ctx.beginPath();
-                ctx.moveTo(cx - radius, yLat);
-                ctx.lineTo(cx + radius, yLat);
-                ctx.stroke();
             }
 
             borderPolylines.forEach(poly => {
@@ -1933,7 +1925,6 @@
             const isMobile = width < 860;
             const cx = isMobile ? width * 0.5 : width * 0.78;
             const cy = isMobile ? height * 0.46 : height * 0.46;
-            // Slightly smaller globe radius for cleaner orbit framing
             const radius = isMobile
                 ? Math.min(width, height) * 0.255
                 : Math.min(width * 0.155, height * 0.29);
