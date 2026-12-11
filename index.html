@@ -1503,16 +1503,6 @@
         texCanvas.height = TEX_H;
         let loadedEarthImage = null;
 
-        const landPolys = [
-            { color: '#4d7c54', pts: [[-156,71],[-135,68],[-145,60],[-130,55],[-124,49],[-123,38],[-117,32],[-110,23],[-96,16],[-84,15],[-79,9],[-88,16],[-87,21],[-97,25],[-95,29],[-80,25],[-76,35],[-70,42],[-66,48],[-56,54],[-64,60],[-84,66],[-96,70]] },
-            { color: '#e2e8f0', pts: [[-40,82],[-68,77],[-53,68],[-44,60],[-36,66],[-20,75]] },
-            { color: '#2d6a4f', pts: [[-72,11],[-61,8],[-50,1],[-35,-6],[-39,-15],[-43,-23],[-53,-34],[-63,-42],[-68,-54],[-74,-52],[-73,-38],[-70,-18],[-81,-4],[-77,4]] },
-            { color: '#4f7d58', pts: [[26,70],[12,64],[6,58],[4,53],[-5,48],[-9,43],[-8,37],[0,38],[5,43],[13,44],[16,38],[24,40],[28,36],[29,41],[31,46],[39,47],[38,55],[30,60],[34,67]] },
-            { color: '#c49a62', pts: [[-6,36],[10,37],[20,32],[32,31],[37,22],[44,12],[51,11],[45,2],[40,-11],[35,-25],[26,-34],[18,-34],[14,-22],[12,-6],[9,4],[-4,5],[-16,10],[-17,16],[-14,26]] },
-            { color: '#7a8756', pts: [[29,41],[42,42],[49,37],[56,26],[44,13],[54,16],[59,24],[68,27],[72,21],[77,8],[89,22],[98,16],[101,6],[104,1],[109,13],[107,21],[121,31],[122,39],[129,35],[131,42],[141,53],[162,60],[175,68],[140,71],[80,73],[55,68],[60,56],[47,50]] },
-            { color: '#c2935b', pts: [[130,-12],[124,-15],[114,-22],[115,-32],[138,-35],[146,-38],[153,-26],[146,-17],[142,-11]] }
-        ];
-
         function buildFallbackSatelliteTexture() {
             const g = texCtx.createLinearGradient(0, 0, 0, TEX_H);
             g.addColorStop(0.0, '#1e3a5f');
@@ -1522,23 +1512,6 @@
             g.addColorStop(1.0, '#0f2d4a');
             texCtx.fillStyle = g;
             texCtx.fillRect(0, 0, TEX_W, TEX_H);
-
-            landPolys.forEach(poly => {
-                texCtx.fillStyle = poly.color;
-                texCtx.beginPath();
-                poly.pts.forEach(([lon, lat], idx) => {
-                    const u = ((lon + 180) / 360) * TEX_W;
-                    const v = ((90 - lat) / 180) * TEX_H;
-                    if (idx === 0) texCtx.moveTo(u, v);
-                    else texCtx.lineTo(u, v);
-                });
-                texCtx.closePath();
-                texCtx.fill();
-
-                texCtx.strokeStyle = 'rgba(248, 250, 252, 0.75)';
-                texCtx.lineWidth = 1.6;
-                texCtx.stroke();
-            });
         }
 
         buildFallbackSatelliteTexture();
@@ -1568,7 +1541,7 @@
         window.addEventListener('resize', resize);
         resize();
 
-        const stars = Array.from({ length: 165 }, () => ({
+        const stars = Array.from({ length: 170 }, () => ({
             x: Math.random(),
             y: Math.random(),
             r: Math.random() * 1.35 + 0.35,
@@ -1577,20 +1550,19 @@
             tint: Math.random() < 0.34 ? 'sky' : (Math.random() < 0.68 ? 'teal' : 'amber')
         }));
 
-        // Celestial stars & constellation nodes over & around the globe
         const celestialStars = [
-            { lat: 52, lon: -65, r: 2.3, color: '#38bdf8' },
+            { lat: 52, lon: -65, r: 2.2, color: '#38bdf8' },
             { lat: 41, lon: -42, r: 1.9, color: '#2dd4bf' },
-            { lat: 28, lon: -24, r: 2.5, color: '#fbbf24' },
+            { lat: 28, lon: -24, r: 2.4, color: '#fbbf24' },
             { lat: 14, lon: -52, r: 1.8, color: '#38bdf8' },
-            { lat: -8, lon: -32, r: 2.2, color: '#2dd4bf' },
+            { lat: -8, lon: -32, r: 2.1, color: '#2dd4bf' },
             { lat: -26, lon: -18, r: 1.9, color: '#fbbf24' },
             { lat: 36, lon: 18, r: 2.1, color: '#38bdf8' },
-            { lat: 19, lon: 38, r: 2.4, color: '#fbbf24' },
+            { lat: 19, lon: 38, r: 2.3, color: '#fbbf24' },
             { lat: -12, lon: 28, r: 1.8, color: '#2dd4bf' },
-            { lat: 48, lon: 55, r: 2.2, color: '#38bdf8' },
+            { lat: 48, lon: 55, r: 2.1, color: '#38bdf8' },
             { lat: 22, lon: 74, r: 2.0, color: '#2dd4bf' },
-            { lat: -22, lon: 68, r: 2.2, color: '#fbbf24' }
+            { lat: -22, lon: 68, r: 2.1, color: '#fbbf24' }
         ];
 
         const celestialConstellations = [
@@ -1599,54 +1571,28 @@
             [[36, 18], [48, 55], [22, 74], [19, 38]]
         ];
 
-        const borderPolylines = [
-            [[71,-156],[68,-135],[60,-145],[55,-130],[49,-124],[38,-123],[32,-117],[23,-110],[16,-96],[15,-84],[9,-79],[16,-88],[21,-87],[25,-97],[29,-95],[25,-80],[35,-76],[42,-70],[48,-66],[54,-56],[60,-64],[66,-84],[70,-96]],
-            [[82,-40],[77,-68],[68,-53],[60,-44],[66,-36],[75,-20]],
-            [[11,-72],[8,-61],[1,-50],[-6,-35],[-15,-39],[-23,-43],[-34,-53],[-42,-63],[-54,-68],[-52,-74],[-38,-73],[-18,-70],[-4,-81],[4,-77]],
-            [[70,26],[64,12],[58,6],[53,4],[48,-5],[43,-9],[37,-8],[38,0],[43,5],[44,13],[38,16],[40,24],[36,28],[41,29],[46,31],[47,39],[55,38],[60,30],[67,34]],
-            [[36,-6],[37,10],[32,20],[31,32],[22,37],[12,44],[11,51],[2,45],[-11,40],[-25,35],[-34,26],[-34,18],[-22,14],[-6,12],[4,9],[5,-4],[10,-16],[16,-17],[26,-14]],
-            [[41,29],[42,42],[37,49],[26,56],[13,44],[16,54],[24,59],[27,68],[21,72],[8,77],[22,89],[16,98],[6,101],[1,104],[13,109],[21,107],[31,121],[39,122],[35,129],[42,131],[53,141],[60,162],[68,175],[71,140],[73,80],[68,55],[56,60],[47,50]],
-            [[-12,130],[-15,124],[-22,114],[-32,115],[-35,138],[-38,146],[-26,153],[-17,146],[-11,142]]
-        ];
-
-        const countryLabels = [
-            ["NORTH AMERICA", 47, -102, "region"], ["CANADA", 57, -106, "country"], ["USA", 39, -98, "country"],
-            ["MEXICO", 23, -102, "country"], ["SOUTH AMERICA", -14, -57, "region"], ["BRAZIL", -10, -52, "country"],
-            ["ARGENTINA", -34, -64, "country"], ["COLOMBIA", 4, -73, "country"], ["PERU", -10, -76, "country"],
-            ["EUROPE", 50, 15, "region"], ["UNITED KINGDOM", 54, -2, "country"], ["FRANCE", 46, 2, "country"],
-            ["GERMANY", 51, 10, "country"], ["SPAIN", 40, -4, "country"], ["ITALY", 42, 12, "country"],
-            ["POLAND", 52, 19, "country"], ["UKRAINE", 49, 31, "country"], ["AFRICA", 6, 20, "region"],
-            ["EGYPT", 26, 30, "country"], ["ALGERIA", 28, 2, "country"], ["NIGERIA", 9, 8, "country"],
-            ["ETHIOPIA", 9, 39, "country"], ["KENYA", 0, 38, "country"], ["DR CONGO", -3, 23, "country"],
-            ["SOUTH AFRICA", -29, 25, "country"], ["ASIA", 35, 88, "region"], ["RUSSIA", 61, 88, "country"],
-            ["TURKEY", 39, 35, "country"], ["SAUDI ARABIA", 24, 45, "country"], ["UAE", 24, 54, "country"],
-            ["IRAN", 32, 53, "country"], ["PAKISTAN", 30, 69, "country"], ["INDIA", 21, 78, "country"],
-            ["CHINA", 35, 104, "country"], ["KAZAKHSTAN", 48, 67, "country"], ["JAPAN", 36, 138, "country"],
-            ["INDONESIA", -2, 114, "country"], ["MALAYSIA", 4, 102, "country"], ["THAILAND", 15, 101, "country"],
-            ["AUSTRALIA", -25, 134, "country"]
-        ];
-
-        // 3 distinct colours (Sky Blue, Teal/Cyan, Amber) across orbital rings & outer tracks
+        // Closer celestial & orbital rings (3 distinct colours: Sky Blue, Teal, Amber)
         const orbitRings = [
-            { rxFactor: 1.32, ryFactor: 1.06, tilt: -0.22, speed: 0.44, offset: 0.4, color: 'rgba(56, 189, 248, 0.34)' },
-            { rxFactor: 1.48, ryFactor: 0.72, tilt: 0.36, speed: -0.36, offset: 1.9, color: 'rgba(45, 212, 191, 0.32)' },
-            { rxFactor: 1.60, ryFactor: 1.22, tilt: 0.58, speed: 0.29, offset: 3.5, color: 'rgba(251, 191, 36, 0.28)' },
-            { rxFactor: 1.72, ryFactor: 0.54, tilt: -0.45, speed: -0.24, offset: 5.1, color: 'rgba(56, 189, 248, 0.28)' }
+            { rxFactor: 1.18, ryFactor: 0.96, tilt: -0.22, speed: 0.44, offset: 0.4, color: 'rgba(56, 189, 248, 0.36)' },
+            { rxFactor: 1.28, ryFactor: 0.68, tilt: 0.36, speed: -0.36, offset: 1.9, color: 'rgba(45, 212, 191, 0.34)' },
+            { rxFactor: 1.38, ryFactor: 1.08, tilt: 0.56, speed: 0.29, offset: 3.5, color: 'rgba(251, 191, 36, 0.30)' },
+            { rxFactor: 1.48, ryFactor: 0.52, tilt: -0.42, speed: -0.24, offset: 5.1, color: 'rgba(56, 189, 248, 0.30)' }
         ];
 
         const outerCelestialTracks = [
-            { rFactor: 1.84, color: 'rgba(56, 189, 248, 0.20)', dash: [] },
-            { rFactor: 1.96, color: 'rgba(45, 212, 191, 0.22)', dash: [6, 6] },
-            { rFactor: 2.08, color: 'rgba(251, 191, 36, 0.20)', dash: [3, 7] }
+            { rFactor: 1.24, color: 'rgba(56, 189, 248, 0.24)', dash: [] },
+            { rFactor: 1.34, color: 'rgba(45, 212, 191, 0.25)', dash: [5, 5] },
+            { rFactor: 1.44, color: 'rgba(251, 191, 36, 0.23)', dash: [3, 6] }
         ];
 
         const surveyorSite = { lat: 0.46, lon: -0.22, driftLon: 0.48, driftLat: 0.05 };
         const gnssTripodSite = { lat: 0.24, lon: -0.42, driftLon: 0.48, driftLat: -0.04 };
 
+        // Moving UAVs with active light / scan beams
         const uavConfigs = [
-            { rxFactor: 1.18, ryFactor: 0.88, tilt: -0.32, speed: 0.62, offset: 0.8, scale: 0.9 },
-            { rxFactor: 1.26, ryFactor: 0.66, tilt: 0.42, speed: -0.54, offset: 3.1, scale: 0.86 },
-            { rxFactor: 1.08, ryFactor: 0.96, tilt: 0.15, speed: 0.48, offset: 4.9, scale: 0.82 }
+            { rxFactor: 1.16, ryFactor: 0.86, tilt: -0.30, speed: 0.68, offset: 0.8, scale: 0.94, beamAngle: 2.35, lightColor: '45, 212, 191' },
+            { rxFactor: 1.23, ryFactor: 0.68, tilt: 0.38, speed: -0.58, offset: 2.9, scale: 0.90, beamAngle: 2.15, lightColor: '56, 189, 248' },
+            { rxFactor: 1.10, ryFactor: 0.94, tilt: 0.16, speed: 0.52, offset: 4.7, scale: 0.86, beamAngle: 2.55, lightColor: '251, 191, 36' }
         ];
 
         function deg2rad(d) { return (d * Math.PI) / 180; }
@@ -1668,51 +1614,87 @@
             return { x: cx + lx * cosT - ly * sinT, y: cy + lx * sinT + ly * cosT, depth: Math.sin(angle) };
         }
 
+        function drawGlobeGrid(cx, cy, radius, rotY) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
+            ctx.lineWidth = 0.85;
+
+            // Latitude parallels (-60 to +60 deg)
+            for (let latD = -60; latD <= 60; latD += 30) {
+                const lat = deg2rad(latD);
+                ctx.beginPath();
+                let started = false;
+                for (let lonD = -180; lonD <= 180; lonD += 6) {
+                    const pt = projectSpherePoint(cx, cy, radius, lat, deg2rad(lonD), rotY);
+                    if (pt.z >= 0) {
+                        if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
+                        else ctx.lineTo(pt.x, pt.y);
+                    } else {
+                        started = false;
+                    }
+                }
+                ctx.stroke();
+            }
+
+            // Longitude meridians (every 30 deg)
+            for (let lonD = -180; lonD < 180; lonD += 30) {
+                const lon = deg2rad(lonD);
+                ctx.beginPath();
+                let started = false;
+                for (let latD = -90; latD <= 90; latD += 6) {
+                    const pt = projectSpherePoint(cx, cy, radius, deg2rad(latD), lon, rotY);
+                    if (pt.z >= 0) {
+                        if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
+                        else ctx.lineTo(pt.x, pt.y);
+                    } else {
+                        started = false;
+                    }
+                }
+                ctx.stroke();
+            }
+
+            ctx.restore();
+        }
+
         function drawCleanSatelliteGlobeSurface(cx, cy, radius, rotY, t) {
-            const sourceObj = loadedEarthImage && loadedEarthImage.naturalWidth ? loadedEarthImage : texCanvas;
-            const sw = sourceObj.naturalWidth || TEX_W;
-            const sh = sourceObj.naturalHeight || TEX_H;
-
-            let uShift = ((-rotY / (Math.PI * 2)) % 1 + 1) % 1;
-            const shiftPx = Math.floor(uShift * sw);
-
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.clip();
 
-            ctx.fillStyle = '#07243d';
+            // Rich celestial-ocean base with subtle texture shift
+            const baseGrad = ctx.createRadialGradient(cx - radius * 0.25, cy - radius * 0.25, radius * 0.1, cx, cy, radius);
+            baseGrad.addColorStop(0, '#0c2d52');
+            baseGrad.addColorStop(0.55, '#071b36');
+            baseGrad.addColorStop(1, '#040e1f');
+            ctx.fillStyle = baseGrad;
             ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
-            const drawW = radius * 2;
-            const drawH = radius * 2;
-            const leftX = cx - radius;
-            const topY = cy - radius;
-
-            const part1W = sw - shiftPx;
-            const part1Ratio = part1W / sw;
-
-            ctx.drawImage(
-                sourceObj,
-                shiftPx, 0, part1W, sh,
-                leftX, topY, drawW * part1Ratio, drawH
-            );
-
-            if (shiftPx > 0) {
-                const part2Ratio = shiftPx / sw;
-                ctx.drawImage(
-                    sourceObj,
-                    0, 0, shiftPx, sh,
-                    leftX + drawW * part1Ratio, topY, drawW * part2Ratio, drawH
-                );
+            if (loadedEarthImage && loadedEarthImage.naturalWidth) {
+                ctx.save();
+                ctx.globalAlpha = 0.22;
+                const sw = loadedEarthImage.naturalWidth;
+                const sh = loadedEarthImage.naturalHeight;
+                let uShift = ((-rotY / (Math.PI * 2)) % 1 + 1) % 1;
+                const shiftPx = Math.floor(uShift * sw);
+                const part1W = sw - shiftPx;
+                const part1Ratio = part1W / sw;
+                ctx.drawImage(loadedEarthImage, shiftPx, 0, part1W, sh, cx - radius, cy - radius, radius * 2 * part1Ratio, radius * 2);
+                if (shiftPx > 0) {
+                    ctx.drawImage(loadedEarthImage, 0, 0, shiftPx, sh, cx - radius + radius * 2 * part1Ratio, cy - radius, radius * 2 * (shiftPx / sw), radius * 2);
+                }
+                ctx.restore();
             }
+
+            // Spherical latitude & longitude grid over globe
+            drawGlobeGrid(cx, cy, radius, rotY);
 
             // Celestial constellation lines over globe surface
             celestialConstellations.forEach((chain, cIdx) => {
                 ctx.save();
                 ctx.strokeStyle = cIdx === 0
-                    ? 'rgba(56, 189, 248, 0.34)'
-                    : (cIdx === 1 ? 'rgba(45, 212, 191, 0.32)' : 'rgba(251, 191, 36, 0.28)');
+                    ? 'rgba(56, 189, 248, 0.36)'
+                    : (cIdx === 1 ? 'rgba(45, 212, 191, 0.34)' : 'rgba(251, 191, 36, 0.30)');
                 ctx.lineWidth = 0.95;
                 ctx.beginPath();
                 let active = false;
@@ -1744,49 +1726,11 @@
                 }
             });
 
-            borderPolylines.forEach(poly => {
-                ctx.strokeStyle = 'rgba(248, 250, 252, 0.78)';
-                ctx.lineWidth = 1.1;
-                ctx.beginPath();
-                let started = false;
-                for (let i = 0; i < poly.length; i++) {
-                    const [latD, lonD] = poly[i];
-                    const pt = projectSpherePoint(cx, cy, radius, deg2rad(latD), deg2rad(lonD), rotY);
-                    if (pt.z >= 0) {
-                        if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
-                        else ctx.lineTo(pt.x, pt.y);
-                    } else {
-                        started = false;
-                    }
-                }
-                ctx.stroke();
-            });
-
-            countryLabels.forEach(([name, latD, lonD, tier]) => {
-                const pt = projectSpherePoint(cx, cy, radius, deg2rad(latD), deg2rad(lonD), rotY);
-                if (pt.z > 0.24) {
-                    const fade = Math.min(1, (pt.z - 0.24) * 2.2);
-                    ctx.save();
-                    ctx.globalAlpha = fade;
-                    ctx.font = tier === "region"
-                        ? "800 10.5px 'Segoe UI', system-ui, sans-serif"
-                        : "700 9px 'Segoe UI', system-ui, sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.textBaseline = "middle";
-                    ctx.lineWidth = 3;
-                    ctx.strokeStyle = "rgba(2, 6, 23, 0.9)";
-                    ctx.strokeText(name, pt.x, pt.y);
-                    ctx.fillStyle = tier === "region" ? "#e2e8f0" : "#ffffff";
-                    ctx.fillText(name, pt.x, pt.y);
-                    ctx.restore();
-                }
-            });
-
             const sphereShade = ctx.createRadialGradient(cx - radius * 0.30, cy - radius * 0.30, radius * 0.42, cx, cy, radius);
             sphereShade.addColorStop(0, 'rgba(255, 255, 255, 0.06)');
-            sphereShade.addColorStop(0.75, 'rgba(2, 6, 23, 0.10)');
-            sphereShade.addColorStop(0.92, 'rgba(125, 211, 252, 0.20)');
-            sphereShade.addColorStop(1, 'rgba(2, 6, 23, 0.92)');
+            sphereShade.addColorStop(0.75, 'rgba(2, 6, 23, 0.12)');
+            sphereShade.addColorStop(0.92, 'rgba(125, 211, 252, 0.22)');
+            sphereShade.addColorStop(1, 'rgba(2, 6, 23, 0.94)');
             ctx.fillStyle = sphereShade;
             ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
             ctx.restore();
@@ -1875,43 +1819,80 @@
             ctx.restore();
         }
 
-        function drawQuadcopterUav(pt, cfg, t) {
+        // Moving UAV with thrown light cone & spotlight rays
+        function drawQuadcopterUav(pt, cfg, t, uavAngle) {
             ctx.save();
             ctx.translate(pt.x, pt.y);
             ctx.scale(cfg.scale, cfg.scale);
-            const coneGrad = ctx.createLinearGradient(0, 0, -22, 26);
-            coneGrad.addColorStop(0, 'rgba(45, 212, 191, 0.34)');
-            coneGrad.addColorStop(1, 'rgba(45, 212, 191, 0.02)');
+
+            const sway = Math.sin(t * 2.2 + cfg.offset) * 0.16;
+            const aimAngle = uavAngle + cfg.beamAngle + sway;
+            const beamLen = 42 + Math.sin(t * 3.5 + cfg.offset) * 6;
+            const spread = 0.34;
+
+            ctx.save();
+            ctx.rotate(aimAngle);
+
+            const coneGrad = ctx.createLinearGradient(0, 0, Math.cos(spread) * beamLen, Math.sin(spread) * beamLen);
+            coneGrad.addColorStop(0, `rgba(${cfg.lightColor}, 0.52)`);
+            coneGrad.addColorStop(0.55, `rgba(${cfg.lightColor}, 0.20)`);
+            coneGrad.addColorStop(1, `rgba(${cfg.lightColor}, 0.0)`);
+
             ctx.fillStyle = coneGrad;
             ctx.beginPath();
-            ctx.moveTo(0, 2); ctx.lineTo(-24, 20); ctx.lineTo(4, 28);
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(-spread) * beamLen, Math.sin(-spread) * beamLen);
+            ctx.arc(0, 0, beamLen, -spread, spread);
             ctx.closePath();
             ctx.fill();
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 1.6;
+
+            // Center focused light ray
+            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.72)`;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(beamLen * 0.92, 0);
+            ctx.stroke();
+
+            // Illuminated target spot at end of beam
+            const spotGlow = ctx.createRadialGradient(beamLen * 0.88, 0, 1, beamLen * 0.88, 0, 10);
+            spotGlow.addColorStop(0, `rgba(${cfg.lightColor}, 0.65)`);
+            spotGlow.addColorStop(1, `rgba(${cfg.lightColor}, 0)`);
+            ctx.fillStyle = spotGlow;
+            ctx.beginPath();
+            ctx.arc(beamLen * 0.88, 0, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+
+            // UAV frame & rotors
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1.65;
             ctx.beginPath();
             ctx.moveTo(-9, -6); ctx.lineTo(9, 6);
             ctx.moveTo(9, -6); ctx.lineTo(-9, 6);
             ctx.stroke();
+
             ctx.fillStyle = '#0f172a';
-            ctx.strokeStyle = '#5eead4';
-            ctx.lineWidth = 1.1;
+            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.95)`;
+            ctx.lineWidth = 1.25;
             ctx.fillRect(-4, -3, 8, 6);
             ctx.strokeRect(-4, -3, 8, 6);
+
             ctx.restore();
         }
 
         function drawSphericalRasterGlobe(cx, cy, radius, rotY, t) {
-            const outerAtmo = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.24);
+            const outerAtmo = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.22);
             outerAtmo.addColorStop(0, 'rgba(125, 211, 252, 0.35)');
             outerAtmo.addColorStop(0.45, 'rgba(56, 189, 248, 0.14)');
             outerAtmo.addColorStop(1, 'rgba(2, 6, 23, 0)');
             ctx.fillStyle = outerAtmo;
             ctx.beginPath();
-            ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
+            ctx.arc(cx, cy, radius * 1.22, 0, Math.PI * 2);
             ctx.fill();
 
-            // Outer celestial rings with 3 distinct colours (Sky Blue, Teal, Amber)
+            // Closer outer celestial rings with 3 distinct colours
             outerCelestialTracks.forEach(trk => {
                 ctx.save();
                 ctx.strokeStyle = trk.color;
@@ -1948,7 +1929,6 @@
             const gnssLon = gnssTripodSite.lon + Math.cos(t * 0.5 + 0.4) * gnssTripodSite.driftLon;
             const gnssPt = projectSpherePoint(cx, cy, radius, gnssLat, gnssLon, rotY);
 
-            // Dashed telemetry beams in 3 distinct colours: Amber (#fbbf24), Teal (#2dd4bf), Sky Blue (#38bdf8)
             const beamColors = [
                 'rgba(251, 191, 36, 0.52)',
                 'rgba(45, 212, 191, 0.48)',
@@ -1984,7 +1964,7 @@
                 const ly = Math.sin(uavAngle) * ry;
                 const ux = cx + lx * Math.cos(cfg.tilt) - ly * Math.sin(cfg.tilt);
                 const uy = cy + lx * Math.sin(cfg.tilt) + ly * Math.cos(cfg.tilt);
-                drawQuadcopterUav({ x: ux, y: uy }, cfg, t);
+                drawQuadcopterUav({ x: ux, y: uy }, cfg, t, uavAngle);
             });
         }
 
