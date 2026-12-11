@@ -386,7 +386,6 @@
             border-color: var(--accent-sky);
         }
 
-        /* Blue Project Cards */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -551,7 +550,6 @@
             text-transform: none;
         }
 
-        /* Blue Modal Popup */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -1499,8 +1497,8 @@
 
         const texCanvas = document.createElement('canvas');
         const texCtx = texCanvas.getContext('2d');
-        const TEX_W = 512;
-        const TEX_H = 256;
+        const TEX_W = 1024;
+        const TEX_H = 512;
         texCanvas.width = TEX_W;
         texCanvas.height = TEX_H;
         let loadedEarthImage = null;
@@ -1538,7 +1536,7 @@
                 texCtx.fill();
 
                 texCtx.strokeStyle = 'rgba(248, 250, 252, 0.75)';
-                texCtx.lineWidth = 1.4;
+                texCtx.lineWidth = 1.6;
                 texCtx.stroke();
             });
         }
@@ -1638,58 +1636,117 @@
             return { x: cx + lx * cosT - ly * sinT, y: cy + lx * sinT + ly * cosT, depth: Math.sin(angle) };
         }
 
-        function drawWrappedRasterSphere(cx, cy, radius, rotY) {
-            const slices = 72;
-            const dLat = Math.PI / slices;
+        // Smooth equirectangular + spherical projection without blocky strip slicing
+        function drawCleanSatelliteGlobeSurface(cx, cy, radius, rotY) {
             const sourceObj = loadedEarthImage && loadedEarthImage.naturalWidth ? loadedEarthImage : texCanvas;
             const sw = sourceObj.naturalWidth || TEX_W;
             const sh = sourceObj.naturalHeight || TEX_H;
 
-            for (let i = 0; i < slices; i++) {
-                const lat1 = -Math.PI / 2 + i * dLat;
-                const lat2 = lat1 + dLat;
-                const y1 = cy - Math.sin(lat1) * radius;
-                const y2 = cy - Math.sin(lat2) * radius;
-                const bandH = Math.abs(y2 - y1) + 0.8;
-                const cosLat = Math.cos((lat1 + lat2) * 0.5);
-                const bandW = radius * cosLat * 2;
+            let uShift = ((-rotY / (Math.PI * 2)) % 1 + 1) % 1;
+            const shiftPx = Math.floor(uShift * sw);
 
-                if (bandW <= 1) continue;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.clip();
 
-                const vFrac = 1 - ((lat1 + lat2) * 0.5 + Math.PI / 2) / Math.PI;
-                const srcY = Math.max(0, Math.min(sh - 2, Math.floor(vFrac * sh)));
-                const sliceH = Math.max(1, Math.min(3, Math.ceil(sh / slices)));
+            ctx.fillStyle = '#07243d';
+            ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
-                let uShift = ((-rotY / (Math.PI * 2)) % 1 + 1) % 1;
-                const srcX = Math.floor(uShift * sw);
-                const firstPartW = Math.min(sw - srcX, sw);
+            const drawW = radius * 2;
+            const drawH = radius * 2;
+            const leftX = cx - radius;
+            const topY = cy - radius;
 
-                const topY = Math.min(y1, y2);
-                const leftX = cx - bandW * 0.5;
-                const w1Frac = firstPartW / sw;
+            const part1W = sw - shiftPx;
+            const part1Ratio = part1W / sw;
 
-                ctx.drawImage(sourceObj, srcX, srcY, firstPartW, sliceH, leftX, topY, bandW * w1Frac, bandH);
+            ctx.drawImage(
+                sourceObj,
+                shiftPx, 0, part1W, sh,
+                leftX, topY, drawW * part1Ratio, drawH
+            );
 
-                if (firstPartW < sw) {
-                    const remW = sw - firstPartW;
-                    const w2Frac = remW / sw;
-                    ctx.drawImage(sourceObj, 0, srcY, remW, sliceH, leftX + bandW * w1Frac, topY, bandW * w2Frac, bandH);
-                }
+            if (shiftPx > 0) {
+                const part2Ratio = shiftPx / sw;
+                ctx.drawImage(
+                    sourceObj,
+                    0, 0, shiftPx, sh,
+                    leftX + drawW * part1Ratio, topY, drawW * part2Ratio, drawH
+                );
             }
+
+            // Subtle lat/lon graticule lines for geoscientific polish
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.14)';
+            ctx.lineWidth = 0.8;
+            for (let latDeg = -60; latDeg <= 60; latDeg += 30) {
+                const yLat = cy - Math.sin(deg2rad(latDeg)) * radius;
+                ctx.beginPath();
+                ctx.moveTo(cx - radius, yLat);
+                ctx.lineTo(cx + radius, yLat);
+                ctx.stroke();
+            }
+
+            borderPolylines.forEach(poly => {
+                ctx.strokeStyle = 'rgba(248, 250, 252, 0.78)';
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                let started = false;
+                for (let i = 0; i < poly.length; i++) {
+                    const [latD, lonD] = poly[i];
+                    const pt = projectSpherePoint(cx, cy, radius, deg2rad(latD), deg2rad(lonD), rotY);
+                    if (pt.z >= 0) {
+                        if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
+                        else ctx.lineTo(pt.x, pt.y);
+                    } else {
+                        started = false;
+                    }
+                }
+                ctx.stroke();
+            });
+
+            countryLabels.forEach(([name, latD, lonD, tier]) => {
+                const pt = projectSpherePoint(cx, cy, radius, deg2rad(latD), deg2rad(lonD), rotY);
+                if (pt.z > 0.24) {
+                    const fade = Math.min(1, (pt.z - 0.24) * 2.2);
+                    ctx.save();
+                    ctx.globalAlpha = fade;
+                    ctx.font = tier === "region"
+                        ? "800 10.5px 'Segoe UI', system-ui, sans-serif"
+                        : "700 9px 'Segoe UI', system-ui, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = "rgba(2, 6, 23, 0.9)";
+                    ctx.strokeText(name, pt.x, pt.y);
+                    ctx.fillStyle = tier === "region" ? "#e2e8f0" : "#ffffff";
+                    ctx.fillText(name, pt.x, pt.y);
+                    ctx.restore();
+                }
+            });
+
+            const sphereShade = ctx.createRadialGradient(cx - radius * 0.30, cy - radius * 0.30, radius * 0.42, cx, cy, radius);
+            sphereShade.addColorStop(0, 'rgba(255, 255, 255, 0.06)');
+            sphereShade.addColorStop(0.75, 'rgba(2, 6, 23, 0.10)');
+            sphereShade.addColorStop(0.92, 'rgba(125, 211, 252, 0.20)');
+            sphereShade.addColorStop(1, 'rgba(2, 6, 23, 0.92)');
+            ctx.fillStyle = sphereShade;
+            ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+            ctx.restore();
         }
 
         function drawBlueSolarSatellite(pt, tilt) {
             ctx.save();
             ctx.translate(pt.x, pt.y);
             ctx.rotate(tilt + 0.55);
-            ctx.scale(1.42, 1.42);
+            ctx.scale(1.32, 1.32);
 
-            const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, 18);
+            const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, 17);
             glow.addColorStop(0, 'rgba(59, 130, 246, 0.36)');
             glow.addColorStop(1, 'rgba(59, 130, 246, 0)');
             ctx.fillStyle = glow;
             ctx.beginPath();
-            ctx.arc(0, 0, 18, 0, Math.PI * 2);
+            ctx.arc(0, 0, 17, 0, Math.PI * 2);
             ctx.fill();
 
             const wingGrad = ctx.createLinearGradient(-15.5, -4.8, 15.5, 4.8);
@@ -1722,7 +1779,7 @@
                 ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - p) * 0.65})`;
                 ctx.lineWidth = 1.2;
                 ctx.beginPath();
-                ctx.arc(0, 0, 6 + p * 18, 0, Math.PI * 2);
+                ctx.arc(0, 0, 6 + p * 16, 0, Math.PI * 2);
                 ctx.stroke();
             }
             ctx.strokeStyle = '#facc15';
@@ -1747,7 +1804,7 @@
             ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - pulse) * 0.45})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.arc(0, -2, 5 + pulse * 14, 0, Math.PI * 2);
+            ctx.arc(0, -2, 5 + pulse * 13, 0, Math.PI * 2);
             ctx.stroke();
             ctx.strokeStyle = '#facc15';
             ctx.fillStyle = '#facc15';
@@ -1812,61 +1869,7 @@
                 satTargets.push({ pt: getRingPoint(cx, cy, radius, ring, angle), tilt: ring.tilt });
             });
 
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-            ctx.clip();
-
-            ctx.fillStyle = '#07243d';
-            ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-            drawWrappedRasterSphere(cx, cy, radius, rotY);
-
-            borderPolylines.forEach(poly => {
-                ctx.strokeStyle = 'rgba(248, 250, 252, 0.78)';
-                ctx.lineWidth = 1.15;
-                ctx.beginPath();
-                let started = false;
-                for (let i = 0; i < poly.length; i++) {
-                    const [latD, lonD] = poly[i];
-                    const pt = projectSpherePoint(cx, cy, radius, deg2rad(latD), deg2rad(lonD), rotY);
-                    if (pt.z >= 0) {
-                        if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
-                        else ctx.lineTo(pt.x, pt.y);
-                    } else {
-                        started = false;
-                    }
-                }
-                ctx.stroke();
-            });
-
-            countryLabels.forEach(([name, latD, lonD, tier]) => {
-                const pt = projectSpherePoint(cx, cy, radius, deg2rad(latD), deg2rad(lonD), rotY);
-                if (pt.z > 0.24) {
-                    const fade = Math.min(1, (pt.z - 0.24) * 2.2);
-                    ctx.save();
-                    ctx.globalAlpha = fade;
-                    ctx.font = tier === "region"
-                        ? "800 11px 'Segoe UI', system-ui, sans-serif"
-                        : "700 9.5px 'Segoe UI', system-ui, sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.textBaseline = "middle";
-                    ctx.lineWidth = 3.2;
-                    ctx.strokeStyle = "rgba(2, 6, 23, 0.9)";
-                    ctx.strokeText(name, pt.x, pt.y);
-                    ctx.fillStyle = tier === "region" ? "#e2e8f0" : "#ffffff";
-                    ctx.fillText(name, pt.x, pt.y);
-                    ctx.restore();
-                }
-            });
-
-            const sphereShade = ctx.createRadialGradient(cx - radius * 0.30, cy - radius * 0.30, radius * 0.45, cx, cy, radius);
-            sphereShade.addColorStop(0, 'rgba(255, 255, 255, 0.06)');
-            sphereShade.addColorStop(0.75, 'rgba(2, 6, 23, 0.08)');
-            sphereShade.addColorStop(0.92, 'rgba(125, 211, 252, 0.18)');
-            sphereShade.addColorStop(1, 'rgba(2, 6, 23, 0.92)');
-            ctx.fillStyle = sphereShade;
-            ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-            ctx.restore();
+            drawCleanSatelliteGlobeSurface(cx, cy, radius, rotY);
 
             const survLat = surveyorSite.lat + Math.sin(t * 0.6) * surveyorSite.driftLat;
             const survLon = surveyorSite.lon + Math.cos(t * 0.5) * surveyorSite.driftLon;
@@ -1930,9 +1933,10 @@
             const isMobile = width < 860;
             const cx = isMobile ? width * 0.5 : width * 0.78;
             const cy = isMobile ? height * 0.46 : height * 0.46;
+            // Slightly smaller globe radius for cleaner orbit framing
             const radius = isMobile
-                ? Math.min(width, height) * 0.30
-                : Math.min(width * 0.185, height * 0.34);
+                ? Math.min(width, height) * 0.255
+                : Math.min(width * 0.155, height * 0.29);
             const rotY = t * 0.32;
 
             drawSphericalRasterGlobe(cx, cy, radius, rotY, t);
