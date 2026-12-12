@@ -249,6 +249,13 @@
             border-left: 4px solid var(--accent-teal);
             box-shadow: var(--shadow-card);
             margin-bottom: 22px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-spacing: normal;
+            letter-spacing: 0.01em;
+            line-height: 1.66;
         }
         .hero-btns {
             display: flex;
@@ -1404,8 +1411,9 @@
             <p style="color: var(--ink-muted); margin-top: 8px;">Available for PhD Research Opportunities, International GIS/Geology Roles, and Consultancy.</p>
             <div class="contact-links">
                 <a href="mailto:rashidgeologist55@gmail.com">rashidgeologist55@gmail.com</a>
-                <a href="https://www.linkedin.com/in/rashid-menhas-669397158" target="_blank">LinkedIn</a>
-                <a href="https://www.fiverr.com/rashidgeologist" target="_blank">Fiverr</a>
+                <a href="https://www.linkedin.com/in/rashid-menhas-669397158" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.fiverr.com/rashidgeologist" target="_blank" rel="noopener noreferrer">Fiverr</a>
+                <a href="https://www.upwork.com/freelancers/~01ca742b254134317e?mp_source=share" target="_blank" rel="noopener noreferrer">Upwork</a>
                 <a href="tel:+923335598807">+92 333 5598807</a>
             </div>
         </div>
@@ -1549,7 +1557,6 @@
         window.addEventListener('resize', resize);
         resize();
 
-        // Natural starfield moving smoothly across the entire page/repository canvas
         const stars = Array.from({ length: 210 }, (_, i) => {
             const isBright = i % 10 === 0;
             const toneRoll = Math.random();
@@ -1575,7 +1582,6 @@
         });
 
         function drawNaturalStar(s, t) {
-            // Smooth continuous drift across the entire page + gentle scroll parallax
             let nx = (s.x + t * s.vx + Math.sin(t * s.driftFreq + s.driftAngle) * 0.018) % 1;
             let ny = (s.y + t * s.vy + Math.cos(t * s.driftFreq + s.driftAngle) * 0.014 - scrollProgress * 0.18 * s.depth) % 1;
             if (nx < 0) nx += 1;
@@ -1654,7 +1660,6 @@
         const surveyorSite = { lat: 0.46, lon: -0.22, driftLon: 0.48, driftLat: 0.05 };
         const gnssTripodSite = { lat: 0.24, lon: -0.42, driftLon: 0.48, driftLat: -0.04 };
 
-        // Clockwise rolling UAVs with directional light reflection & sweep
         const uavConfigs = [
             { rxFactor: 1.16, ryFactor: 0.86, tilt: -0.30, speed: 0.68, rollSpeed: 2.1, offset: 0.8, scale: 0.96, beamAngle: 2.35, lightColor: '45, 212, 191' },
             { rxFactor: 1.23, ryFactor: 0.68, tilt: 0.38, speed: -0.58, rollSpeed: 2.4, offset: 2.9, scale: 0.92, beamAngle: 2.15, lightColor: '56, 189, 248' },
@@ -1888,7 +1893,6 @@
             ctx.restore();
         }
 
-        // Clockwise rolling UAV + reflected light cone & highlight
         function drawQuadcopterUav(pt, cfg, t, uavAngle) {
             ctx.save();
             ctx.translate(pt.x, pt.y);
@@ -1899,7 +1903,6 @@
             const beamLen = 46 + Math.sin(t * 3.4 + cfg.offset) * 7;
             const spread = 0.36;
 
-            // Reflected light cone & surface reflection spot
             ctx.save();
             ctx.rotate(aimAngle);
 
@@ -1934,7 +1937,6 @@
 
             ctx.restore();
 
-            // Clockwise rolling drone body + light reflection halo
             ctx.save();
             ctx.rotate(clockwiseRoll);
 
@@ -1959,7 +1961,6 @@
             ctx.fillRect(-4, -3, 8, 6);
             ctx.strokeRect(-4, -3, 8, 6);
 
-            // Specular light reflection glint on rolling body
             ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
             ctx.beginPath();
             ctx.arc(-2, -1.5, 1.4, 0, Math.PI * 2);
