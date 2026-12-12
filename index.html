@@ -655,30 +655,67 @@
             border-color: var(--accent-sky);
         }
 
+        .map-stage-wrapper {
+            position: relative;
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
         .map-viewport {
             width: 100%;
-            height: 375px;
+            height: 410px;
             background: #041226;
             border: 1px solid var(--line-light);
             border-radius: 12px;
-            overflow: hidden;
+            overflow: auto;
             position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 18px;
+            display: block;
             padding: 12px;
-            text-align: center;
+            scrollbar-width: auto;
+            scrollbar-color: #38bdf8 #071e3d;
         }
+        .map-viewport::-webkit-scrollbar {
+            width: 11px;
+            height: 11px;
+        }
+        .map-viewport::-webkit-scrollbar-track {
+            background: #071e3d;
+            border-radius: 8px;
+        }
+        .map-viewport::-webkit-scrollbar-thumb {
+            background: #0284c7;
+            border: 2px solid #071e3d;
+            border-radius: 8px;
+        }
+        .map-viewport::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+        .map-viewport::-webkit-scrollbar-corner {
+            background: #041226;
+        }
+
+        .map-scroll-inner {
+            min-width: 100%;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .map-viewport img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            transition: transform 0.25s ease;
+            display: block;
+            max-width: none;
+            max-height: none;
+            width: auto;
+            height: auto;
             user-select: none;
             -webkit-user-drag: none;
+            cursor: grab;
         }
+        .map-viewport img.dragging {
+            cursor: grabbing;
+        }
+
         .missing-file-note {
             display: none;
             color: #e0f2fe;
@@ -688,26 +725,40 @@
             padding: 12px 16px;
             border-radius: 8px;
             max-width: 520px;
+            margin: 90px auto 0;
+            text-align: center;
         }
         .zoom-controls {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            display: flex;
+            position: sticky;
+            float: right;
+            bottom: 8px;
+            right: 8px;
+            z-index: 25;
+            display: inline-flex;
+            align-items: center;
             gap: 6px;
-            background: var(--card-solid);
-            padding: 5px;
+            background: rgba(8, 35, 71, 0.95);
+            padding: 5px 7px;
             border-radius: 8px;
             border: 1px solid var(--line-light);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+            margin-top: -42px;
+        }
+        .zoom-level-label {
+            color: #bae6fd;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 0 4px;
+            min-width: 42px;
+            text-align: center;
         }
         .zoom-btn {
             background: var(--card-sub);
             color: #ffffff;
             border: 1px solid var(--line-light);
-            width: 32px; height: 32px;
+            width: 30px; height: 30px;
             border-radius: 6px;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: bold;
             cursor: pointer;
         }
@@ -1021,7 +1072,7 @@
     <section id="projects">
         <div class="section-header">
             <h2 class="section-title">Interactive Geological & Geospatial Project Gallery</h2>
-            <p class="section-subtitle">Inspect geological & geospatial deliverables with multi-map switching, direct KML/KMZ, PPTX & ZIP downloads, and zoom controls (37+ successful global projects).</p>
+            <p class="section-subtitle">Inspect geological & geospatial deliverables with multi-map switching, direct KML/KMZ, PPTX & ZIP downloads, and zoom + scroll controls (37+ successful global projects).</p>
         </div>
 
         <div class="filter-buttons">
@@ -1438,16 +1489,21 @@
 
             <div class="map-switcher" id="mMapSwitcher"></div>
 
-            <div class="map-viewport">
-                <img id="mImg" src="RUDA_IRRIGATION.jpg" alt="Map Preview" draggable="false" onerror="handleMapError()">
-                <div class="missing-file-note" id="mMissingNote">
-                    File not found at: <strong id="mMissingPath"></strong><br>
-                    Check that this exact filename & extension (.jpg / .png / .jpeg) is uploaded in the repository root.
+            <div class="map-stage-wrapper">
+                <div class="map-viewport" id="mViewport">
+                    <div class="map-scroll-inner" id="mScrollInner">
+                        <img id="mImg" src="RUDA_IRRIGATION.jpg" alt="Map Preview" draggable="false" onload="handleMapLoad()" onerror="handleMapError()">
+                        <div class="missing-file-note" id="mMissingNote">
+                            File not found at: <strong id="mMissingPath"></strong><br>
+                            Check that this exact filename & extension (.jpg / .png / .jpeg) is uploaded in the repository root.
+                        </div>
+                    </div>
                 </div>
                 <div class="zoom-controls">
-                    <button class="zoom-btn" onclick="zoomMap(0.25)">+</button>
-                    <button class="zoom-btn" onclick="zoomMap(-0.25)">-</button>
-                    <button class="zoom-btn" onclick="resetZoom()" style="width:auto; padding:0 8px; font-size:0.8rem;">Reset</button>
+                    <button class="zoom-btn" type="button" onclick="zoomMap(0.25)" title="Zoom In">+</button>
+                    <span class="zoom-level-label" id="mZoomLabel">100%</span>
+                    <button class="zoom-btn" type="button" onclick="zoomMap(-0.25)" title="Zoom Out">-</button>
+                    <button class="zoom-btn" type="button" onclick="resetZoom()" style="width:auto; padding:0 8px; font-size:0.8rem;">Reset</button>
                 </div>
             </div>
 
@@ -2349,6 +2405,40 @@
         };
 
         let currentZoom = 1;
+        let baseImgWidth = 0;
+        let baseImgHeight = 0;
+
+        function applyMapDimensions() {
+            const img = document.getElementById('mImg');
+            const viewport = document.getElementById('mViewport');
+            const label = document.getElementById('mZoomLabel');
+            if (!img || !viewport) return;
+
+            if (baseImgWidth && baseImgHeight) {
+                const availW = Math.max(200, viewport.clientWidth - 28);
+                const availH = Math.max(200, viewport.clientHeight - 28);
+                const fitRatio = Math.min(availW / baseImgWidth, availH / baseImgHeight, 1);
+                const fittedW = Math.round(baseImgWidth * fitRatio);
+                const fittedH = Math.round(baseImgHeight * fitRatio);
+
+                img.style.width = Math.round(fittedW * currentZoom) + 'px';
+                img.style.height = Math.round(fittedH * currentZoom) + 'px';
+            }
+
+            if (label) {
+                label.innerText = Math.round(currentZoom * 100) + '%';
+            }
+        }
+
+        function handleMapLoad() {
+            const img = document.getElementById('mImg');
+            if (img && img.naturalWidth && img.naturalHeight) {
+                baseImgWidth = img.naturalWidth;
+                baseImgHeight = img.naturalHeight;
+                applyMapDimensions();
+            }
+        }
+
         function setModalImage(src) {
             const img = document.getElementById('mImg');
             const note = document.getElementById('mMissingNote');
@@ -2493,8 +2583,8 @@
                 filesCard.style.display = 'none';
             }
 
-            resetZoom();
             document.getElementById('projectModal').style.display = 'flex';
+            resetZoom();
         }
         function closeModal() {
             document.querySelectorAll('#mVideosWrap video').forEach(v => v.pause());
@@ -2502,13 +2592,63 @@
         }
         function closeModalOnBg(e) { if (e.target.id === 'projectModal') closeModal(); }
         function zoomMap(step) {
-            currentZoom = Math.min(Math.max(0.75, currentZoom + step), 3);
-            document.getElementById('mImg').style.transform = `scale(${currentZoom})`;
+            const viewport = document.getElementById('mViewport');
+            const prevZoom = currentZoom;
+            currentZoom = Math.min(Math.max(0.75, +(currentZoom + step).toFixed(2)), 4);
+
+            const centerRatioX = viewport ? (viewport.scrollLeft + viewport.clientWidth / 2) / Math.max(1, viewport.scrollWidth) : 0.5;
+            const centerRatioY = viewport ? (viewport.scrollTop + viewport.clientHeight / 2) / Math.max(1, viewport.scrollHeight) : 0.5;
+
+            applyMapDimensions();
+
+            if (viewport && prevZoom !== currentZoom) {
+                requestAnimationFrame(() => {
+                    viewport.scrollLeft = Math.max(0, centerRatioX * viewport.scrollWidth - viewport.clientWidth / 2);
+                    viewport.scrollTop = Math.max(0, centerRatioY * viewport.scrollHeight - viewport.clientHeight / 2);
+                });
+            }
         }
         function resetZoom() {
             currentZoom = 1;
-            document.getElementById('mImg').style.transform = `scale(1)`;
+            applyMapDimensions();
+            const viewport = document.getElementById('mViewport');
+            if (viewport) {
+                viewport.scrollLeft = 0;
+                viewport.scrollTop = 0;
+            }
         }
+
+        // Smooth drag-to-pan inside zoomed map viewport alongside scrollbars
+        (function setupMapPanning() {
+            const viewport = document.getElementById('mViewport');
+            const img = document.getElementById('mImg');
+            if (!viewport || !img) return;
+
+            let isDragging = false;
+            let startX = 0, startY = 0, startScrollLeft = 0, startScrollTop = 0;
+
+            img.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return;
+                isDragging = true;
+                img.classList.add('dragging');
+                startX = e.clientX;
+                startY = e.clientY;
+                startScrollLeft = viewport.scrollLeft;
+                startScrollTop = viewport.scrollTop;
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                viewport.scrollLeft = startScrollLeft - (e.clientX - startX);
+                viewport.scrollTop = startScrollTop - (e.clientY - startY);
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                img.classList.remove('dragging');
+            });
+        })();
 
         function filterProjects(category, btn) {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
