@@ -144,7 +144,6 @@
             align-items: start;
         }
 
-        /* Clean Professional Portrait Frame */
         .profile-photo-frame {
             position: relative;
             width: 100%;
@@ -229,48 +228,31 @@
             line-height: 1.62;
         }
 
+        /* Exact Yellow & Red Marked Section (Cross Areas Removed) */
         .second-page-section {
-            max-width: 1480px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 28px 24px 16px;
+            padding: 24px 24px 12px;
         }
 
         .profile-cards-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: 18px;
             align-items: stretch;
         }
 
-        .dual-card {
-            background: var(--card-surface);
-            border: 1px solid var(--line-light);
-            border-top: 4px solid var(--accent-sky);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .competency-card {
-            border-top-color: var(--accent-teal);
-            justify-content: flex-start;
-        }
-
-        /* JPG Map Card Sized to Red Square */
-        .simple-jpg-map-card {
+        /* Yellow Box Area -> JPG Map Card */
+        .yellow-map-box {
             position: relative;
             width: 100%;
-            max-width: 460px;
-            min-height: 255px;
-            height: 255px;
-            margin: 0 auto;
-            border-radius: 10px;
-            border: 1.5px solid rgba(56, 189, 248, 0.52);
-            background: var(--card-surface-deep);
+            min-height: 430px;
+            height: 100%;
+            border-radius: 14px;
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            background: var(--card-surface);
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(10px);
             overflow: hidden;
             cursor: pointer;
             display: flex;
@@ -279,89 +261,101 @@
             transition: border-color 0.2s ease;
         }
 
-        .simple-jpg-map-card:hover {
+        .yellow-map-box:hover {
             border-color: var(--accent-sky);
         }
 
-        .simple-jpg-map-card.has-map {
+        .yellow-map-box.has-map {
             border-color: var(--line-light);
         }
 
-        .simple-jpg-map-card img {
+        .yellow-map-box img {
             display: none;
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        .simple-jpg-map-card.has-map img {
+        .yellow-map-box.has-map img {
             display: block;
         }
 
-        .simple-jpg-map-card.has-map .simple-map-placeholder {
+        .yellow-map-box.has-map .simple-map-placeholder {
             display: none;
         }
 
         .simple-map-placeholder {
             text-align: center;
-            padding: 18px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
         }
 
         .simple-map-placeholder strong {
-            font-size: 0.96rem;
+            font-size: 1.02rem;
             color: var(--accent-sky);
         }
 
         .simple-map-placeholder span {
-            font-size: 0.8rem;
+            font-size: 0.84rem;
             color: var(--ink-muted);
         }
 
         .simple-map-change {
             display: none;
             position: absolute;
-            right: 10px;
-            bottom: 10px;
+            right: 12px;
+            bottom: 12px;
             background: rgba(2, 6, 23, 0.88);
             color: var(--ink-primary);
             border: 1px solid var(--line-light);
-            padding: 4px 10px;
+            padding: 5px 11px;
             border-radius: 6px;
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             font-weight: 700;
         }
 
-        .simple-jpg-map-card.has-map:hover .simple-map-change {
+        .yellow-map-box.has-map:hover .simple-map-change {
             display: inline-block;
         }
 
-        /* Core Competencies Sized to Yellow Square */
+        /* Red Box Area -> Core Competencies */
+        .red-competency-box {
+            background: var(--card-surface);
+            border: 1px solid var(--line-light);
+            border-top: 4px solid var(--accent-teal);
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
         .comp-card-heading {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: var(--ink-primary);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .vertical-competencies {
             list-style: none;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 5px;
-            max-width: 560px;
+            gap: 4px;
         }
 
         .vertical-competencies li {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--ink-secondary);
-            padding: 5px 10px;
+            padding: 4px 10px;
             border-radius: 6px;
             background: rgba(5, 21, 44, 0.72);
             border-left: 3px solid var(--accent-teal);
-            line-height: 1.35;
+            line-height: 1.3;
         }
 
         .stats-bar {
@@ -982,6 +976,9 @@
             .grid-2 {
                 grid-template-columns: 1fr;
             }
+            .yellow-map-box {
+                min-height: 280px;
+            }
             .home-inner-grid {
                 grid-template-columns: 185px minmax(0, 1fr);
             }
@@ -1066,19 +1063,17 @@
 
     <section id="profile" class="second-page-section">
         <div class="profile-cards-grid">
-            <article class="dual-card">
-                <div class="simple-jpg-map-card" id="simpleMapCard" onclick="document.getElementById('simpleMapInput').click()" title="Click to upload/change JPG Map">
-                    <input type="file" id="simpleMapInput" accept="image/jpeg,image/jpg,.jpg,.jpeg" style="display:none" onchange="handleSimpleMapUpload(event)">
-                    <img id="simpleMapImg" alt="Uploaded JPG Map">
-                    <div class="simple-map-placeholder">
-                        <strong>JPG Map Card</strong>
-                        <span>Click here to upload a .jpg map</span>
-                    </div>
-                    <span class="simple-map-change">Change JPG</span>
+            <div class="yellow-map-box" id="simpleMapCard" onclick="document.getElementById('simpleMapInput').click()" title="Click to upload/change JPG Map">
+                <input type="file" id="simpleMapInput" accept="image/jpeg,image/jpg,.jpg,.jpeg" style="display:none" onchange="handleSimpleMapUpload(event)">
+                <img id="simpleMapImg" alt="Uploaded JPG Map">
+                <div class="simple-map-placeholder">
+                    <strong>JPG Map Card</strong>
+                    <span>Click here to upload a .jpg map</span>
                 </div>
-            </article>
+                <span class="simple-map-change">Change JPG</span>
+            </div>
 
-            <article class="dual-card competency-card">
+            <article class="red-competency-box">
                 <div class="comp-card-heading">Core Competencies</div>
                 <ul class="vertical-competencies">
                     <li>GIS Analysis, Spatial Modelling & Data Management</li>
