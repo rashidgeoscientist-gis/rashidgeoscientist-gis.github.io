@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rashid Menhas | Geoscientist, GIS & Remote Sensing Specialist</title>
-    <!-- Client-side Libraries for Live View-Only Rendering of DOCX -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
     <style>
@@ -43,6 +42,11 @@
             line-height: 1.65;
             overflow-x: hidden;
             position: relative;
+        }
+
+        img, video {
+            -webkit-user-drag: none;
+            user-drag: none;
         }
 
         #geoCanvas {
@@ -103,32 +107,92 @@
             color: var(--accent-sky);
         }
 
-        header {
+        /* Dual Cards Header Layout (Intro Card + Core Competencies Card + Globe Space) */
+        .profile-cards-header {
             width: 100%;
-            max-width: none;
-            margin: 0;
-            padding: 36px 24px 36px 16px;
+            padding: 32px 24px 24px 16px;
             display: grid;
-            grid-template-columns: 320px minmax(320px, 560px) 1fr;
-            gap: 28px;
-            align-items: start;
+            grid-template-columns: minmax(340px, 1.08fr) minmax(340px, 1.02fr) minmax(200px, 0.55fr);
+            gap: 22px;
+            align-items: stretch;
         }
 
-        .left-sidebar-card {
+        .dual-card {
             background: var(--card-surface);
             color: var(--ink-primary);
             border: 1px solid var(--line-light);
             border-top: 4px solid var(--accent-sky);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 20px;
             box-shadow: var(--shadow-card);
-            width: 100%;
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
+        .dual-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--accent-sky);
+        }
+        .dual-card.competency-card {
+            border-top-color: var(--accent-teal);
+        }
+
+        .dual-card-toptag {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge-hero {
+            display: inline-block;
+            background: rgba(2, 132, 199, 0.22);
+            color: #7dd3fc;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+        }
+
+        .card-label-pill {
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #5eead4;
+            background: rgba(45, 212, 191, 0.12);
+            border: 1px solid rgba(45, 212, 191, 0.35);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .intro-body-grid {
+            display: grid;
+            grid-template-columns: 155px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .intro-left-col {
+            background: rgba(4, 18, 38, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
         .profile-photo-frame {
             width: 100%;
-            aspect-ratio: 4 / 4.35;
-            min-height: 290px;
-            border-radius: 10px;
+            aspect-ratio: 4 / 4.5;
+            min-height: 175px;
+            border-radius: 9px;
             overflow: hidden;
             border: 1px solid var(--line-light);
             background: var(--card-sub);
@@ -136,7 +200,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 14px;
+            margin-bottom: 8px;
         }
         .profile-photo-frame img {
             width: 100%;
@@ -145,7 +209,6 @@
             object-position: center 12%;
             display: block;
             user-select: none;
-            -webkit-user-drag: none;
         }
         .profile-fallback {
             display: none;
@@ -153,129 +216,178 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 16px;
+            padding: 10px;
             color: var(--ink-muted);
-            font-size: 0.82rem;
+            font-size: 0.74rem;
         }
-        .profile-fallback strong {
-            color: var(--accent-sky);
-            font-size: 0.98rem;
-            margin-bottom: 6px;
-        }
-        .profile-identity {
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid var(--line-light);
-        }
-        .profile-identity h2 {
-            font-size: 1.15rem;
+        .intro-mini-id h3 {
+            font-size: 0.92rem;
             font-weight: 800;
             color: #ffffff;
-            margin-bottom: 3px;
+            line-height: 1.25;
         }
-        .profile-identity p {
-            font-size: 0.78rem;
-            color: var(--accent-teal);
-            font-weight: 700;
-        }
-
-        .vertical-comp-heading {
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 1.1px;
-            text-transform: uppercase;
-            color: var(--ink-muted);
-            margin-bottom: 10px;
-        }
-        .vertical-competencies {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .vertical-competencies li {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #e0f2fe;
-            background: rgba(5, 22, 46, 0.75);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-left: 3px solid var(--accent-sky);
-            padding: 7px 10px;
-            border-radius: 6px;
-            line-height: 1.35;
-        }
-
-        .hero-main {
-            padding-top: 6px;
-            text-align: left;
-            max-width: 560px;
-            width: 100%;
-        }
-        .badge-hero {
-            display: inline-block;
-            background: rgba(2, 132, 199, 0.22);
-            color: #7dd3fc;
-            padding: 5px 14px;
-            border-radius: 6px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 1.1px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-            border: 1px solid rgba(56, 189, 248, 0.45);
-        }
-        header h1 {
-            font-size: 2.85rem;
-            font-weight: 900;
-            line-height: 1.12;
-            margin-bottom: 10px;
-            color: #ffffff;
-            letter-spacing: -0.4px;
-        }
-        .hero-subtitle {
-            font-size: 1rem;
+        .intro-mini-id p {
+            font-size: 0.68rem;
             color: #5eead4;
             font-weight: 700;
-            margin-bottom: 18px;
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
+        .intro-right-col h1 {
+            font-size: 1.85rem;
+            font-weight: 900;
+            line-height: 1.12;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+            margin-bottom: 4px;
+        }
+        .hero-subtitle {
+            font-size: 0.84rem;
+            color: #5eead4;
+            font-weight: 700;
+            margin-bottom: 10px;
         }
         .hero-summary {
             width: 100%;
-            font-size: 0.92rem;
+            font-size: 0.8rem;
             color: #e0f2fe;
-            background: var(--card-surface);
-            padding: 18px 20px;
-            border-radius: 14px;
+            background: rgba(4, 18, 38, 0.76);
+            padding: 12px 14px;
+            border-radius: 10px;
             border: 1px solid var(--line-light);
-            border-left: 4px solid var(--accent-teal);
-            box-shadow: var(--shadow-card);
-            margin-bottom: 22px;
+            border-left: 3px solid var(--accent-teal);
             text-align: justify;
             text-justify: inter-word;
             hyphens: none;
-            -webkit-hyphens: none;
-            word-spacing: normal;
-            letter-spacing: 0.01em;
-            line-height: 1.66;
+            line-height: 1.54;
         }
+
+        .intro-kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .intro-kpi-box {
+            background: rgba(4, 18, 38, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 8px;
+            padding: 7px 8px;
+            text-align: center;
+        }
+        .intro-kpi-box strong {
+            display: block;
+            font-size: 1.05rem;
+            color: var(--accent-sky);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+        .intro-kpi-box span {
+            font-size: 0.64rem;
+            color: var(--ink-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Site / Field Photo Space inside Both Cards */
+        .field-photo-slot {
+            margin-top: 12px;
+            border: 1.5px dashed rgba(56, 189, 248, 0.5);
+            background: rgba(3, 14, 30, 0.82);
+            border-radius: 11px;
+            padding: 10px;
+            min-height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            overflow: hidden;
+        }
+        .field-photo-slot:hover {
+            border-color: var(--accent-teal);
+            background: rgba(5, 22, 46, 0.94);
+            box-shadow: 0 0 16px rgba(45, 212, 191, 0.18);
+        }
+        .field-photo-slot img.field-preview-img {
+            width: 100%;
+            height: 118px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: none;
+        }
+        .field-photo-slot.has-image img.field-preview-img {
+            display: block;
+        }
+        .field-photo-slot.has-image .field-placeholder-ui {
+            display: none;
+        }
+        .field-placeholder-ui {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 3px;
+            padding: 4px;
+        }
+        .field-slot-badge {
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #7dd3fc;
+        }
+        .field-slot-sub {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #5eead4;
+        }
+        .field-slot-hint {
+            font-size: 0.63rem;
+            color: var(--ink-on-dark-muted);
+        }
+        .field-change-tag {
+            display: none;
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: rgba(2, 6, 23, 0.85);
+            color: #e0f2fe;
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            font-size: 0.64rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .field-photo-slot.has-image .field-change-tag {
+            display: inline-block;
+        }
+
         .hero-btns {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
+            margin-top: 12px;
         }
         .btn {
-            padding: 11px 20px;
+            padding: 9px 16px;
             background: var(--accent-blue);
             color: #ffffff;
             text-decoration: none;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 0.8rem;
+            font-size: 0.74rem;
             border: 1px solid var(--accent-sky);
             transition: all 0.2s ease;
             cursor: pointer;
             text-transform: uppercase;
             letter-spacing: 0.6px;
             display: inline-block;
+            text-align: center;
         }
         .btn:hover {
             background: #0369a1;
@@ -291,6 +403,49 @@
             background: var(--card-sub);
             border-color: var(--accent-sky);
             color: #ffffff;
+        }
+
+        /* Card 2: Core Competencies List */
+        .comp-card-heading {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.4px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line-light);
+            padding-bottom: 7px;
+        }
+        .comp-card-heading span {
+            font-size: 0.66rem;
+            color: #7dd3fc;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .vertical-competencies {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4.5px;
+        }
+        .vertical-competencies li {
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: #e0f2fe;
+            background: rgba(5, 22, 46, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            border-left: 3px solid var(--accent-sky);
+            padding: 4.5px 9px;
+            border-radius: 5px;
+            line-height: 1.28;
+        }
+
+        .globe-spacer-col {
+            min-height: 220px;
+            pointer-events: none;
         }
 
         .stats-bar {
@@ -965,35 +1120,42 @@
             background: rgba(2, 6, 23, 0.85);
         }
 
-        @media (max-width: 1120px) {
-            header {
-                grid-template-columns: 300px 1fr;
-                padding: 32px 20px 32px 16px;
+        @media (max-width: 1180px) {
+            .profile-cards-header {
+                grid-template-columns: repeat(2, 1fr);
             }
-            .hero-main {
-                max-width: 100%;
+            .globe-spacer-col {
+                display: none;
             }
         }
 
         @media (max-width: 860px) {
-            header {
+            .profile-cards-header {
                 grid-template-columns: 1fr;
-                padding: 28px 16px;
+                padding: 24px 16px 16px;
             }
-            .left-sidebar-card {
-                max-width: 420px;
-                margin: 0;
-            }
-            .hero-main {
-                text-align: left;
-                max-width: 100%;
+            .intro-body-grid {
+                grid-template-columns: 135px 1fr;
             }
         }
 
         @media (max-width: 768px) {
-            header h1 { font-size: 2.35rem; }
+            .intro-right-col h1 { font-size: 1.55rem; }
             nav ul { display: none; }
             .modal-details-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .intro-body-grid {
+                grid-template-columns: 1fr;
+            }
+            .profile-photo-frame {
+                max-width: 190px;
+                margin: 0 auto 8px;
+            }
+            .intro-mini-id {
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -1013,53 +1175,117 @@
         </ul>
     </nav>
 
-    <header id="profile">
-        <aside class="left-sidebar-card">
-            <div class="profile-photo-frame">
-                <img id="profilePic" src="profile.jpg.png" alt="Rashid Menhas" draggable="false" onerror="handleProfilePicError(this)">
-                <div class="profile-fallback" id="profileFallback">
-                    <strong>Rashid Menhas</strong>
-                    <span>Upload <code>profile.jpg.png</code> or <code>profile.jpg</code> in the root folder.</span>
+    <header id="profile" class="profile-cards-header">
+        <!-- CARD 1: Professional Introduction Card -->
+        <article class="dual-card intro-card">
+            <div>
+                <div class="dual-card-toptag">
+                    <div class="badge-hero">Integrated Geoscience & Spatial Intelligence</div>
+                    <span class="card-label-pill">Card 1 • Introduction</span>
+                </div>
+
+                <div class="intro-body-grid">
+                    <div class="intro-left-col">
+                        <div class="profile-photo-frame">
+                            <img id="profilePic" src="profile.jpg.png" alt="Rashid Menhas" draggable="false" onerror="handleProfilePicError(this)">
+                            <div class="profile-fallback" id="profileFallback">
+                                <strong>Rashid Menhas</strong>
+                                <span>Upload <code>profile.jpg.png</code> or <code>profile.jpg</code></span>
+                            </div>
+                        </div>
+                        <div class="intro-mini-id">
+                            <h3>Rashid Menhas</h3>
+                            <p>MPhil GIS & Remote Sensing • BS Applied Geology</p>
+                        </div>
+                    </div>
+
+                    <div class="intro-right-col">
+                        <h1>Rashid Menhas</h1>
+                        <div class="hero-subtitle">Geoscientist • GIS & Remote Sensing Specialist • 10+ Years Experience</div>
+                        <p class="hero-summary">
+                            Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="intro-kpi-strip">
+                    <div class="intro-kpi-box">
+                        <strong>10+</strong>
+                        <span>Years Experience</span>
+                    </div>
+                    <div class="intro-kpi-box">
+                        <strong>37+</strong>
+                        <span>Projects Delivered</span>
+                    </div>
+                    <div class="intro-kpi-box">
+                        <strong>20+</strong>
+                        <span>Global Assignments</span>
+                    </div>
+                </div>
+
+                <!-- Site / Field Picture Space for Introduction Card -->
+                <div class="field-photo-slot" id="introFieldSlot" onclick="document.getElementById('introFieldInput').click()" title="Click to add or change Field / Site Photo">
+                    <input type="file" id="introFieldInput" accept="image/*" style="display:none" onchange="handleFieldPhotoUpload(event, 'introFieldSlot', 'introFieldImg')">
+                    <img id="introFieldImg" class="field-preview-img" alt="Field & Site Survey Photo">
+                    <div class="field-placeholder-ui">
+                        <span class="field-slot-badge">Field & Site Photography Space</span>
+                        <span class="field-slot-sub">Click Here to Add Site / Field Picture</span>
+                        <span class="field-slot-hint">Geological Fieldwork • Topographic Survey • Site Inspection</span>
+                    </div>
+                    <span class="field-change-tag">Change Site Photo</span>
                 </div>
             </div>
-
-            <div class="profile-identity">
-                <h2>Rashid Menhas</h2>
-                <p>MPhil GIS & Remote Sensing • BS Applied Geology</p>
-            </div>
-
-            <div class="vertical-comp-heading">Core Competencies</div>
-            <ul class="vertical-competencies">
-                <li>GIS Analysis, Spatial Modelling & Data Management</li>
-                <li>Professional Cartography & Map Design</li>
-                <li>Property, Parcel, Cadastral & Feature Digitization</li>
-                <li>KML/KMZ, Google Earth & Historical Map Georeferencing</li>
-                <li>Satellite Imagery & Remote Sensing Analysis</li>
-                <li>Geological, Mineral & Lithological Mapping</li>
-                <li>UAV/Drone, LiDAR & Point-Cloud Processing</li>
-                <li>DEM, DSM, DTM, Contours & Terrain Analysis</li>
-                <li>Orthomosaics, 3D Models & Volume Calculations</li>
-                <li>Geological & Infrastructure Analysis</li>
-                <li>Environmental Assessment & Land Suitability</li>
-                <li>Geodatabases & Data Quality Control</li>
-                <li>CAD/GIS Integration & 2D/3D Terrain Modelling</li>
-            </ul>
-        </aside>
-
-        <div class="hero-main">
-            <div class="badge-hero">Integrated Geoscience & Spatial Intelligence</div>
-            <h1>Rashid Menhas</h1>
-            <div class="hero-subtitle">Geoscientist • GIS & Remote Sensing Specialist • 10+ Years Experience</div>
-
-            <p class="hero-summary">
-                Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
-            </p>
 
             <div class="hero-btns">
                 <a href="#projects" class="btn">View 37+ Interactive Projects</a>
                 <a href="#contact" class="btn btn-outline">Contact for Collaborations</a>
             </div>
-        </div>
+        </article>
+
+        <!-- CARD 2: Core Competencies Card -->
+        <article class="dual-card competency-card">
+            <div>
+                <div class="dual-card-toptag">
+                    <div class="badge-hero">Core Capabilities & Technical Scope</div>
+                    <span class="card-label-pill">Card 2 • Core Competencies</span>
+                </div>
+
+                <div class="comp-card-heading">
+                    Core Competencies
+                    <span>13 Specializations</span>
+                </div>
+
+                <ul class="vertical-competencies">
+                    <li>GIS Analysis, Spatial Modelling & Data Management</li>
+                    <li>Professional Cartography & Map Design</li>
+                    <li>Property, Parcel, Cadastral & Feature Digitization</li>
+                    <li>KML/KMZ, Google Earth & Historical Map Georeferencing</li>
+                    <li>Satellite Imagery & Remote Sensing Analysis</li>
+                    <li>Geological, Mineral & Lithological Mapping</li>
+                    <li>UAV/Drone, LiDAR & Point-Cloud Processing</li>
+                    <li>DEM, DSM, DTM, Contours & Terrain Analysis</li>
+                    <li>Orthomosaics, 3D Models & Volume Calculations</li>
+                    <li>Geological & Infrastructure Analysis</li>
+                    <li>Environmental Assessment & Land Suitability</li>
+                    <li>Geodatabases & Data Quality Control</li>
+                    <li>CAD/GIS Integration & 2D/3D Terrain Modelling</li>
+                </ul>
+            </div>
+
+            <!-- Site / Field Picture Space for Core Competencies Card -->
+            <div class="field-photo-slot" id="compFieldSlot" onclick="document.getElementById('compFieldInput').click()" title="Click to add or change Field / Site Photo">
+                <input type="file" id="compFieldInput" accept="image/*" style="display:none" onchange="handleFieldPhotoUpload(event, 'compFieldSlot', 'compFieldImg')">
+                <img id="compFieldImg" class="field-preview-img" alt="Site Mapping & Drone Operations Photo">
+                <div class="field-placeholder-ui">
+                    <span class="field-slot-badge">Site & Field Operations Picture Space</span>
+                    <span class="field-slot-sub">Click Here to Add Field / Site Picture</span>
+                    <span class="field-slot-hint">Drone Mapping • GNSS / ERS Fieldwork • Mineral Sampling</span>
+                </div>
+                <span class="field-change-tag">Change Site Photo</span>
+            </div>
+        </article>
+
+        <div class="globe-spacer-col" aria-hidden="true"></div>
     </header>
 
     <div class="stats-bar">
@@ -1553,6 +1779,21 @@
                 imgEl.style.display = 'none';
                 document.getElementById('profileFallback').style.display = 'flex';
             }
+        }
+
+        function handleFieldPhotoUpload(event, slotId, imgId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById(imgId);
+                const slotEl = document.getElementById(slotId);
+                if (imgEl && slotEl) {
+                    imgEl.src = e.target.result;
+                    slotEl.classList.add('has-image');
+                }
+            };
+            reader.readAsDataURL(file);
         }
 
         const canvas = document.getElementById('geoCanvas');
@@ -2122,7 +2363,7 @@
             const t = (timeMs || 0) * 0.001;
             ctx.clearRect(0, 0, width, height);
 
-            const bgGrad = ctx.createRadialGradient(width * 0.78, height * 0.45, 30, width * 0.62, height * 0.5, Math.max(width, height));
+            const bgGrad = ctx.createRadialGradient(width * 0.85, height * 0.45, 30, width * 0.62, height * 0.5, Math.max(width, height));
             bgGrad.addColorStop(0, '#07172e');
             bgGrad.addColorStop(0.6, '#030a18');
             bgGrad.addColorStop(1, '#020617');
@@ -2131,12 +2372,13 @@
 
             stars.forEach(s => drawNaturalStar(s, t));
 
+            const isDesktopWide = width >= 1180;
             const isMobile = width < 860;
-            const cx = isMobile ? width * 0.5 : width * 0.78;
-            const cy = isMobile ? height * 0.46 : height * 0.46;
+            const cx = isMobile ? width * 0.5 : (isDesktopWide ? width * 0.88 : width * 0.78);
+            const cy = isMobile ? height * 0.46 : height * 0.45;
             const radius = isMobile
-                ? Math.min(width, height) * 0.255
-                : Math.min(width * 0.155, height * 0.29);
+                ? Math.min(width, height) * 0.24
+                : Math.min(width * 0.115, height * 0.24);
             const rotY = t * 0.32;
 
             drawSphericalRasterGlobe(cx, cy, radius, rotY, t);
