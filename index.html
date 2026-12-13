@@ -144,7 +144,7 @@
             align-items: start;
         }
 
-        /* Clean Professional Portrait Frame (No yellow corner markers) */
+        /* Clean Professional Portrait Frame */
         .profile-photo-frame {
             position: relative;
             width: 100%;
@@ -251,32 +251,39 @@
             box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: center;
             backdrop-filter: blur(10px);
         }
 
         .competency-card {
             border-top-color: var(--accent-teal);
+            justify-content: flex-start;
         }
 
-        /* Simple Full-Size JPG Map Card inside Red Square */
+        /* JPG Map Card Sized to Red Square */
         .simple-jpg-map-card {
             position: relative;
             width: 100%;
-            min-height: 360px;
-            height: 100%;
-            border-radius: 12px;
-            border: 1px dashed rgba(56, 189, 248, 0.55);
+            max-width: 460px;
+            min-height: 255px;
+            height: 255px;
+            margin: 0 auto;
+            border-radius: 10px;
+            border: 1.5px solid rgba(56, 189, 248, 0.52);
             background: var(--card-surface-deep);
             overflow: hidden;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: border-color 0.2s ease;
+        }
+
+        .simple-jpg-map-card:hover {
+            border-color: var(--accent-sky);
         }
 
         .simple-jpg-map-card.has-map {
-            border-style: solid;
             border-color: var(--line-light);
         }
 
@@ -297,19 +304,19 @@
 
         .simple-map-placeholder {
             text-align: center;
-            padding: 20px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .simple-map-placeholder strong {
-            font-size: 1rem;
+            font-size: 0.96rem;
             color: var(--accent-sky);
         }
 
         .simple-map-placeholder span {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--ink-muted);
         }
 
@@ -331,29 +338,30 @@
             display: inline-block;
         }
 
-        /* Full Yellow Square Core Competencies (13 Specializations) */
+        /* Core Competencies Sized to Yellow Square */
         .comp-card-heading {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 800;
             color: var(--ink-primary);
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
 
         .vertical-competencies {
             list-style: none;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 7px;
-            flex: 1;
+            gap: 5px;
+            max-width: 560px;
         }
 
         .vertical-competencies li {
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             color: var(--ink-secondary);
-            padding: 7px 12px;
-            border-radius: 7px;
+            padding: 5px 10px;
+            border-radius: 6px;
             background: rgba(5, 21, 44, 0.72);
             border-left: 3px solid var(--accent-teal);
+            line-height: 1.35;
         }
 
         .stats-bar {
