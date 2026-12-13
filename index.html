@@ -1955,53 +1955,60 @@
             ctx.scale(cfg.scale, cfg.scale);
 
             const clockwiseRoll = t * cfg.rollSpeed + cfg.offset;
-            const aimAngle = uavAngle + cfg.beamAngle + Math.sin(t * 1.8 + cfg.offset) * 0.28;
-            const beamLen = 46 + Math.sin(t * 3.4 + cfg.offset) * 7;
-            const spread = 0.36;
+            const aimAngle = uavAngle + cfg.beamAngle + Math.sin(t * 1.8 + cfg.offset) * 0.22;
+            const beamLen = 54 + Math.sin(t * 3.0 + cfg.offset) * 5;
+            const halfWidth = 22;
 
             ctx.save();
             ctx.rotate(aimAngle);
 
-            const coneGrad = ctx.createLinearGradient(0, 0, Math.cos(spread) * beamLen, Math.sin(spread) * beamLen);
-            coneGrad.addColorStop(0, `rgba(${cfg.lightColor}, 0.62)`);
-            coneGrad.addColorStop(0.5, `rgba(${cfg.lightColor}, 0.26)`);
-            coneGrad.addColorStop(1, `rgba(${cfg.lightColor}, 0.0)`);
+            const tipX = 0;
+            const tipY = 0;
+            const leftX = beamLen;
+            const leftY = -halfWidth;
+            const rightX = beamLen;
+            const rightY = halfWidth;
 
-            ctx.fillStyle = coneGrad;
+            const triGrad = ctx.createLinearGradient(tipX, tipY, beamLen, 0);
+            triGrad.addColorStop(0.0, `rgba(${cfg.lightColor}, 0.72)`);
+            triGrad.addColorStop(0.55, `rgba(${cfg.lightColor}, 0.34)`);
+            triGrad.addColorStop(1.0, `rgba(${cfg.lightColor}, 0.10)`);
+
+            ctx.fillStyle = triGrad;
             ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(Math.cos(-spread) * beamLen, Math.sin(-spread) * beamLen);
-            ctx.arc(0, 0, beamLen, -spread, spread);
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(leftX, leftY);
+            ctx.lineTo(rightX, rightY);
             ctx.closePath();
             ctx.fill();
 
-            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.82)`;
-            ctx.lineWidth = 1.35;
+            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.78)`;
+            ctx.lineWidth = 1.15;
             ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(beamLen * 0.94, 0);
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(leftX, leftY);
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(rightX, rightY);
             ctx.stroke();
 
-            const spotGlow = ctx.createRadialGradient(beamLen * 0.9, 0, 1, beamLen * 0.9, 0, 13);
-            spotGlow.addColorStop(0, `rgba(255, 255, 255, 0.55)`);
-            spotGlow.addColorStop(0.35, `rgba(${cfg.lightColor}, 0.72)`);
-            spotGlow.addColorStop(1, `rgba(${cfg.lightColor}, 0)`);
-            ctx.fillStyle = spotGlow;
+            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.36)`;
+            ctx.lineWidth = 0.9;
             ctx.beginPath();
-            ctx.arc(beamLen * 0.9, 0, 13, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.moveTo(leftX, leftY);
+            ctx.lineTo(rightX, rightY);
+            ctx.stroke();
 
             ctx.restore();
 
             ctx.save();
             ctx.rotate(clockwiseRoll);
 
-            const bodyHalo = ctx.createRadialGradient(0, 0, 1, 0, 0, 16);
-            bodyHalo.addColorStop(0, `rgba(${cfg.lightColor}, 0.42)`);
+            const bodyHalo = ctx.createRadialGradient(0, 0, 1, 0, 0, 15);
+            bodyHalo.addColorStop(0, `rgba(${cfg.lightColor}, 0.45)`);
             bodyHalo.addColorStop(1, `rgba(${cfg.lightColor}, 0)`);
             ctx.fillStyle = bodyHalo;
             ctx.beginPath();
-            ctx.arc(0, 0, 16, 0, Math.PI * 2);
+            ctx.arc(0, 0, 15, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.strokeStyle = '#f8fafc';
@@ -2618,7 +2625,6 @@
             }
         }
 
-        // Smooth drag-to-pan inside zoomed map viewport alongside scrollbars
         (function setupMapPanning() {
             const viewport = document.getElementById('mViewport');
             const img = document.getElementById('mImg');
