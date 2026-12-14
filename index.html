@@ -213,18 +213,18 @@
 
         .profile-cards-grid {
             display: grid;
-            grid-template-columns: 440px minmax(0, 1fr);
+            grid-template-columns: 420px minmax(0, 1fr);
             gap: 36px;
-            align-items: start;
+            align-items: center;
         }
 
-        .red-circle-map-box {
+        .portfolio-video-box {
             position: relative;
-            width: 440px;
-            height: 440px;
-            border-radius: 50%;
+            width: 420px;
+            height: 460px;
+            border-radius: 44px;
             border: 3px solid var(--accent-sky);
-            background: radial-gradient(circle at 35% 30%, #103563, #05142a 75%);
+            background: radial-gradient(circle at 35% 30%, #103563, #05142a 78%);
             box-shadow: 0 0 40px rgba(56, 189, 248, 0.25), inset 0 0 35px rgba(2, 6, 23, 0.85);
             overflow: hidden;
             cursor: pointer;
@@ -235,49 +235,81 @@
             transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
-        .red-circle-map-box:hover {
-            transform: scale(1.015);
+        .portfolio-video-box:hover {
+            transform: scale(1.012);
             border-color: var(--accent-teal);
         }
 
-        .red-circle-map-box img {
+        .portfolio-video-box video {
+            display: none;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            background: #020617;
+        }
+
+        .portfolio-video-box.has-video video {
             display: block;
         }
 
-        .simple-map-placeholder {
+        .portfolio-video-placeholder {
             position: absolute;
             inset: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px;
-            gap: 6px;
+            padding: 28px;
+            gap: 10px;
             pointer-events: none;
         }
 
-        .red-circle-map-box.has-map .simple-map-placeholder {
+        .portfolio-video-box.has-video .portfolio-video-placeholder {
             display: none;
         }
 
-        .simple-map-change {
+        .video-upload-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-sky);
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+
+        .portfolio-video-placeholder strong {
+            font-size: 1.08rem;
+            color: var(--ink-primary);
+        }
+
+        .portfolio-video-placeholder span {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
+        .video-change-btn {
             position: absolute;
-            bottom: 18px;
-            background: rgba(2, 6, 23, 0.82);
+            top: 16px;
+            right: 16px;
+            z-index: 4;
+            background: rgba(2, 6, 23, 0.85);
             color: var(--ink-primary);
             border: 1px solid var(--line-light);
             font-size: 0.75rem;
             font-weight: 700;
-            padding: 5px 12px;
+            padding: 6px 12px;
             border-radius: 999px;
+            cursor: pointer;
             opacity: 0;
             transition: opacity 0.2s;
         }
 
-        .red-circle-map-box:hover .simple-map-change {
+        .portfolio-video-box.has-video:hover .video-change-btn {
             opacity: 1;
         }
 
@@ -286,7 +318,7 @@
             border: 1px solid var(--line-dark);
             border-radius: 24px;
             padding: 28px;
-            min-height: 440px;
+            min-height: 460px;
         }
 
         .comp-card-heading {
@@ -863,6 +895,9 @@
             .home-hero-wrap {
                 grid-template-columns: 1fr;
             }
+            .globe-spacer-col {
+                display: none;
+            }
         }
 
         @media (max-width: 920px) {
@@ -871,9 +906,10 @@
             .grid-2 {
                 grid-template-columns: 1fr;
             }
-            .red-circle-map-box {
-                width: 320px;
-                height: 320px;
+            .portfolio-video-box {
+                width: 100%;
+                max-width: 420px;
+                height: 380px;
                 margin: 0 auto;
             }
             .home-inner-grid {
@@ -904,9 +940,9 @@
             .intro-mini-id {
                 text-align: center;
             }
-            .red-circle-map-box {
-                width: 270px;
-                height: 270px;
+            .portfolio-video-box {
+                height: 320px;
+                border-radius: 30px;
             }
         }
     </style>
@@ -964,14 +1000,15 @@
 
     <section id="profile" class="second-page-section">
         <div class="profile-cards-grid">
-            <div class="red-circle-map-box has-map" id="simpleMapCard" onclick="document.getElementById('simpleMapInput').click()" title="Click to upload/change map image">
-                <input type="file" id="simpleMapInput" accept="image/*" style="display:none" onchange="handleSimpleMapUpload(event)">
-                <img id="simpleMapImg" src="Resize.png" alt="Resize Map / Profile Preview" onerror="this.style.display='none'; document.getElementById('simpleMapCard').classList.remove('has-map');">
-                <div class="simple-map-placeholder">
-                    <strong>Map / Image Card</strong>
-                    <span>Click here to upload an image</span>
+            <div class="portfolio-video-box" id="portfolioVideoCard" onclick="triggerVideoSelect(event)" title="Click to upload portfolio video">
+                <input type="file" id="portfolioVideoInput" accept="video/mp4,video/webm,video/quicktime,video/*" style="display:none" onchange="handlePortfolioVideoUpload(event)">
+                <video id="portfolioVideoPlayer" controls playsinline></video>
+                <div class="portfolio-video-placeholder">
+                    <div class="video-upload-icon">▶</div>
+                    <strong>Portfolio Video</strong>
+                    <span>Click here to upload a video (.mp4 / .mov / .webm)</span>
                 </div>
-                <span class="simple-map-change">Change Image</span>
+                <button type="button" class="video-change-btn" onclick="event.stopPropagation(); document.getElementById('portfolioVideoInput').click();">Change Video</button>
             </div>
 
             <article class="red-rect-competency-box">
@@ -1025,6 +1062,8 @@
                             <rect x="4" y="4" width="76" height="36" rx="3" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>
                             <circle cx="42" cy="22" r="10" stroke="#2dd4bf" stroke-width="1.3"/>
                             <circle cx="42" cy="22" r="3" fill="#38bdf8"/>
+                            <line x1="12" y1="22" x2="72" y2="22" stroke="#7dd3fc" stroke-width="0.9"/>
+                            <line x1="42" y1="6" x2="42" y2="38" stroke="#7dd3fc" stroke-width="0.9"/>
                         </svg>
                         <span class="project-coord-label">INFRA / GIS</span>
                     </div>
@@ -1045,7 +1084,9 @@
                         <div class="project-rail-top"><span class="project-code-tag">PRJ-14</span><span class="project-pulse-dot"></span></div>
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <polygon points="10,34 32,10 56,28 74,10" stroke="#38bdf8" stroke-width="1.6"/>
+                            <polygon points="10,34 32,10 56,28" fill="rgba(45, 212, 191, 0.14)"/>
                             <circle cx="32" cy="10" r="3" fill="#2dd4bf"/>
+                            <circle cx="56" cy="28" r="3" fill="#38bdf8"/>
                         </svg>
                         <span class="project-coord-label">MASTER PLAN</span>
                     </div>
@@ -1067,6 +1108,7 @@
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <circle cx="28" cy="22" r="12" stroke="#38bdf8" stroke-width="1.3"/>
                             <circle cx="54" cy="22" r="12" stroke="#2dd4bf" stroke-width="1.3"/>
+                            <line x1="28" y1="22" x2="54" y2="22" stroke="#bae6fd" stroke-width="1" stroke-dasharray="2 2"/>
                         </svg>
                         <span class="project-coord-label">AGRO-SUITABILITY</span>
                     </div>
@@ -1087,6 +1129,7 @@
                         <div class="project-rail-top"><span class="project-code-tag">PRJ-12</span><span class="project-pulse-dot"></span></div>
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <polygon points="42,5 74,22 42,39 10,22" stroke="#38bdf8" stroke-width="1.4"/>
+                            <polygon points="42,12 60,22 42,32 24,22" stroke="#2dd4bf" stroke-width="1"/>
                             <circle cx="42" cy="22" r="3.5" fill="#38bdf8"/>
                         </svg>
                         <span class="project-coord-label">MINERAL / KMZ</span>
@@ -1108,6 +1151,7 @@
                         <div class="project-rail-top"><span class="project-code-tag">PRJ-10</span><span class="project-pulse-dot"></span></div>
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <path d="M8 32 Q28 8 48 24 T76 11" stroke="#38bdf8" stroke-width="1.6"/>
+                            <path d="M8 36 Q28 16 48 28 T76 18" stroke="#2dd4bf" stroke-width="1.1"/>
                         </svg>
                         <span class="project-coord-label">27.06 KM² AOI</span>
                     </div>
@@ -1129,6 +1173,7 @@
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <rect x="10" y="9" width="28" height="26" rx="2" stroke="#38bdf8" stroke-width="1.3"/>
                             <rect x="44" y="13" width="28" height="22" rx="2" stroke="#2dd4bf" stroke-width="1.3"/>
+                            <line x1="38" y1="22" x2="44" y2="24" stroke="#bae6fd" stroke-width="1.2"/>
                         </svg>
                         <span class="project-coord-label">1850–1950 GIS</span>
                     </div>
@@ -1150,6 +1195,7 @@
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <line x1="42" y1="5" x2="42" y2="35" stroke="#38bdf8" stroke-width="1.8"/>
                             <circle cx="42" cy="35" r="4.5" stroke="#2dd4bf" stroke-width="1.5"/>
+                            <circle cx="42" cy="35" r="9" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="2 2"/>
                         </svg>
                         <span class="project-coord-label">HYDROGEOLOGY</span>
                     </div>
@@ -1170,7 +1216,8 @@
                         <div class="project-rail-top"><span class="project-code-tag">PRJ-02</span><span class="project-pulse-dot"></span></div>
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <ellipse cx="42" cy="22" rx="32" ry="15" stroke="#38bdf8" stroke-width="1.1"/>
-                            <ellipse cx="42" cy="22" rx="18" ry="8" stroke="#2dd4bf" stroke-width="1.1"/>
+                            <ellipse cx="42" cy="22" rx="20" ry="9" stroke="#2dd4bf" stroke-width="1.1"/>
+                            <ellipse cx="42" cy="22" rx="9" ry="4" stroke="#bae6fd" stroke-width="1.1"/>
                         </svg>
                         <span class="project-coord-label">1M / 5M CONTOUR</span>
                     </div>
@@ -1190,6 +1237,9 @@
                     <div class="project-graphic-rail">
                         <div class="project-rail-top"><span class="project-code-tag">PRJ-03</span><span class="project-pulse-dot"></span></div>
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
+                            <line x1="18" y1="14" x2="48" y2="10" stroke="#38bdf8" stroke-width="1.1"/>
+                            <line x1="48" y1="10" x2="66" y2="30" stroke="#2dd4bf" stroke-width="1.1"/>
+                            <line x1="18" y1="14" x2="66" y2="30" stroke="#7dd3fc" stroke-width="0.9"/>
                             <circle cx="18" cy="14" r="4" fill="#38bdf8"/>
                             <circle cx="48" cy="10" r="4" fill="#2dd4bf"/>
                             <circle cx="66" cy="30" r="4" fill="#38bdf8"/>
@@ -1236,6 +1286,7 @@
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <line x1="14" y1="13" x2="70" y2="13" stroke="#38bdf8" stroke-width="1.5"/>
                             <line x1="14" y1="22" x2="60" y2="22" stroke="#2dd4bf" stroke-width="1.5"/>
+                            <line x1="14" y1="31" x2="50" y2="31" stroke="#38bdf8" stroke-width="1.5"/>
                         </svg>
                         <span class="project-coord-label">PEER REVIEW</span>
                     </div>
@@ -1256,6 +1307,7 @@
                         <div class="project-rail-top"><span class="project-code-tag">PRJ-06</span><span class="project-pulse-dot"></span></div>
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <polyline points="10,32 26,19 42,26 58,11 74,18" stroke="#38bdf8" stroke-width="1.6"/>
+                            <circle cx="58" cy="11" r="3.5" fill="#2dd4bf"/>
                         </svg>
                         <span class="project-coord-label">6-YR CLIMATE</span>
                     </div>
@@ -1276,6 +1328,7 @@
                         <div class="project-rail-top"><span class="project-code-tag">PRJ-08</span><span class="project-pulse-dot"></span></div>
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <polygon points="42,7 58,22 42,37 26,22" stroke="#38bdf8" stroke-width="1.5"/>
+                            <circle cx="42" cy="22" r="3" fill="#2dd4bf"/>
                         </svg>
                         <span class="project-coord-label">GOLD PLACER</span>
                     </div>
@@ -1317,6 +1370,7 @@
                         <div class="project-rail-top"><span class="project-code-tag">PRJ-11</span><span class="project-pulse-dot"></span></div>
                         <svg class="project-grid-svg" viewBox="0 0 84 44" fill="none">
                             <path d="M10 30 L26 15 L42 25 L58 11 L74 23" stroke="#38bdf8" stroke-width="1.6"/>
+                            <line x1="10" y1="35" x2="74" y2="35" stroke="#2dd4bf" stroke-width="1"/>
                         </svg>
                         <span class="project-coord-label">GEE HYDROLOGY</span>
                     </div>
@@ -1453,20 +1507,24 @@
             document.getElementById('profileFallback').style.display = 'flex';
         }
 
-        function handleSimpleMapUpload(event) {
+        function triggerVideoSelect(event) {
+            const cardEl = document.getElementById('portfolioVideoCard');
+            if (cardEl && !cardEl.classList.contains('has-video')) {
+                document.getElementById('portfolioVideoInput').click();
+            }
+        }
+
+        function handlePortfolioVideoUpload(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const imgEl = document.getElementById('simpleMapImg');
-                const cardEl = document.getElementById('simpleMapCard');
-                if (imgEl && cardEl) {
-                    imgEl.src = e.target.result;
-                    imgEl.style.display = 'block';
-                    cardEl.classList.add('has-map');
-                }
-            };
-            reader.readAsDataURL(file);
+            const videoEl = document.getElementById('portfolioVideoPlayer');
+            const cardEl = document.getElementById('portfolioVideoCard');
+            if (videoEl && cardEl) {
+                const videoUrl = URL.createObjectURL(file);
+                videoEl.src = videoUrl;
+                cardEl.classList.add('has-video');
+                videoEl.play().catch(() => {});
+            }
         }
 
         const canvas = document.getElementById('geoCanvas');
@@ -1475,9 +1533,42 @@
 
         const texCanvas = document.createElement('canvas');
         const texCtx = texCanvas.getContext('2d');
-        texCanvas.width = 1024;
-        texCanvas.height = 512;
+        const TEX_W = 1024;
+        const TEX_H = 512;
+        texCanvas.width = TEX_W;
+        texCanvas.height = TEX_H;
         let loadedEarthImage = null;
+
+        function buildFallbackSatelliteTexture() {
+            const g = texCtx.createLinearGradient(0, 0, 0, TEX_H);
+            g.addColorStop(0.0, '#1e3a5f');
+            g.addColorStop(0.15, '#1d5b88');
+            g.addColorStop(0.5, '#2474a8');
+            g.addColorStop(0.85, '#184b73');
+            g.addColorStop(1.0, '#0f2d4a');
+            texCtx.fillStyle = g;
+            texCtx.fillRect(0, 0, TEX_W, TEX_H);
+        }
+
+        buildFallbackSatelliteTexture();
+
+        function applyLoadedEarthTexture(imgEl) {
+            loadedEarthImage = imgEl;
+            try {
+                texCtx.clearRect(0, 0, TEX_W, TEX_H);
+                texCtx.drawImage(imgEl, 0, 0, TEX_W, TEX_H);
+            } catch (_) {}
+        }
+
+        function tryLoadEarthCandidates(candidates, idx) {
+            if (idx >= candidates.length) return;
+            const probe = new Image();
+            probe.onload = () => applyLoadedEarthTexture(probe);
+            probe.onerror = () => tryLoadEarthCandidates(candidates, idx + 1);
+            probe.src = candidates[idx];
+        }
+
+        tryLoadEarthCandidates(['Earth.jpg', 'earth.jpg', 'Earth.jpeg', 'earth.jpeg', 'earth.png'], 0);
 
         let scrollProgress = 0;
         function updateScrollProgress() {
@@ -1494,30 +1585,114 @@
         window.addEventListener('resize', resize);
         resize();
 
-        const stars = Array.from({ length: 180 }, (_, i) => ({
-            x: Math.random(),
-            y: Math.random(),
-            vx: (Math.random() - 0.5) * 0.008,
-            vy: (Math.random() - 0.5) * 0.006,
-            depth: Math.random() * 0.7 + 0.3,
-            r: i % 10 === 0 ? 1.8 : Math.random() * 1.1 + 0.4,
-            phase: Math.random() * Math.PI * 2,
-            speed: Math.random() * 0.9 + 0.4
-        }));
+        const stars = Array.from({ length: 210 }, (_, i) => {
+            const isBright = i % 10 === 0;
+            const toneRoll = Math.random();
+            const rgb = toneRoll < 0.64
+                ? '248, 250, 252'
+                : (toneRoll < 0.85 ? '219, 234, 254' : '254, 243, 199');
+            const depth = isBright ? (Math.random() * 0.45 + 0.85) : (Math.random() * 0.65 + 0.3);
+            return {
+                x: Math.random(),
+                y: Math.random(),
+                vx: (Math.random() - 0.5) * 0.0085 * depth,
+                vy: (Math.random() - 0.5) * 0.0065 * depth,
+                driftAngle: Math.random() * Math.PI * 2,
+                driftFreq: Math.random() * 0.25 + 0.1,
+                depth,
+                r: isBright ? (Math.random() * 1.15 + 1.15) : (Math.random() * 1.05 + 0.35),
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.95 + 0.35,
+                baseAlpha: isBright ? (Math.random() * 0.24 + 0.72) : (Math.random() * 0.45 + 0.25),
+                rgb,
+                sparkle: isBright
+            };
+        });
 
-        function drawStars(t) {
-            stars.forEach(s => {
-                let nx = (s.x + t * s.vx) % 1;
-                let ny = (s.y + t * s.vy - scrollProgress * 0.15 * s.depth) % 1;
-                if (nx < 0) nx += 1;
-                if (ny < 0) ny += 1;
-                const alpha = 0.35 + 0.45 * Math.sin(t * s.speed + s.phase);
-                ctx.fillStyle = `rgba(226, 240, 255, ${Math.max(0.15, Math.min(1, alpha))})`;
+        function drawNaturalStar(s, t) {
+            let nx = (s.x + t * s.vx + Math.sin(t * s.driftFreq + s.driftAngle) * 0.018) % 1;
+            let ny = (s.y + t * s.vy + Math.cos(t * s.driftFreq + s.driftAngle) * 0.014 - scrollProgress * 0.18 * s.depth) % 1;
+            if (nx < 0) nx += 1;
+            if (ny < 0) ny += 1;
+
+            const wave = Math.sin(t * s.speed + s.phase);
+            const alpha = Math.max(0.14, Math.min(1, s.baseAlpha + wave * 0.22));
+            const px = nx * width;
+            const py = ny * height;
+
+            ctx.save();
+            if (s.r >= 1.0) {
+                const haloR = s.r * (s.sparkle ? 5.6 : 3.4);
+                const grad = ctx.createRadialGradient(px, py, 0, px, py, haloR);
+                grad.addColorStop(0, `rgba(${s.rgb}, ${alpha * 0.45})`);
+                grad.addColorStop(1, `rgba(${s.rgb}, 0)`);
+                ctx.fillStyle = grad;
                 ctx.beginPath();
-                ctx.arc(nx * width, ny * height, s.r, 0, Math.PI * 2);
+                ctx.arc(px, py, haloR, 0, Math.PI * 2);
                 ctx.fill();
-            });
+            }
+
+            ctx.fillStyle = `rgba(${s.rgb}, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(px, py, s.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (s.sparkle) {
+                const rayLen = s.r * (4.3 + wave * 1.15);
+                ctx.strokeStyle = `rgba(${s.rgb}, ${alpha * 0.58})`;
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(px - rayLen, py);
+                ctx.lineTo(px + rayLen, py);
+                ctx.moveTo(px, py - rayLen);
+                ctx.lineTo(px, py + rayLen);
+                ctx.stroke();
+            }
+            ctx.restore();
         }
+
+        const celestialStars = [
+            { lat: 52, lon: -65, r: 1.5, rgb: '248, 250, 252', sparkle: true },
+            { lat: 41, lon: -42, r: 1.1, rgb: '219, 234, 254', sparkle: false },
+            { lat: 28, lon: -24, r: 1.6, rgb: '254, 243, 199', sparkle: true },
+            { lat: 14, lon: -52, r: 1.0, rgb: '248, 250, 252', sparkle: false },
+            { lat: -8, lon: -32, r: 1.3, rgb: '219, 234, 254', sparkle: false },
+            { lat: -26, lon: -18, r: 1.1, rgb: '254, 243, 199', sparkle: false },
+            { lat: 36, lon: 18, r: 1.4, rgb: '248, 250, 252', sparkle: true },
+            { lat: 19, lon: 38, r: 1.5, rgb: '254, 243, 199', sparkle: true },
+            { lat: -12, lon: 28, r: 1.0, rgb: '248, 250, 252', sparkle: false },
+            { lat: 48, lon: 55, r: 1.3, rgb: '219, 234, 254', sparkle: false },
+            { lat: 22, lon: 74, r: 1.2, rgb: '248, 250, 252', sparkle: false },
+            { lat: -22, lon: 68, r: 1.4, rgb: '254, 243, 199', sparkle: true }
+        ];
+
+        const celestialConstellations = [
+            [[52, -65], [41, -42], [28, -24], [19, 38], [36, 18]],
+            [[14, -52], [-8, -32], [-26, -18], [-12, 28], [-22, 68]],
+            [[36, 18], [48, 55], [22, 74], [19, 38]]
+        ];
+
+        const orbitRings = [
+            { rxFactor: 1.16, ryFactor: 0.94, tilt: -0.22, speed: 0.44, offset: 0.4, color: 'rgba(56, 189, 248, 0.36)' },
+            { rxFactor: 1.25, ryFactor: 0.66, tilt: 0.36, speed: -0.36, offset: 1.9, color: 'rgba(45, 212, 191, 0.34)' },
+            { rxFactor: 1.34, ryFactor: 1.04, tilt: 0.56, speed: 0.29, offset: 3.5, color: 'rgba(251, 191, 36, 0.30)' },
+            { rxFactor: 1.43, ryFactor: 0.50, tilt: -0.42, speed: -0.24, offset: 5.1, color: 'rgba(56, 189, 248, 0.30)' }
+        ];
+
+        const outerCelestialTracks = [
+            { rFactor: 1.22, color: 'rgba(56, 189, 248, 0.24)', dash: [] },
+            { rFactor: 1.31, color: 'rgba(45, 212, 191, 0.25)', dash: [5, 5] },
+            { rFactor: 1.40, color: 'rgba(251, 191, 36, 0.23)', dash: [3, 6] }
+        ];
+
+        const surveyorSite = { lat: 0.46, lon: -0.22, driftLon: 0.48, driftLat: 0.05 };
+        const gnssTripodSite = { lat: 0.24, lon: -0.42, driftLon: 0.48, driftLat: -0.04 };
+
+        const uavConfigs = [
+            { rxFactor: 1.14, ryFactor: 0.84, tilt: -0.30, speed: 0.68, rollSpeed: 2.1, offset: 0.8, scale: 0.96, beamAngle: 2.35, lightColor: '45, 212, 191' },
+            { rxFactor: 1.21, ryFactor: 0.66, tilt: 0.38, speed: -0.58, rollSpeed: 2.4, offset: 2.9, scale: 0.92, beamAngle: 2.15, lightColor: '56, 189, 248' },
+            { rxFactor: 1.08, ryFactor: 0.92, tilt: 0.16, speed: 0.52, rollSpeed: 1.85, offset: 4.7, scale: 0.88, beamAngle: 2.55, lightColor: '251, 191, 36' }
+        ];
 
         function deg2rad(d) { return (d * Math.PI) / 180; }
 
@@ -1528,29 +1703,21 @@
             return { x: cx + x * radius, y: cy - y * radius, z: z };
         }
 
-        function drawGlobe(cx, cy, radius, rotY, t) {
-            const atmo = ctx.createRadialGradient(cx, cy, radius * 0.85, cx, cy, radius * 1.25);
-            atmo.addColorStop(0, 'rgba(56, 189, 248, 0.32)');
-            atmo.addColorStop(1, 'rgba(2, 6, 23, 0)');
-            ctx.fillStyle = atmo;
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius * 1.25, 0, Math.PI * 2);
-            ctx.fill();
+        function getRingPoint(cx, cy, radius, ring, angle) {
+            const rx = radius * ring.rxFactor;
+            const ry = radius * ring.ryFactor;
+            const lx = Math.cos(angle) * rx;
+            const ly = Math.sin(angle) * ry;
+            const cosT = Math.cos(ring.tilt);
+            const sinT = Math.sin(ring.tilt);
+            return { x: cx + lx * cosT - ly * sinT, y: cy + lx * sinT + ly * cosT, depth: Math.sin(angle) };
+        }
 
+        function drawGlobeGrid(cx, cy, radius, rotY) {
             ctx.save();
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-            ctx.clip();
-
-            const grad = ctx.createRadialGradient(cx - radius * 0.3, cy - radius * 0.3, radius * 0.1, cx, cy, radius);
-            grad.addColorStop(0, '#0e3766');
-            grad.addColorStop(0.6, '#071b36');
-            grad.addColorStop(1, '#030b18');
-            ctx.fillStyle = grad;
-            ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-
             ctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
-            ctx.lineWidth = 0.9;
+            ctx.lineWidth = 0.85;
+
             for (let latD = -60; latD <= 60; latD += 30) {
                 const lat = deg2rad(latD);
                 ctx.beginPath();
@@ -1560,7 +1727,9 @@
                     if (pt.z >= 0) {
                         if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
                         else ctx.lineTo(pt.x, pt.y);
-                    } else started = false;
+                    } else {
+                        started = false;
+                    }
                 }
                 ctx.stroke();
             }
@@ -1574,60 +1743,379 @@
                     if (pt.z >= 0) {
                         if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
                         else ctx.lineTo(pt.x, pt.y);
-                    } else started = false;
+                    } else {
+                        started = false;
+                    }
                 }
                 ctx.stroke();
             }
+
             ctx.restore();
-
-            for (let i = 0; i < 3; i++) {
-                const angle = t * (0.42 - i * 0.08) + i * 2.1;
-                const rx = radius * (1.18 + i * 0.09);
-                const ry = radius * (0.65 + i * 0.14);
-                const tilt = (i - 1) * 0.35;
-                const lx = Math.cos(angle) * rx;
-                const ly = Math.sin(angle) * ry;
-                const sx = cx + lx * Math.cos(tilt) - ly * Math.sin(tilt);
-                const sy = cy + lx * Math.sin(tilt) + ly * Math.cos(tilt);
-
-                ctx.save();
-                ctx.translate(cx, cy);
-                ctx.rotate(tilt);
-                ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-
-                ctx.fillStyle = '#38bdf8';
-                ctx.beginPath();
-                ctx.arc(sx, sy, 4, 0, Math.PI * 2);
-                ctx.fill();
-            }
         }
 
-        function animate(timeMs) {
+        function drawCleanSatelliteGlobeSurface(cx, cy, radius, rotY, t) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.clip();
+
+            const baseGrad = ctx.createRadialGradient(cx - radius * 0.25, cy - radius * 0.25, radius * 0.1, cx, cy, radius);
+            baseGrad.addColorStop(0, '#0c2d52');
+            baseGrad.addColorStop(0.55, '#071b36');
+            baseGrad.addColorStop(1, '#040e1f');
+            ctx.fillStyle = baseGrad;
+            ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+            if (loadedEarthImage && loadedEarthImage.naturalWidth) {
+                ctx.save();
+                ctx.globalAlpha = 0.26;
+                const sw = loadedEarthImage.naturalWidth;
+                const sh = loadedEarthImage.naturalHeight;
+                let uShift = ((-rotY / (Math.PI * 2)) % 1 + 1) % 1;
+                const shiftPx = Math.floor(uShift * sw);
+                const part1W = sw - shiftPx;
+                const part1Ratio = part1W / sw;
+                ctx.drawImage(loadedEarthImage, shiftPx, 0, part1W, sh, cx - radius, cy - radius, radius * 2 * part1Ratio, radius * 2);
+                if (shiftPx > 0) {
+                    ctx.drawImage(loadedEarthImage, 0, 0, shiftPx, sh, cx - radius + radius * 2 * part1Ratio, cy - radius, radius * 2 * (shiftPx / sw), radius * 2);
+                }
+                ctx.restore();
+            }
+
+            drawGlobeGrid(cx, cy, radius, rotY);
+
+            celestialConstellations.forEach((chain, cIdx) => {
+                ctx.save();
+                ctx.strokeStyle = cIdx === 0
+                    ? 'rgba(56, 189, 248, 0.36)'
+                    : (cIdx === 1 ? 'rgba(45, 212, 191, 0.34)' : 'rgba(251, 191, 36, 0.30)');
+                ctx.lineWidth = 0.95;
+                ctx.beginPath();
+                let active = false;
+                chain.forEach(([latD, lonD]) => {
+                    const pt = projectSpherePoint(cx, cy, radius, deg2rad(latD), deg2rad(lonD), rotY);
+                    if (pt.z > 0.08) {
+                        if (!active) { ctx.moveTo(pt.x, pt.y); active = true; }
+                        else ctx.lineTo(pt.x, pt.y);
+                    } else {
+                        active = false;
+                    }
+                });
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            celestialStars.forEach((st, sIdx) => {
+                const pt = projectSpherePoint(cx, cy, radius, deg2rad(st.lat), deg2rad(st.lon), rotY);
+                if (pt.z > 0.06) {
+                    const twinkle = 0.72 + 0.28 * Math.sin(t * 1.4 + sIdx);
+                    ctx.save();
+                    ctx.globalAlpha = Math.min(1, (pt.z - 0.06) * 2) * twinkle;
+                    if (st.sparkle) {
+                        const halo = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, st.r * 4.5);
+                        halo.addColorStop(0, `rgba(${st.rgb}, 0.45)`);
+                        halo.addColorStop(1, `rgba(${st.rgb}, 0)`);
+                        ctx.fillStyle = halo;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, st.r * 4.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = `rgba(${st.rgb}, 0.95)`;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, st.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            });
+
+            const sphereShade = ctx.createRadialGradient(cx - radius * 0.30, cy - radius * 0.30, radius * 0.42, cx, cy, radius);
+            sphereShade.addColorStop(0, 'rgba(255, 255, 255, 0.06)');
+            sphereShade.addColorStop(0.75, 'rgba(2, 6, 23, 0.12)');
+            sphereShade.addColorStop(0.92, 'rgba(125, 211, 252, 0.22)');
+            sphereShade.addColorStop(1, 'rgba(2, 6, 23, 0.94)');
+            ctx.fillStyle = sphereShade;
+            ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+            ctx.restore();
+        }
+
+        function drawBlueSolarSatellite(pt, tilt) {
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(tilt + 0.55);
+            ctx.scale(1.32, 1.32);
+
+            const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, 17);
+            glow.addColorStop(0, 'rgba(59, 130, 246, 0.36)');
+            glow.addColorStop(1, 'rgba(59, 130, 246, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(0, 0, 17, 0, Math.PI * 2);
+            ctx.fill();
+
+            const wingGrad = ctx.createLinearGradient(-15.5, -4.8, 15.5, 4.8);
+            wingGrad.addColorStop(0, '#1e40af');
+            wingGrad.addColorStop(0.5, '#3b82f6');
+            wingGrad.addColorStop(1, '#1d4ed8');
+
+            [-15.5, 5.5].forEach(wx => {
+                ctx.fillStyle = wingGrad;
+                ctx.fillRect(wx, -4.8, 10, 9.6);
+                ctx.strokeStyle = '#bfdbfe';
+                ctx.lineWidth = 0.95;
+                ctx.strokeRect(wx, -4.8, 10, 9.6);
+            });
+
+            ctx.fillStyle = '#f1f5f9';
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 0.95;
+            ctx.fillRect(-4.2, -5.4, 8.4, 10.8);
+            ctx.strokeRect(-4.2, -5.4, 8.4, 10.8);
+
+            ctx.restore();
+        }
+
+        function drawYellowSurveyor(x, y, t) {
+            ctx.save();
+            ctx.translate(x, y);
+            for (let i = 0; i < 2; i++) {
+                const p = (t * 0.85 + i * 0.5) % 1;
+                ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - p) * 0.65})`;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.arc(0, 0, 6 + p * 16, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            ctx.strokeStyle = '#facc15';
+            ctx.fillStyle = '#facc15';
+            ctx.lineWidth = 1.7;
+            ctx.beginPath();
+            ctx.arc(0, -10, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(0, -7.5); ctx.lineTo(0, -1.5);
+            ctx.moveTo(-4, -5.5); ctx.lineTo(4, -5.5);
+            ctx.moveTo(0, -1.5); ctx.lineTo(-3.2, 4.5);
+            ctx.moveTo(0, -1.5); ctx.lineTo(3.2, 4.5);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawGnssTripod(x, y, t) {
+            ctx.save();
+            ctx.translate(x, y);
+            const pulse = (t * 0.85 + 0.35) % 1;
+            ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - pulse) * 0.45})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(0, -2, 5 + pulse * 13, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.strokeStyle = '#facc15';
+            ctx.fillStyle = '#facc15';
+            ctx.lineWidth = 1.5;
+            ctx.fillRect(-2.5, -11, 5, 3);
+            ctx.beginPath();
+            ctx.moveTo(0, -8); ctx.lineTo(0, -2);
+            ctx.moveTo(0, -3); ctx.lineTo(-4.5, 4);
+            ctx.moveTo(0, -3); ctx.lineTo(4.5, 4);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawQuadcopterUav(pt, cfg, t, uavAngle) {
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.scale(cfg.scale, cfg.scale);
+
+            const clockwiseRoll = t * cfg.rollSpeed + cfg.offset;
+            const aimAngle = uavAngle + cfg.beamAngle + Math.sin(t * 1.8 + cfg.offset) * 0.22;
+            const beamLen = 58 + Math.sin(t * 3.0 + cfg.offset) * 5;
+            const halfWidth = 24;
+
+            ctx.save();
+            ctx.rotate(aimAngle);
+
+            const tipX = 0;
+            const tipY = 0;
+            const leftX = beamLen;
+            const leftY = -halfWidth;
+            const rightX = beamLen;
+            const rightY = halfWidth;
+
+            const triGrad = ctx.createLinearGradient(tipX, tipY, beamLen, 0);
+            triGrad.addColorStop(0.0, `rgba(${cfg.lightColor}, 0.72)`);
+            triGrad.addColorStop(0.55, `rgba(${cfg.lightColor}, 0.34)`);
+            triGrad.addColorStop(1.0, `rgba(${cfg.lightColor}, 0.10)`);
+
+            ctx.fillStyle = triGrad;
+            ctx.beginPath();
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(leftX, leftY);
+            ctx.lineTo(rightX, rightY);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.78)`;
+            ctx.lineWidth = 1.15;
+            ctx.beginPath();
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(leftX, leftY);
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(rightX, rightY);
+            ctx.stroke();
+
+            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.36)`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(leftX, leftY);
+            ctx.lineTo(rightX, rightY);
+            ctx.stroke();
+
+            ctx.restore();
+
+            ctx.save();
+            ctx.rotate(clockwiseRoll);
+
+            const bodyHalo = ctx.createRadialGradient(0, 0, 1, 0, 0, 15);
+            bodyHalo.addColorStop(0, `rgba(${cfg.lightColor}, 0.45)`);
+            bodyHalo.addColorStop(1, `rgba(${cfg.lightColor}, 0)`);
+            ctx.fillStyle = bodyHalo;
+            ctx.beginPath();
+            ctx.arc(0, 0, 15, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#f8fafc';
+            ctx.lineWidth = 1.7;
+            ctx.beginPath();
+            ctx.moveTo(-9, -6); ctx.lineTo(9, 6);
+            ctx.moveTo(9, -6); ctx.lineTo(-9, 6);
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.98)`;
+            ctx.lineWidth = 1.3;
+            ctx.fillRect(-4, -3, 8, 6);
+            ctx.strokeRect(-4, -3, 8, 6);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.beginPath();
+            ctx.arc(-2, -1.5, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+            ctx.restore();
+        }
+
+        function drawSphericalRasterGlobe(cx, cy, radius, rotY, t) {
+            const outerAtmo = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.26);
+            outerAtmo.addColorStop(0, 'rgba(125, 211, 252, 0.42)');
+            outerAtmo.addColorStop(0.45, 'rgba(56, 189, 248, 0.18)');
+            outerAtmo.addColorStop(1, 'rgba(2, 6, 23, 0)');
+            ctx.fillStyle = outerAtmo;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius * 1.26, 0, Math.PI * 2);
+            ctx.fill();
+
+            outerCelestialTracks.forEach(trk => {
+                ctx.save();
+                ctx.strokeStyle = trk.color;
+                ctx.lineWidth = 1.1;
+                if (trk.dash.length) ctx.setLineDash(trk.dash);
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius * trk.rFactor, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            const satTargets = [];
+            orbitRings.forEach((ring) => {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(ring.tilt);
+                ctx.strokeStyle = ring.color;
+                ctx.lineWidth = 1.25;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, radius * ring.rxFactor, radius * ring.ryFactor, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+                const angle = t * ring.speed + ring.offset;
+                satTargets.push({ pt: getRingPoint(cx, cy, radius, ring, angle), tilt: ring.tilt });
+            });
+
+            drawCleanSatelliteGlobeSurface(cx, cy, radius, rotY, t);
+
+            const survLat = surveyorSite.lat + Math.sin(t * 0.6) * surveyorSite.driftLat;
+            const survLon = surveyorSite.lon + Math.cos(t * 0.5) * surveyorSite.driftLon;
+            const survPt = projectSpherePoint(cx, cy, radius, survLat, survLon, rotY);
+
+            const gnssLat = gnssTripodSite.lat + Math.sin(t * 0.6 + 0.4) * gnssTripodSite.driftLat;
+            const gnssLon = gnssTripodSite.lon + Math.cos(t * 0.5 + 0.4) * gnssTripodSite.driftLon;
+            const gnssPt = projectSpherePoint(cx, cy, radius, gnssLat, gnssLon, rotY);
+
+            const beamColors = [
+                'rgba(251, 191, 36, 0.52)',
+                'rgba(45, 212, 191, 0.48)',
+                'rgba(56, 189, 248, 0.48)',
+                'rgba(251, 191, 36, 0.42)'
+            ];
+
+            satTargets.forEach((s, idx) => {
+                const origin = idx % 2 === 0 ? survPt : gnssPt;
+                if (origin.z > 0.05) {
+                    ctx.save();
+                    ctx.strokeStyle = beamColors[idx % beamColors.length];
+                    ctx.setLineDash([4, 5]);
+                    ctx.lineDashOffset = -t * 28;
+                    ctx.lineWidth = 1.25;
+                    ctx.beginPath();
+                    ctx.moveTo(origin.x, origin.y);
+                    ctx.lineTo(s.pt.x, s.pt.y);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            });
+
+            if (gnssPt.z > 0.05) drawGnssTripod(gnssPt.x, gnssPt.y, t);
+            if (survPt.z > 0.05) drawYellowSurveyor(survPt.x, survPt.y, t);
+            satTargets.forEach(s => drawBlueSolarSatellite(s.pt, s.tilt));
+
+            uavConfigs.forEach(cfg => {
+                const uavAngle = t * cfg.speed + cfg.offset;
+                const rx = radius * cfg.rxFactor;
+                const ry = radius * cfg.ryFactor;
+                const lx = Math.cos(uavAngle) * rx;
+                const ly = Math.sin(uavAngle) * ry;
+                const ux = cx + lx * Math.cos(cfg.tilt) - ly * Math.sin(cfg.tilt);
+                const uy = cy + lx * Math.sin(cfg.tilt) + ly * Math.cos(cfg.tilt);
+                drawQuadcopterUav({ x: ux, y: uy }, cfg, t, uavAngle);
+            });
+        }
+
+        function animateGeospatialScene(timeMs) {
             const t = (timeMs || 0) * 0.001;
             ctx.clearRect(0, 0, width, height);
 
-            const bg = ctx.createRadialGradient(width * 0.82, height * 0.4, 20, width * 0.5, height * 0.5, Math.max(width, height));
-            bg.addColorStop(0, '#07172e');
-            bg.addColorStop(1, '#020617');
-            ctx.fillStyle = bg;
+            const bgGrad = ctx.createRadialGradient(width * 0.84, height * 0.45, 30, width * 0.62, height * 0.5, Math.max(width, height));
+            bgGrad.addColorStop(0, '#07172e');
+            bgGrad.addColorStop(0.6, '#030a18');
+            bgGrad.addColorStop(1, '#020617');
+            ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, width, height);
 
-            drawStars(t);
+            stars.forEach(s => drawNaturalStar(s, t));
 
-            const isDesktop = width >= 1180;
-            const cx = isDesktop ? width * 0.84 : width * 0.5;
-            const cy = isDesktop ? height * 0.42 : height * 0.45;
-            const radius = isDesktop ? Math.min(width * 0.16, height * 0.3) : Math.min(width, height) * 0.24;
-            drawGlobe(cx, cy, radius, t * 0.3, t);
+            const isDesktopWide = width >= 1180;
+            const isMobile = width < 860;
+            const cx = isMobile ? width * 0.5 : (isDesktopWide ? width * 0.845 : width * 0.78);
+            const cy = isMobile ? height * 0.46 : height * 0.44;
+            const radius = isMobile
+                ? Math.min(width, height) * 0.30
+                : Math.min(width * 0.178, height * 0.34);
+            const rotY = t * 0.32;
 
-            requestAnimationFrame(animate);
+            drawSphericalRasterGlobe(cx, cy, radius, rotY, t);
+            requestAnimationFrame(animateGeospatialScene);
         }
-        requestAnimationFrame(animate);
+        requestAnimationFrame(animateGeospatialScene);
 
         const projectData = {
             p15: {
