@@ -548,24 +548,135 @@
             margin-bottom: 16px;
         }
 
-        .timeline-item {
-            padding-left: 14px;
+        /* Interactive Core Expertise Items */
+        .expertise-click-item {
+            padding: 12px 14px 12px 18px;
             border-left: 2px solid var(--accent-teal);
-            margin-bottom: 16px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 14px;
+            cursor: pointer;
+            background: rgba(4, 18, 38, 0.45);
+            border-top: 1px solid transparent;
+            border-right: 1px solid transparent;
+            border-bottom: 1px solid transparent;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
         }
 
-        .timeline-item:last-child {
+        .expertise-click-item:last-child {
             margin-bottom: 0;
         }
 
-        .timeline-item h4 {
-            font-size: 0.98rem;
+        .expertise-click-item:hover {
+            transform: translateX(4px);
+            background: rgba(14, 41, 78, 0.65);
+            border-color: rgba(56, 189, 248, 0.35);
+            border-left-color: var(--accent-sky);
+        }
+
+        .expertise-item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
             margin-bottom: 4px;
         }
 
-        .timeline-item p {
+        .expertise-click-item h4 {
+            font-size: 0.98rem;
+            color: var(--ink-primary);
+        }
+
+        .expertise-photo-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-sky);
+            background: rgba(2, 132, 199, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .expertise-photo-badge.custom-uploaded {
+            color: var(--accent-teal);
+            background: rgba(45, 212, 191, 0.14);
+            border-color: rgba(45, 212, 191, 0.4);
+        }
+
+        .expertise-click-item p {
             font-size: 0.86rem;
             color: var(--ink-muted);
+        }
+
+        /* Expertise Photo Modal Styling */
+        .exp-modal-stage {
+            background: #020914;
+            border: 1px solid var(--line-dark);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 290px;
+        }
+
+        .exp-modal-stage img {
+            max-width: 100%;
+            max-height: 430px;
+            border-radius: 10px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .exp-upload-bar {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #05142a;
+            border: 1px solid var(--line-light);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .exp-upload-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .exp-btn-primary {
+            background: var(--accent-blue);
+            color: #fff;
+            border: 1px solid var(--accent-sky);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .exp-btn-primary:hover {
+            background: #0369a1;
+        }
+
+        .exp-btn-secondary {
+            background: #0d2749;
+            color: var(--ink-secondary);
+            border: 1px solid var(--line-dark);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .exp-btn-secondary:hover {
+            border-color: var(--accent-teal);
+            color: var(--ink-primary);
         }
 
         .contact-banner {
@@ -1388,36 +1499,61 @@
     <section id="expertise">
         <div class="section-header">
             <h2 class="section-title">Core Expertise & Technical Competencies</h2>
+            <p class="section-subtitle">Click any competency below to view its field/work visual or upload your performance picture.</p>
         </div>
         <div class="grid-2">
             <div class="card" id="hardware">
                 <h3>Hardware, UAV & LiDAR Systems</h3>
-                <div class="timeline-item">
-                    <h4>High-Precision UAV / Drone Surveys</h4>
+
+                <div class="expertise-click-item" data-exp-key="uav" onclick="openExpertiseModal('uav')">
+                    <div class="expertise-item-top">
+                        <h4>High-Precision UAV / Drone Surveys</h4>
+                        <span class="expertise-photo-badge" id="badge-uav">View / Upload Photo</span>
+                    </div>
                     <p>Execution of professional aerial photogrammetry, multispectral drone mapping, GCP establishment, and orthomosaic generation for infrastructure and topography.</p>
                 </div>
-                <div class="timeline-item">
-                    <h4>LiDAR & Point-Cloud Processing</h4>
+
+                <div class="expertise-click-item" data-exp-key="lidar" onclick="openExpertiseModal('lidar')">
+                    <div class="expertise-item-top">
+                        <h4>LiDAR & Point-Cloud Processing</h4>
+                        <span class="expertise-photo-badge" id="badge-lidar">View / Upload Photo</span>
+                    </div>
                     <p>Processing 3D point clouds, bare-earth extraction, digital surface/terrain models (DSM/DTM), and high-accuracy contour generation.</p>
                 </div>
-                <div class="timeline-item">
-                    <h4>Geophysical & Geotechnical Instruments</h4>
+
+                <div class="expertise-click-item" data-exp-key="geophys" onclick="openExpertiseModal('geophys')">
+                    <div class="expertise-item-top">
+                        <h4>Geophysical & Geotechnical Instruments</h4>
+                        <span class="expertise-photo-badge" id="badge-geophys">View / Upload Photo</span>
+                    </div>
                     <p>Electrical Resistivity Tomography (ERT/ERS), seismic refraction equipment, SPT/CPT geotechnical integration, and Field Density Test (FDT) quality control apparatus.</p>
                 </div>
             </div>
 
             <div class="card" id="skills">
                 <h3>Advanced Skills & Software Stack</h3>
-                <div class="timeline-item">
-                    <h4>Geospatial Software Proficiency</h4>
+
+                <div class="expertise-click-item" data-exp-key="software" onclick="openExpertiseModal('software')">
+                    <div class="expertise-item-top">
+                        <h4>Geospatial Software Proficiency</h4>
+                        <span class="expertise-photo-badge" id="badge-software">View / Upload Photo</span>
+                    </div>
                     <p>ArcGIS Pro, ArcGIS Desktop, QGIS, Google Earth Engine (GEE), ENVI, ERDAS Imagine, Global Mapper, EnMAP-Box, SNAP, AutoCAD, and Gephi.</p>
                 </div>
-                <div class="timeline-item">
-                    <h4>Remote Sensing & Spectral Analysis</h4>
+
+                <div class="expertise-click-item" data-exp-key="spectral" onclick="openExpertiseModal('spectral')">
+                    <div class="expertise-item-top">
+                        <h4>Remote Sensing & Spectral Analysis</h4>
+                        <span class="expertise-photo-badge" id="badge-spectral">View / Upload Photo</span>
+                    </div>
                     <p>Multispectral & Hyperspectral processing, Landsat 8/9, Sentinel-2, ASTER, MOD10A1, CHIRPS, SRTM, Principal Component Analysis (PCA), Crosta technique, and band ratios.</p>
                 </div>
-                <div class="timeline-item">
-                    <h4>Geological & Environmental Engineering</h4>
+
+                <div class="expertise-click-item" data-exp-key="geoenv" onclick="openExpertiseModal('geoenv')">
+                    <div class="expertise-item-top">
+                        <h4>Geological & Environmental Engineering</h4>
+                        <span class="expertise-photo-badge" id="badge-geoenv">View / Upload Photo</span>
+                    </div>
                     <p>Mineral exploration, hydrothermal alteration mapping, landslide hazard assessment, IEE reporting, cadastral governance, and COGO parcel mapping.</p>
                 </div>
             </div>
@@ -1442,6 +1578,38 @@
         <p>© 2026 Rashid Menhas | Geologist & GIS/Remote Sensing Specialist • Live View-Only Portfolio</p>
     </footer>
 
+    <!-- Expertise Picture & Upload Modal -->
+    <div class="modal-overlay" id="expertiseModal" onclick="closeExpertiseModalOnBg(event)">
+        <div class="modal-box" style="max-width: 780px;">
+            <button class="modal-close" type="button" onclick="closeExpertiseModal()">×</button>
+            <h3 class="modal-title" id="expModalTitle">Competency Title</h3>
+            <div class="modal-meta-row">
+                <span class="modal-meta" id="expModalCategory">Category</span>
+                <span class="view-only-pill" id="expModalSourceTag">Performance Visual</span>
+            </div>
+
+            <div class="exp-modal-stage">
+                <img id="expModalImg" src="" alt="Competency performance picture">
+                <div class="missing-file-note" id="expMissingNote">
+                    No picture found at <strong id="expMissingPath"></strong> yet.<br>
+                    Click <strong>"Upload Performance Picture"</strong> below to attach your field/work photo.
+                </div>
+            </div>
+
+            <p id="expModalDesc" style="margin-top: 12px; font-size: 0.88rem; color: var(--ink-secondary);"></p>
+
+            <div class="exp-upload-bar">
+                <span style="font-size: 0.8rem; color: var(--ink-muted);" id="expUploadStatus">Select a photo from your device to set for this expertise.</span>
+                <div class="exp-upload-actions">
+                    <input type="file" id="expPhotoInput" accept="image/*" style="display:none" onchange="handleExpertisePhotoUpload(event)">
+                    <button type="button" class="exp-btn-primary" onclick="document.getElementById('expPhotoInput').click()">Upload Performance Picture</button>
+                    <button type="button" class="exp-btn-secondary" id="expResetBtn" onclick="resetExpertisePhoto()" style="display:none;">Reset to Default</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
     <div class="modal-overlay" id="projectModal" onclick="closeModalOnBg(event)">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal()">×</button>
@@ -1525,6 +1693,161 @@
             }
         }
 
+        /* ==========================================================
+           CORE EXPERTISE CLICKABLE PHOTO & UPLOAD SYSTEM
+           ========================================================== */
+        const expertiseMediaConfig = {
+            uav: {
+                title: "High-Precision UAV / Drone Surveys",
+                category: "Hardware, UAV & LiDAR Systems",
+                defaultImg: "Geographical Map with Image.jpg",
+                desc: "Execution of professional aerial photogrammetry, multispectral drone mapping, GCP establishment, and orthomosaic generation for infrastructure and topography."
+            },
+            lidar: {
+                title: "LiDAR & Point-Cloud Processing",
+                category: "Hardware, UAV & LiDAR Systems",
+                defaultImg: "Geographical Map.jpg",
+                desc: "Processing 3D point clouds, bare-earth extraction, digital surface/terrain models (DSM/DTM), and high-accuracy contour generation."
+            },
+            geophys: {
+                title: "Geophysical & Geotechnical Instruments",
+                category: "Hardware, UAV & LiDAR Systems",
+                defaultImg: "Tube_Well_Img.jpg",
+                desc: "Electrical Resistivity Tomography (ERT/ERS), seismic refraction equipment, SPT/CPT geotechnical integration, and Field Density Test (FDT) quality control apparatus."
+            },
+            software: {
+                title: "Geospatial Software Proficiency",
+                category: "Advanced Skills & Software Stack",
+                defaultImg: "Enmap box.jpg",
+                desc: "ArcGIS Pro, ArcGIS Desktop, QGIS, Google Earth Engine (GEE), ENVI, ERDAS Imagine, Global Mapper, EnMAP-Box, SNAP, AutoCAD, and Gephi."
+            },
+            spectral: {
+                title: "Remote Sensing & Spectral Analysis",
+                category: "Advanced Skills & Software Stack",
+                defaultImg: "Band Ratios_Alteration.jpg",
+                desc: "Multispectral & Hyperspectral processing, Landsat 8/9, Sentinel-2, ASTER, MOD10A1, CHIRPS, SRTM, Principal Component Analysis (PCA), Crosta technique, and band ratios."
+            },
+            geoenv: {
+                title: "Geological & Environmental Engineering",
+                category: "Advanced Skills & Software Stack",
+                defaultImg: "Geology.jpg",
+                desc: "Mineral exploration, hydrothermal alteration mapping, landslide hazard assessment, IEE reporting, cadastral governance, and COGO parcel mapping."
+            }
+        };
+
+        const EXP_STORAGE_KEY = "rashid_expertise_photos_v1";
+        let activeExpertiseKey = null;
+
+        function getSavedExpertisePhotos() {
+            try {
+                return JSON.parse(localStorage.getItem(EXP_STORAGE_KEY) || "{}");
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function setSavedExpertisePhoto(key, dataUrl) {
+            try {
+                const current = getSavedExpertisePhotos();
+                current[key] = dataUrl;
+                localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(current));
+            } catch (err) {
+                alert("Image size is large for browser storage. Please choose a slightly smaller image file.");
+            }
+        }
+
+        function removeSavedExpertisePhoto(key) {
+            try {
+                const current = getSavedExpertisePhotos();
+                delete current[key];
+                localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(current));
+            } catch (_) {}
+        }
+
+        function refreshExpertiseBadges() {
+            const saved = getSavedExpertisePhotos();
+            Object.keys(expertiseMediaConfig).forEach((key) => {
+                const badge = document.getElementById("badge-" + key);
+                if (!badge) return;
+                if (saved[key]) {
+                    badge.textContent = "Custom Photo • Click";
+                    badge.classList.add("custom-uploaded");
+                } else {
+                    badge.textContent = "View / Upload Photo";
+                    badge.classList.remove("custom-uploaded");
+                }
+            });
+        }
+
+        function openExpertiseModal(key) {
+            const item = expertiseMediaConfig[key];
+            if (!item) return;
+            activeExpertiseKey = key;
+
+            const saved = getSavedExpertisePhotos();
+            const hasCustom = Boolean(saved[key]);
+            const imgSrc = hasCustom ? saved[key] : item.defaultImg;
+
+            document.getElementById("expModalTitle").textContent = item.title;
+            document.getElementById("expModalCategory").textContent = item.category;
+            document.getElementById("expModalDesc").textContent = item.desc;
+            document.getElementById("expModalSourceTag").textContent = hasCustom ? "Uploaded Performance Photo" : "Default Visual";
+            document.getElementById("expUploadStatus").textContent = hasCustom
+                ? "Custom performance picture active for this competency."
+                : "Click 'Upload Performance Picture' to attach your field photo.";
+            document.getElementById("expResetBtn").style.display = hasCustom ? "inline-block" : "none";
+
+            const imgEl = document.getElementById("expModalImg");
+            const missingNote = document.getElementById("expMissingNote");
+            document.getElementById("expMissingPath").textContent = item.defaultImg;
+            missingNote.style.display = "none";
+            imgEl.style.display = "block";
+
+            imgEl.onerror = function () {
+                imgEl.style.display = "none";
+                missingNote.style.display = "block";
+            };
+            imgEl.src = imgSrc;
+
+            document.getElementById("expertiseModal").style.display = "flex";
+        }
+
+        function handleExpertisePhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file || !activeExpertiseKey) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const resultUrl = e.target && e.target.result;
+                if (!resultUrl) return;
+                setSavedExpertisePhoto(activeExpertiseKey, resultUrl);
+                refreshExpertiseBadges();
+                openExpertiseModal(activeExpertiseKey);
+            };
+            reader.readAsDataURL(file);
+            event.target.value = "";
+        }
+
+        function resetExpertisePhoto() {
+            if (!activeExpertiseKey) return;
+            removeSavedExpertisePhoto(activeExpertiseKey);
+            refreshExpertiseBadges();
+            openExpertiseModal(activeExpertiseKey);
+        }
+
+        function closeExpertiseModal() {
+            document.getElementById("expertiseModal").style.display = "none";
+        }
+
+        function closeExpertiseModalOnBg(e) {
+            if (e.target.id === "expertiseModal") closeExpertiseModal();
+        }
+
+        refreshExpertiseBadges();
+
+        /* ==========================================================
+           BACKGROUND GLOBE & STARS ANIMATION
+           ========================================================== */
         const canvas = document.getElementById('geoCanvas');
         const ctx = canvas.getContext('2d');
         let width, height;
