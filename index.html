@@ -3,52 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rashid Menhas | Geoscientist & GIS/Remote Sensing Specialist</title>
+    <title>Rashid Menhas | Geologist & GIS/Remote Sensing Specialist</title>
     <style>
         :root {
             --bg-deep: #020617;
-            --card-surface: rgba(7, 24, 48, 0.88);
+            --bg-card: rgba(7, 23, 46, 0.86);
+            --bg-panel: #0b203f;
             --ink-primary: #f8fafc;
             --ink-secondary: #e2e8f0;
-            --ink-muted: #cbd5e1;
-            --ink-on-dark-muted: #94a3b8;
-            --line-light: rgba(125, 211, 252, 0.24);
-            --line-dark: rgba(148, 163, 184, 0.18);
+            --ink-muted: #94a3b8;
             --accent-blue: #0284c7;
             --accent-sky: #38bdf8;
             --accent-teal: #2dd4bf;
-            --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.45);
+            --accent-amber: #fbbf24;
+            --line-dark: rgba(56, 189, 248, 0.22);
+            --line-light: rgba(125, 211, 252, 0.42);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-        html { scroll-behavior: smooth; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
-            background: var(--bg-deep);
+            background-color: var(--bg-deep);
             color: var(--ink-primary);
-            line-height: 1.65;
+            line-height: 1.6;
             overflow-x: hidden;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        img, video {
-            -webkit-user-drag: none;
-            user-drag: none;
+            position: relative;
         }
 
         #geoCanvas {
             position: fixed;
             inset: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             z-index: 0;
             pointer-events: none;
         }
 
-        nav, header, .stats-bar, section, footer, .modal-overlay {
+        nav, header, section, .stats-bar, footer, .modal-overlay {
             position: relative;
             z-index: 1;
         }
@@ -56,766 +56,892 @@
         nav {
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: rgba(2, 6, 23, 0.82);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--line-dark);
-            padding: 14px 6%;
+            z-index: 50;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 14px 5%;
+            background: rgba(2, 10, 24, 0.78);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line-dark);
         }
+
         .logo {
-            font-weight: 800;
-            font-size: 1.15rem;
-            color: #ffffff;
-            letter-spacing: 0.7px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--ink-primary);
         }
+
         .logo span {
-            display: inline-block;
-            width: 9px;
-            height: 9px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
             background: var(--accent-teal);
             box-shadow: 0 0 10px var(--accent-teal);
         }
-        nav ul { display: flex; list-style: none; gap: 22px; }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+        }
+
         nav a {
             text-decoration: none;
             color: var(--ink-secondary);
-            font-weight: 600;
             font-size: 0.9rem;
-            transition: color 0.2s ease;
-        }
-        nav a:hover { color: var(--accent-sky); }
-
-        header {
-            padding: 36px 24px 36px 16px;
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 28px;
-            align-items: start;
-            width: 100%;
-        }
-
-        .left-sidebar-card {
-            background: rgba(6, 22, 46, 0.88);
-            border: 1px solid var(--line-light);
-            border-radius: 14px;
-            padding: 14px;
-            box-shadow: var(--shadow-card);
-            backdrop-filter: blur(10px);
-        }
-
-        .profile-photo-frame {
-            width: 100%;
-            height: 225px;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid rgba(125, 211, 252, 0.35);
-            background: #041124;
-            position: relative;
-        }
-        .profile-photo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
-            display: block;
-        }
-        .profile-fallback {
-            display: none;
-            width: 100%;
-            height: 100%;
-            padding: 14px;
-            text-align: center;
-            color: var(--ink-secondary);
-            font-size: 0.8rem;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .profile-identity {
-            margin-top: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--line-light);
-        }
-        .profile-identity h2 {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.25;
-        }
-        .profile-identity p {
-            font-size: 0.78rem;
-            color: var(--accent-sky);
             font-weight: 600;
-            margin-top: 2px;
+            transition: color 0.2s;
         }
 
-        .vertical-comp-heading {
-            font-size: 0.74rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.9px;
-            color: var(--accent-teal);
-            margin-top: 10px;
-            margin-bottom: 7px;
-        }
-        .vertical-competencies {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .vertical-competencies li {
-            font-size: 0.77rem;
-            color: var(--ink-secondary);
-            line-height: 1.35;
-            padding: 5px 8px;
-            border-radius: 6px;
-            background: rgba(10, 32, 64, 0.72);
-            border-left: 2.5px solid var(--accent-sky);
+        nav a:hover {
+            color: var(--accent-sky);
         }
 
-        .hero-main {
-            max-width: 660px;
-            padding-top: 8px;
+        .home-hero-wrap {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 36px 4% 24px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.48fr) minmax(300px, 0.72fr);
+            gap: 28px;
+            align-items: center;
+        }
+
+        .home-red-card {
+            background: linear-gradient(155deg, rgba(12, 34, 65, 0.88), rgba(5, 17, 36, 0.92));
+            border: 1px solid var(--line-light);
+            border-radius: 26px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
         }
 
         .badge-hero {
             display: inline-block;
-            background: rgba(14, 165, 233, 0.16);
-            color: #7dd3fc;
-            border: 1px solid rgba(125, 211, 252, 0.4);
+            background: rgba(2, 132, 199, 0.22);
+            border: 1px solid var(--line-light);
+            color: var(--accent-sky);
             padding: 5px 14px;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
-            margin-bottom: 14px;
-            text-transform: uppercase;
+            margin-bottom: 18px;
         }
-        header h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            letter-spacing: -0.6px;
-            line-height: 1.12;
-            color: #ffffff;
-            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+
+        .home-inner-grid {
+            display: grid;
+            grid-template-columns: 215px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
         }
-        .hero-subtitle {
-            font-size: 1.08rem;
-            color: #7dd3fc;
-            margin-top: 10px;
-            font-weight: 600;
-        }
-        .hero-summary {
-            margin: 18px 0 0;
-            font-size: 0.98rem;
-            color: var(--ink-secondary);
-            background: rgba(4, 15, 33, 0.72);
-            border: 1px solid var(--line-light);
-            border-radius: 12px;
-            padding: 16px 18px;
-            backdrop-filter: blur(8px);
-        }
-        .hero-btns {
-            margin-top: 22px;
+
+        .intro-left-col {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
             gap: 12px;
         }
-        .btn {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--accent-blue), #0369a1);
-            color: #ffffff;
-            padding: 11px 22px;
-            border-radius: 8px;
-            text-decoration: none;
+
+        .profile-photo-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1.08;
+            border-radius: 20px;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--accent-sky), var(--accent-teal));
+        }
+
+        .profile-photo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 17px;
+            overflow: hidden;
+            background: #041024;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-photo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-fallback {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px;
+            color: var(--ink-muted);
+            font-size: 0.82rem;
+        }
+
+        .intro-mini-id h3 {
+            font-size: 1.05rem;
+            color: var(--ink-primary);
+        }
+
+        .intro-mini-id p {
+            font-size: 0.82rem;
+            color: var(--accent-teal);
+            font-weight: 600;
+        }
+
+        .intro-right-col h1 {
+            font-size: 2.1rem;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            color: var(--ink-primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
             font-weight: 700;
-            font-size: 0.9rem;
-            border: 1px solid rgba(125, 211, 252, 0.35);
-            transition: all 0.2s ease;
+            color: var(--accent-sky);
+            margin-bottom: 14px;
+        }
+
+        .hero-summary {
+            font-size: 0.95rem;
+            color: var(--ink-secondary);
+        }
+
+        .globe-spacer-col {
+            min-height: 360px;
+        }
+
+        .second-page-section {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 20px 5%;
+        }
+
+        .profile-cards-grid {
+            display: grid;
+            grid-template-columns: 420px minmax(0, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .portfolio-video-box {
+            position: relative;
+            height: 410px;
+            border-radius: 22px;
+            background: var(--bg-card);
+            border: 1px dashed var(--line-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .portfolio-video-box video {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .portfolio-video-box.has-video video {
+            display: block;
+        }
+
+        .portfolio-video-box.has-video .portfolio-video-placeholder {
+            display: none;
+        }
+
+        .video-upload-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(2, 132, 199, 0.25);
+            border: 1px solid var(--accent-sky);
+            color: var(--accent-sky);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .portfolio-video-placeholder strong {
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .portfolio-video-placeholder span {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+        }
+
+        .video-change-btn {
+            display: none;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            background: rgba(2, 6, 23, 0.85);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
             cursor: pointer;
         }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.38); }
-        .btn-outline {
-            background: rgba(7, 24, 48, 0.75);
-            color: #e0f2fe;
-            border: 1px solid rgba(125, 211, 252, 0.45);
+
+        .portfolio-video-box.has-video .video-change-btn {
+            display: block;
         }
-        .btn-outline:hover { background: rgba(14, 165, 233, 0.22); color: #ffffff; }
+
+        .red-rect-competency-box {
+            background: var(--bg-card);
+            border: 1px solid var(--line-dark);
+            border-radius: 22px;
+            padding: 26px;
+        }
+
+        .comp-card-heading {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--accent-sky);
+            margin-bottom: 14px;
+        }
+
+        .vertical-competencies {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 8px 18px;
+        }
+
+        .vertical-competencies li {
+            position: relative;
+            padding-left: 16px;
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+        }
+
+        .vertical-competencies li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-teal);
+            font-weight: 900;
+        }
 
         .stats-bar {
-            max-width: 1120px;
-            margin: 12px auto 0;
-            padding: 0 6%;
+            max-width: 1320px;
+            margin: 18px auto 0;
+            padding: 0 5%;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 16px;
         }
-        .stat-item {
-            background: var(--card-surface);
-            border: 1px solid var(--line-light);
-            border-radius: 12px;
-            padding: 18px;
-            text-align: center;
-            backdrop-filter: blur(8px);
-            box-shadow: var(--shadow-card);
-        }
-        .stat-item h3 { font-size: 1.8rem; color: var(--accent-sky); font-weight: 800; }
-        .stat-item p { font-size: 0.85rem; color: var(--ink-muted); font-weight: 600; margin-top: 2px; }
 
-        section { max-width: 1200px; margin: 0 auto; padding: 64px 6%; }
-        .section-header { text-align: center; margin-bottom: 34px; }
-        .section-title { font-size: 2.05rem; font-weight: 800; color: #ffffff; letter-spacing: -0.4px; }
-        .section-subtitle { color: var(--ink-muted); max-width: 720px; margin: 8px auto 0; font-size: 0.96rem; }
+        .stat-item {
+            background: var(--bg-card);
+            border: 1px solid var(--line-dark);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--accent-sky);
+        }
+
+        .stat-item p {
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+        }
+
+        section {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 46px 5%;
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--ink-primary);
+            margin-bottom: 6px;
+        }
+
+        .section-subtitle {
+            color: var(--ink-muted);
+            font-size: 0.95rem;
+        }
 
         .filter-buttons {
             display: flex;
-            justify-content: center;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
+
         .filter-btn {
-            background: rgba(7, 24, 48, 0.82);
-            border: 1px solid var(--line-light);
+            background: var(--bg-card);
             color: var(--ink-secondary);
+            border: 1px solid var(--line-dark);
             padding: 8px 16px;
             border-radius: 999px;
+            font-size: 0.86rem;
             font-weight: 700;
-            font-size: 0.83rem;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.2s;
         }
-        .filter-btn:hover, .filter-btn.active {
+
+        .filter-btn.active,
+        .filter-btn:hover {
             background: var(--accent-blue);
-            color: #ffffff;
+            color: #fff;
             border-color: var(--accent-sky);
         }
 
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 22px;
+        }
+
         .project-card {
-            background: var(--card-surface);
-            color: var(--ink-primary);
-            border: 1px solid var(--line-light);
-            border-radius: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--line-dark);
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: var(--shadow-card);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             cursor: pointer;
-            backdrop-filter: blur(8px);
+            transition: transform 0.2s, border-color 0.2s;
         }
+
         .project-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             border-color: var(--accent-sky);
-            box-shadow: 0 18px 34px rgba(2, 132, 199, 0.28);
         }
+
         .project-card-top {
             display: grid;
-            grid-template-columns: 98px 1fr;
-            background: rgba(4, 15, 33, 0.92);
-            border-bottom: 1px solid var(--line-light);
+            grid-template-columns: 94px minmax(0, 1fr);
+            height: 165px;
+            border-bottom: 1px solid var(--line-dark);
         }
+
         .project-graphic-rail {
+            background: #041226;
+            border-right: 1px solid var(--line-dark);
+            padding: 10px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 10px 9px;
-            background: linear-gradient(180deg, rgba(12, 42, 78, 0.92), rgba(5, 20, 42, 0.96));
-            border-right: 1px solid var(--line-light);
         }
+
         .project-rail-top {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            gap: 4px;
+            align-items: center;
         }
+
         .project-code-tag {
-            font-size: 0.66rem;
+            font-size: 0.65rem;
             font-weight: 800;
-            letter-spacing: 0.5px;
-            color: #7dd3fc;
-            background: rgba(14, 165, 233, 0.16);
-            border: 1px solid rgba(125, 211, 252, 0.3);
-            padding: 2px 5px;
-            border-radius: 4px;
+            color: var(--accent-sky);
         }
+
         .project-pulse-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
             background: var(--accent-teal);
-            box-shadow: 0 0 8px var(--accent-teal);
-            flex-shrink: 0;
         }
+
         .project-grid-svg {
             width: 100%;
             height: 44px;
-            display: block;
-            margin: 4px 0;
         }
+
         .project-coord-label {
-            font-size: 0.63rem;
+            font-size: 0.62rem;
             font-weight: 700;
-            letter-spacing: 0.4px;
-            color: #99f6e4;
-            text-transform: uppercase;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            color: var(--ink-muted);
+            letter-spacing: 0.04em;
         }
+
         .project-banner {
-            height: 152px;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: flex-end;
-            padding: 12px;
             position: relative;
+            background-color: #09203f;
         }
-        .project-banner::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(2, 6, 23, 0.88), rgba(2, 6, 23, 0.15));
-        }
+
         .project-loc {
-            position: relative;
-            z-index: 1;
-            color: #ffffff;
-            font-size: 0.76rem;
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            background: rgba(2, 6, 23, 0.82);
+            color: var(--ink-primary);
+            font-size: 0.72rem;
             font-weight: 700;
-            background: rgba(3, 15, 34, 0.84);
-            border: 1px solid rgba(125, 211, 252, 0.3);
-            padding: 4px 10px;
+            padding: 4px 9px;
             border-radius: 6px;
+            border: 1px solid rgba(125, 211, 252, 0.25);
         }
-        .project-body { padding: 18px; }
-        .project-body h3 { font-size: 1.06rem; color: #ffffff; margin-bottom: 8px; font-weight: 700; }
-        .project-body p { font-size: 0.88rem; color: var(--ink-secondary); }
+
+        .project-body {
+            padding: 18px;
+        }
+
+        .project-body h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .project-body p {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
         .inspect-hint {
-            padding: 11px 18px;
-            background: rgba(4, 15, 33, 0.82);
-            border-top: 1px solid var(--line-light);
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--accent-sky);
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            padding: 12px 18px;
+            background: rgba(3, 13, 29, 0.8);
+            border-top: 1px solid var(--line-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-sky);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--line-dark);
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            color: var(--accent-sky);
+            margin-bottom: 16px;
+        }
+
+        .timeline-item {
+            padding-left: 14px;
+            border-left: 2px solid var(--accent-teal);
+            margin-bottom: 16px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item h4 {
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+        }
+
+        .contact-banner {
+            background: linear-gradient(135deg, rgba(15, 41, 74, 0.92), rgba(5, 20, 42, 0.95));
+            border: 1px solid var(--line-light);
+            border-radius: 22px;
+            padding: 36px 28px;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .contact-links a {
+            text-decoration: none;
+            color: var(--ink-primary);
+            background: #0d2749;
+            border: 1px solid var(--line-light);
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .contact-links a:hover {
+            background: var(--accent-blue);
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 5% 36px;
+            color: var(--ink-muted);
+            font-size: 0.82rem;
+            border-top: 1px solid rgba(56, 189, 248, 0.12);
         }
 
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 23, 0.84);
-            backdrop-filter: blur(6px);
-            z-index: 999;
-            justify-content: center;
+            z-index: 100;
+            background: rgba(2, 6, 23, 0.86);
+            backdrop-filter: blur(8px);
             align-items: center;
-            padding: 18px;
+            justify-content: center;
+            padding: 20px;
         }
+
         .modal-box {
-            background: #071933;
-            color: var(--ink-primary);
-            border: 1px solid var(--line-light);
+            position: relative;
             width: 100%;
             max-width: 980px;
-            max-height: 92vh;
+            max-height: 90vh;
             overflow-y: auto;
-            border-radius: 16px;
+            background: #07172e;
+            border: 1px solid var(--line-light);
+            border-radius: 20px;
             padding: 24px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-            position: relative;
         }
+
         .modal-close {
             position: sticky;
             top: 0;
             float: right;
-            background: #0f294d;
-            color: #f8fafc;
-            border: 1px solid var(--line-light);
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            font-size: 1.25rem;
-            font-weight: bold;
-            cursor: pointer;
-            z-index: 20;
-        }
-        .modal-close:hover { background: #1e3a8a; color: #ffffff; }
-
-        .modal-header-card {
-            background: rgba(11, 31, 61, 0.92);
             border: 1px solid var(--line-light);
-            border-left: 4px solid var(--accent-sky);
-            border-radius: 12px;
-            padding: 14px 18px;
-            margin-bottom: 14px;
-            padding-right: 48px;
+            background: #0f294a;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
         }
-        .modal-title { font-size: 1.38rem; font-weight: 800; color: #ffffff; line-height: 1.25; }
+
+        .modal-title {
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+            padding-right: 40px;
+        }
+
         .modal-meta-row {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            justify-content: space-between;
             gap: 10px;
-            margin-top: 6px;
+            margin-bottom: 14px;
         }
-        .modal-meta { font-size: 0.86rem; color: #7dd3fc; font-weight: 600; }
+
+        .modal-meta {
+            color: var(--ink-muted);
+            font-size: 0.86rem;
+        }
+
         .view-only-pill {
             font-size: 0.72rem;
-            font-weight: 700;
-            color: #99f6e4;
-            background: rgba(15, 118, 110, 0.28);
-            border: 1px solid rgba(45, 212, 191, 0.45);
+            font-weight: 800;
+            color: var(--accent-teal);
+            background: rgba(45, 212, 191, 0.12);
+            border: 1px solid rgba(45, 212, 191, 0.35);
             padding: 3px 10px;
             border-radius: 999px;
-            letter-spacing: 0.3px;
         }
 
         .map-switcher {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
+
         .map-tab-btn {
-            background: #0c2344;
+            background: #05142a;
             color: var(--ink-secondary);
-            border: 1px solid var(--line-light);
+            border: 1px solid var(--line-dark);
             padding: 6px 12px;
             border-radius: 8px;
             font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.15s ease;
         }
-        .map-tab-btn:hover { background: #133563; color: #ffffff; }
-        .map-tab-btn.active { background: var(--accent-blue); color: #ffffff; border-color: var(--accent-sky); }
+
+        .map-tab-btn.active,
+        .map-tab-btn:hover {
+            background: var(--accent-blue);
+            color: #fff;
+            border-color: var(--accent-sky);
+        }
 
         .map-stage-wrapper {
-            position: relative;
-            background: #030d1d;
-            border: 1px solid var(--line-light);
+            background: #030e20;
+            border: 1px solid var(--line-dark);
             border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 16px;
+            padding: 12px;
         }
+
         .map-viewport {
             width: 100%;
-            height: 430px;
+            height: 400px;
             overflow: auto;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 14px;
-            background: #030d1d;
-            position: relative;
+            background: #020914;
+            border-radius: 8px;
         }
+
         .map-scroll-inner {
+            position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 100%;
-            min-height: 100%;
         }
-        .map-viewport img {
+
+        #mImg {
             max-width: none;
-            max-height: none;
-            border-radius: 6px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
             cursor: grab;
-            display: block;
-            flex-shrink: 0;
+            border-radius: 4px;
         }
-        .map-viewport img.dragging { cursor: grabbing; }
+
+        #mImg.dragging {
+            cursor: grabbing;
+        }
 
         .missing-file-note {
             display: none;
-            color: #e2e8f0;
-            background: #0c2344;
-            border: 1px dashed rgba(125, 211, 252, 0.45);
-            padding: 18px;
-            border-radius: 10px;
+            padding: 24px;
             text-align: center;
+            color: var(--accent-amber);
             font-size: 0.88rem;
-            max-width: 520px;
         }
 
         .zoom-controls {
-            position: absolute;
-            top: 12px;
-            right: 12px;
             display: flex;
             align-items: center;
-            gap: 6px;
-            background: rgba(4, 15, 33, 0.92);
-            border: 1px solid var(--line-light);
-            padding: 6px 8px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-            z-index: 5;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
         }
+
         .zoom-btn {
-            background: #0f294d;
-            color: #ffffff;
-            border: 1px solid var(--line-light);
             width: 30px;
             height: 30px;
             border-radius: 6px;
-            font-size: 1rem;
-            font-weight: bold;
+            border: 1px solid var(--line-light);
+            background: #0f294a;
+            color: var(--ink-primary);
+            font-weight: 700;
             cursor: pointer;
         }
-        .zoom-btn:hover { background: var(--accent-blue); }
+
         .zoom-level-label {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--ink-secondary);
-            min-width: 44px;
+            min-width: 48px;
             text-align: center;
         }
 
-        .modal-details-grid {
+        .videos-grid {
+            margin-top: 16px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 14px;
-            margin-bottom: 14px;
         }
-        .detail-box {
-            background: rgba(11, 31, 61, 0.88);
-            padding: 14px;
-            border-radius: 10px;
-            border: 1px solid var(--line-light);
-        }
-        .detail-box h4 {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            color: #7dd3fc;
-            margin-bottom: 6px;
-            letter-spacing: 0.5px;
-        }
-        .detail-box p { font-size: 0.88rem; color: var(--ink-secondary); }
 
-        .view-files-card {
-            background: rgba(11, 31, 61, 0.92);
-            border: 1px solid var(--line-light);
-            border-radius: 12px;
-            padding: 14px 16px;
+        .video-card {
+            background: #05142a;
+            border: 1px solid var(--line-dark);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .video-card p {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ink-secondary);
             margin-bottom: 8px;
         }
-        .view-files-card h4 {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            color: #7dd3fc;
-            margin-bottom: 10px;
-            letter-spacing: 0.5px;
+
+        .video-card video {
+            width: 100%;
+            border-radius: 6px;
+            background: #000;
         }
+
+        .modal-details-grid {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .detail-box {
+            background: #05142a;
+            border: 1px solid var(--line-dark);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .detail-box h4 {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--accent-sky);
+            margin-bottom: 6px;
+        }
+
+        .detail-box p {
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
+        }
+
+        .view-files-card {
+            margin-top: 16px;
+            background: #05142a;
+            border: 1px solid var(--line-light);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .view-files-card h4 {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--accent-teal);
+            margin-bottom: 10px;
+        }
+
         .view-files-list {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
+
         .download-file-btn {
-            background: #0c2548;
-            color: #e0f2fe;
-            border: 1px solid rgba(125, 211, 252, 0.35);
-            padding: 6px 12px;
-            border-radius: 7px;
+            background: #0d2749;
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            padding: 7px 12px;
+            border-radius: 8px;
             font-size: 0.78rem;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.15s ease;
         }
-        .download-file-btn:hover { background: var(--accent-blue); color: #ffffff; }
-        .download-file-btn.active { background: #0369a1; color: #ffffff; border-color: var(--accent-teal); }
+
+        .download-file-btn.active,
+        .download-file-btn:hover {
+            background: var(--accent-blue);
+            border-color: var(--accent-sky);
+        }
 
         .file-inspector-panel {
             display: none;
             margin-top: 12px;
-            background: #041124;
-            border: 1px solid var(--line-light);
-            border-radius: 10px;
-            padding: 12px 14px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #030e20;
+            border: 1px solid var(--line-dark);
         }
+
         .file-inspector-header {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            padding-bottom: 8px;
-            margin-bottom: 10px;
-            border-bottom: 1px solid var(--line-light);
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
         }
+
         .file-inspector-title {
-            font-size: 0.86rem;
-            font-weight: 800;
-            color: #ffffff;
-            word-break: break-word;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--ink-primary);
         }
+
         .file-inspector-badge {
             font-size: 0.7rem;
-            font-weight: 700;
-            color: #99f6e4;
-            background: rgba(15, 118, 110, 0.28);
-            border: 1px solid rgba(45, 212, 191, 0.45);
-            padding: 2px 8px;
-            border-radius: 999px;
-        }
-        .live-viewer-stage {
-            background: #071933;
-            border: 1px solid var(--line-light);
-            border-radius: 8px;
-            padding: 12px;
-            color: var(--ink-secondary);
-            font-size: 0.84rem;
-        }
-
-        .videos-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px;
-            margin-bottom: 16px;
-        }
-        .video-card {
-            background: var(--card-surface);
-            border: 1px solid var(--line-light);
-            border-radius: 12px;
-            padding: 12px;
-        }
-        .video-card p {
-            font-size: 0.8rem;
-            color: var(--ink-primary);
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        .video-card video {
-            width: 100%;
-            border-radius: 8px;
-            background: #000;
-        }
-
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
-        .card {
-            background: var(--card-surface);
-            color: var(--ink-primary);
-            border: 1px solid var(--line-light);
-            border-top: 4px solid var(--accent-sky);
-            padding: 24px;
-            border-radius: 14px;
-            box-shadow: var(--shadow-card);
-        }
-        .card#skills { border-top-color: var(--accent-teal); }
-        .card h3 {
-            color: var(--ink-primary);
-            margin-bottom: 18px;
-            border-bottom: 1px solid var(--line-light);
-            padding-bottom: 10px;
             font-weight: 800;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            letter-spacing: 0.7px;
-        }
-        .timeline-item {
-            margin-bottom: 14px;
-            padding: 12px 14px;
-            border-radius: 8px;
-            background: rgba(5, 21, 44, 0.72);
-            border: 1px solid var(--line-light);
-            border-left: 3px solid var(--accent-sky);
-        }
-        .timeline-item:last-child { margin-bottom: 0; }
-        .timeline-item h4 { color: var(--ink-primary); font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; }
-        .timeline-item p { font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.52; }
-
-        .contact-banner {
-            background: var(--card-surface);
-            color: var(--ink-primary);
-            border: 1px solid var(--line-light);
-            border-top: 4px solid var(--accent-sky);
-            text-align: center;
-            padding: 44px 28px;
-            border-radius: 16px;
-            box-shadow: var(--shadow-card);
-        }
-        .contact-banner h2 {
-            font-size: 1.72rem;
-            font-weight: 800;
-            color: var(--ink-primary);
-        }
-        .contact-links {
-            margin-top: 22px;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .contact-links a {
-            background: rgba(5, 21, 44, 0.82);
-            border: 1px solid var(--line-light);
-            color: var(--ink-secondary);
-            padding: 10px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.84rem;
-            transition: all 0.2s ease;
-        }
-        .contact-links a:hover { background: var(--accent-blue); color: #ffffff; border-color: var(--accent-sky); }
-
-        footer {
-            text-align: center;
-            padding: 24px;
-            border-top: 1px solid var(--line-dark);
-            color: var(--ink-on-dark-muted);
-            font-size: 0.84rem;
-            background: rgba(2, 6, 23, 0.85);
+            color: var(--accent-amber);
         }
 
-        @media (max-width: 1120px) {
-            header {
-                grid-template-columns: 300px 1fr;
-                padding: 32px 20px 32px 16px;
-            }
-            .hero-main {
-                max-width: 100%;
-            }
-        }
-
-        @media (max-width: 860px) {
-            header {
+        @media (max-width: 1180px) {
+            .home-hero-wrap {
                 grid-template-columns: 1fr;
-                padding: 28px 16px;
             }
-            .left-sidebar-card {
+            .globe-spacer-col {
+                display: none;
+            }
+        }
+
+        @media (max-width: 920px) {
+            .profile-cards-grid,
+            .stats-bar,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .portfolio-video-box {
+                width: 100%;
                 max-width: 420px;
-                margin: 0;
+                height: 380px;
+                margin: 0 auto;
             }
-            .hero-main {
-                text-align: left;
-                max-width: 100%;
+            .home-inner-grid {
+                grid-template-columns: 185px minmax(0, 1fr);
             }
         }
 
         @media (max-width: 768px) {
-            header h1 { font-size: 2.35rem; }
-            nav ul { display: none; }
-            .modal-details-grid { grid-template-columns: 1fr; }
+            .intro-right-col h1 {
+                font-size: 1.55rem;
+            }
+            nav ul {
+                display: none;
+            }
+            .modal-details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .home-inner-grid {
+                grid-template-columns: 1fr;
+            }
+            .profile-photo-frame {
+                max-width: 220px;
+                margin: 0 auto 8px;
+            }
+            .intro-mini-id {
+                text-align: center;
+            }
+            .portfolio-video-box {
+                height: 320px;
+                border-radius: 30px;
+            }
         }
     </style>
 </head>
@@ -826,6 +952,7 @@
     <nav>
         <div class="logo"><span></span>GEOSCIENTIST</div>
         <ul>
+            <li><a href="#home">Home</a></li>
             <li><a href="#profile">Profile</a></li>
             <li><a href="#projects">Deliverables</a></li>
             <li><a href="#expertise">Expertise</a></li>
@@ -835,54 +962,73 @@
         </ul>
     </nav>
 
-    <header id="profile">
-        <aside class="left-sidebar-card">
-            <div class="profile-photo-frame">
-                <img id="profilePic" src="profile.jpg.png" alt="Rashid Menhas" draggable="false" onerror="handleProfilePicError(this)">
-                <div class="profile-fallback" id="profileFallback">
-                    <strong>Rashid Menhas</strong>
-                    <span>Upload <code>profile.jpg.png</code> or <code>profile.jpg</code> in the root folder.</span>
+    <header id="home" class="home-hero-wrap">
+        <article class="home-red-card">
+            <div class="badge-hero">Integrated Geoscience & Spatial Intelligence</div>
+
+            <div class="home-inner-grid">
+                <div class="intro-left-col">
+                    <div class="profile-photo-frame">
+                        <div class="profile-photo-inner">
+                            <img id="profilePic" src="Resize.png" alt="Rashid Menhas" draggable="false" onerror="handleProfilePicError(this)">
+                            <div class="profile-fallback" id="profileFallback">
+                                <strong>Rashid Menhas</strong>
+                                <span><code>Resize.png</code></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="intro-mini-id">
+                        <h3>Rashid Menhas</h3>
+                        <p>MPhil GIS & Remote Sensing • BS Applied Geology</p>
+                    </div>
+                </div>
+
+                <div class="intro-right-col">
+                    <h1>Rashid Menhas</h1>
+                    <div class="hero-subtitle">Geoscientist • GIS & Remote Sensing Specialist • 10+ Years Experience</div>
+                    <p class="hero-summary">
+                        Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
+                    </p>
                 </div>
             </div>
+        </article>
 
-            <div class="profile-identity">
-                <h2>Rashid Menhas</h2>
-                <p>MPhil GIS & Remote Sensing • BS Applied Geology</p>
-            </div>
-
-            <div class="vertical-comp-heading">Core Competencies</div>
-            <ul class="vertical-competencies">
-                <li>GIS Analysis, Spatial Modelling & Data Management</li>
-                <li>Professional Cartography & Map Design</li>
-                <li>Property, Parcel, Cadastral & Feature Digitization</li>
-                <li>KML/KMZ, Google Earth & Historical Map Georeferencing</li>
-                <li>Satellite Imagery & Remote Sensing Analysis</li>
-                <li>Geological, Mineral & Lithological Mapping</li>
-                <li>UAV/Drone, LiDAR & Point-Cloud Processing</li>
-                <li>DEM, DSM, DTM, Contours & Terrain Analysis</li>
-                <li>Orthomosaics, 3D Models & Volume Calculations</li>
-                <li>Geological & Infrastructure Analysis</li>
-                <li>Environmental Assessment & Land Suitability</li>
-                <li>Geodatabases & Data Quality Control</li>
-                <li>CAD/GIS Integration & 2D/3D Terrain Modelling</li>
-            </ul>
-        </aside>
-
-        <div class="hero-main">
-            <div class="badge-hero">Integrated Geoscience & Spatial Intelligence</div>
-            <h1>Rashid Menhas</h1>
-            <div class="hero-subtitle">Geoscientist • GIS & Remote Sensing Specialist • 10+ Years Experience</div>
-
-            <p class="hero-summary">
-                Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
-            </p>
-
-            <div class="hero-btns">
-                <a href="#projects" class="btn">View 37+ Interactive Projects</a>
-                <a href="#contact" class="btn btn-outline">Contact for Collaborations</a>
-            </div>
-        </div>
+        <div class="globe-spacer-col" aria-hidden="true"></div>
     </header>
+
+    <section id="profile" class="second-page-section">
+        <div class="profile-cards-grid">
+            <div class="portfolio-video-box" id="portfolioVideoCard" onclick="triggerVideoSelect(event)" title="Click to upload portfolio video">
+                <input type="file" id="portfolioVideoInput" accept="video/mp4,video/webm,video/quicktime,video/*" style="display:none" onchange="handlePortfolioVideoUpload(event)">
+                <video id="portfolioVideoPlayer" controls playsinline></video>
+                <div class="portfolio-video-placeholder">
+                    <div class="video-upload-icon">▶</div>
+                    <strong>Portfolio Video</strong>
+                    <span>Click here to upload a video (.mp4 / .mov / .webm)</span>
+                </div>
+                <button type="button" class="video-change-btn" onclick="event.stopPropagation(); document.getElementById('portfolioVideoInput').click();">Change Video</button>
+            </div>
+
+            <article class="red-rect-competency-box">
+                <div class="comp-card-heading">Core Competencies</div>
+                <ul class="vertical-competencies">
+                    <li>GIS Analysis, Spatial Modelling & Data Management</li>
+                    <li>Professional Cartography & Map Design</li>
+                    <li>Property, Parcel, Cadastral & Feature Digitization</li>
+                    <li>KML/KMZ, Google Earth & Historical Map Georeferencing</li>
+                    <li>Satellite Imagery & Remote Sensing Analysis</li>
+                    <li>Geological, Mineral & Lithological Mapping</li>
+                    <li>UAV/Drone, LiDAR & Point-Cloud Processing</li>
+                    <li>DEM, DSM, DTM, Contours & Terrain Analysis</li>
+                    <li>Orthomosaics, 3D Models & Volume Calculations</li>
+                    <li>Geological & Infrastructure Analysis</li>
+                    <li>Environmental Assessment & Land Suitability</li>
+                    <li>Geodatabases & Data Quality Control</li>
+                    <li>CAD/GIS Integration & 2D/3D Terrain Modelling</li>
+                </ul>
+            </article>
+        </div>
+    </section>
 
     <div class="stats-bar">
         <div class="stat-item"><h3>10+</h3><p>Years Experience</p></div>
@@ -948,9 +1094,9 @@
                 </div>
                 <div class="project-body">
                     <h3>Ravi Riverfront Urban Development Master Plan Maps</h3>
-                    <p>Comprehensive planning maps including existing settlements, regional & detailed surface geology, regional soil, slope, seismic zoning, phases, zoning map, cities, sectors, roads, transit, drainage, wet weather channel, WWTP, land use plan, hydraulic profile, and field data.</p>
+                    <p>Comprehensive planning maps including existing settlements, regional & detailed surface geology, regional soil, slope, seismic zoning, phases, zoning map, cities, sectors, roads, transit, drainage, wet weather channel, WWTP, land use plan, and hydraulic profile.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>25 Maps + Zoom</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>18 Maps + Zoom</span></div>
             </div>
 
             <div class="project-card" data-category="rs" onclick="openModal('p13')">
@@ -1296,17 +1442,14 @@
         <p>© 2026 Rashid Menhas | Geologist & GIS/Remote Sensing Specialist • Live View-Only Portfolio</p>
     </footer>
 
-    <!-- Interactive Modal Card Popup -->
     <div class="modal-overlay" id="projectModal" onclick="closeModalOnBg(event)">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal()">×</button>
 
-            <div class="modal-header-card">
-                <h3 class="modal-title" id="mTitle">Project Title</h3>
-                <div class="modal-meta-row">
-                    <div class="modal-meta" id="mMeta">Location & Category</div>
-                    <span class="view-only-pill">Live View-Only Inspection</span>
-                </div>
+            <h3 class="modal-title" id="mTitle">Project Title</h3>
+            <div class="modal-meta-row">
+                <div class="modal-meta" id="mMeta">Location & Category</div>
+                <span class="view-only-pill">Live View-Only Inspection</span>
             </div>
 
             <div class="map-switcher" id="mMapSwitcher"></div>
@@ -1358,22 +1501,27 @@
 
     <script>
         function handleProfilePicError(imgEl) {
-            const fallbacks = [
-                'profile.jpg.png.jpg',
-                'profile.jpg.png.jpeg',
-                'profile.jpg',
-                'profile.png',
-                'profile.jpeg',
-                'rashid.jpg',
-                'Rashid.jpg'
-            ];
-            const idx = parseInt(imgEl.dataset.fbIdx || '0', 10);
-            if (idx < fallbacks.length) {
-                imgEl.dataset.fbIdx = String(idx + 1);
-                imgEl.src = fallbacks[idx];
-            } else {
-                imgEl.style.display = 'none';
-                document.getElementById('profileFallback').style.display = 'flex';
+            imgEl.style.display = 'none';
+            document.getElementById('profileFallback').style.display = 'flex';
+        }
+
+        function triggerVideoSelect(event) {
+            const cardEl = document.getElementById('portfolioVideoCard');
+            if (cardEl && !cardEl.classList.contains('has-video')) {
+                document.getElementById('portfolioVideoInput').click();
+            }
+        }
+
+        function handlePortfolioVideoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const videoEl = document.getElementById('portfolioVideoPlayer');
+            const cardEl = document.getElementById('portfolioVideoCard');
+            if (videoEl && cardEl) {
+                const videoUrl = URL.createObjectURL(file);
+                videoEl.src = videoUrl;
+                cardEl.classList.add('has-video');
+                videoEl.play().catch(() => {});
             }
         }
 
@@ -1523,25 +1671,25 @@
         ];
 
         const orbitRings = [
-            { rxFactor: 1.18, ryFactor: 0.96, tilt: -0.22, speed: 0.44, offset: 0.4, color: 'rgba(56, 189, 248, 0.36)' },
-            { rxFactor: 1.28, ryFactor: 0.68, tilt: 0.36, speed: -0.36, offset: 1.9, color: 'rgba(45, 212, 191, 0.34)' },
-            { rxFactor: 1.38, ryFactor: 1.08, tilt: 0.56, speed: 0.29, offset: 3.5, color: 'rgba(251, 191, 36, 0.30)' },
-            { rxFactor: 1.48, ryFactor: 0.52, tilt: -0.42, speed: -0.24, offset: 5.1, color: 'rgba(56, 189, 248, 0.30)' }
+            { rxFactor: 1.16, ryFactor: 0.94, tilt: -0.22, speed: 0.44, offset: 0.4, color: 'rgba(56, 189, 248, 0.36)' },
+            { rxFactor: 1.25, ryFactor: 0.66, tilt: 0.36, speed: -0.36, offset: 1.9, color: 'rgba(45, 212, 191, 0.34)' },
+            { rxFactor: 1.34, ryFactor: 1.04, tilt: 0.56, speed: 0.29, offset: 3.5, color: 'rgba(251, 191, 36, 0.30)' },
+            { rxFactor: 1.43, ryFactor: 0.50, tilt: -0.42, speed: -0.24, offset: 5.1, color: 'rgba(56, 189, 248, 0.30)' }
         ];
 
         const outerCelestialTracks = [
-            { rFactor: 1.24, color: 'rgba(56, 189, 248, 0.24)', dash: [] },
-            { rFactor: 1.34, color: 'rgba(45, 212, 191, 0.25)', dash: [5, 5] },
-            { rFactor: 1.44, color: 'rgba(251, 191, 36, 0.23)', dash: [3, 6] }
+            { rFactor: 1.22, color: 'rgba(56, 189, 248, 0.24)', dash: [] },
+            { rFactor: 1.31, color: 'rgba(45, 212, 191, 0.25)', dash: [5, 5] },
+            { rFactor: 1.40, color: 'rgba(251, 191, 36, 0.23)', dash: [3, 6] }
         ];
 
         const surveyorSite = { lat: 0.46, lon: -0.22, driftLon: 0.48, driftLat: 0.05 };
         const gnssTripodSite = { lat: 0.24, lon: -0.42, driftLon: 0.48, driftLat: -0.04 };
 
         const uavConfigs = [
-            { rxFactor: 1.14, ryFactor: 0.84, tilt: -0.28, speed: 0.62, offset: 0.7, scale: 0.96, lightColor: '45, 212, 191' },
-            { rxFactor: 1.22, ryFactor: 0.66, tilt: 0.36, speed: -0.54, offset: 2.8, scale: 0.92, lightColor: '56, 189, 248' },
-            { rxFactor: 1.12, ryFactor: 0.92, tilt: 0.14, speed: 0.48, offset: 4.9, scale: 0.88, lightColor: '251, 191, 36' }
+            { rxFactor: 1.14, ryFactor: 0.84, tilt: -0.30, speed: 0.66, fanSpeed: 30, offset: 0.8, scale: 1.0, lightColor: '45, 212, 191' },
+            { rxFactor: 1.21, ryFactor: 0.66, tilt: 0.38, speed: -0.56, fanSpeed: 33, offset: 2.9, scale: 0.96, lightColor: '56, 189, 248' },
+            { rxFactor: 1.08, ryFactor: 0.92, tilt: 0.16, speed: 0.50, fanSpeed: 28, offset: 4.7, scale: 0.92, lightColor: '251, 191, 36' }
         ];
 
         function deg2rad(d) { return (d * Math.PI) / 180; }
@@ -1618,7 +1766,7 @@
 
             if (loadedEarthImage && loadedEarthImage.naturalWidth) {
                 ctx.save();
-                ctx.globalAlpha = 0.22;
+                ctx.globalAlpha = 0.26;
                 const sw = loadedEarthImage.naturalWidth;
                 const sh = loadedEarthImage.naturalHeight;
                 let uShift = ((-rotY / (Math.PI * 2)) % 1 + 1) % 1;
@@ -1771,148 +1919,144 @@
             ctx.restore();
         }
 
-        function drawQuadcopterUav(pt, cfg, t, globeCx, globeCy, globeRadius) {
+        function drawSpinningFanBlade(rx, ry, radiusX, radiusY, spinAngle, lightColor) {
             ctx.save();
-            ctx.translate(pt.x, pt.y);
-            ctx.scale(cfg.scale, cfg.scale);
+            ctx.translate(rx, ry);
 
-            const toGlobeAngle = Math.atan2(globeCy - pt.y, globeCx - pt.x);
-            const distToGlobe = Math.hypot(globeCx - pt.x, globeCy - pt.y);
-            const scanReach = Math.min(46, Math.max(22, distToGlobe - globeRadius * 0.84));
-            const halfSpread = 14.5;
-
-            ctx.save();
-            ctx.rotate(toGlobeAngle);
-
-            const beamGrad = ctx.createLinearGradient(0, 0, scanReach, 0);
-            beamGrad.addColorStop(0.0, `rgba(${cfg.lightColor}, 0.62)`);
-            beamGrad.addColorStop(0.65, `rgba(${cfg.lightColor}, 0.22)`);
-            beamGrad.addColorStop(1.0, `rgba(${cfg.lightColor}, 0.03)`);
-
-            ctx.fillStyle = beamGrad;
+            const blurGrad = ctx.createRadialGradient(0, 0, 0.5, 0, 0, radiusX);
+            blurGrad.addColorStop(0, `rgba(${lightColor}, 0.34)`);
+            blurGrad.addColorStop(0.75, 'rgba(241, 245, 249, 0.20)');
+            blurGrad.addColorStop(1, `rgba(${lightColor}, 0.04)`);
+            ctx.fillStyle = blurGrad;
             ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(scanReach, -halfSpread);
-            ctx.lineTo(scanReach, halfSpread);
-            ctx.closePath();
+            ctx.ellipse(0, 0, radiusX, radiusY, 0, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.68)`;
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(248, 250, 252, 0.55)';
+            ctx.lineWidth = 0.85;
             ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(scanReach, -halfSpread);
-            ctx.moveTo(0, 0);
-            ctx.lineTo(scanReach, halfSpread);
+            ctx.ellipse(0, 0, radiusX, radiusY, 0, 0, Math.PI * 2);
             ctx.stroke();
 
-            ctx.restore();
-
-            const tangentAngle = cfg.speed >= 0 ? toGlobeAngle + Math.PI * 0.5 : toGlobeAngle - Math.PI * 0.5;
-            const bankOffset = Math.sin(t * 2.4 + cfg.offset) * 0.16;
-
-            ctx.save();
-            ctx.rotate(tangentAngle + bankOffset);
-
-            const hoverScale = 1 + Math.sin(t * 3.1 + cfg.offset) * 0.035;
-            ctx.scale(hoverScale, hoverScale);
-
-            const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, 15);
-            glow.addColorStop(0, `rgba(${cfg.lightColor}, 0.34)`);
-            glow.addColorStop(1, `rgba(${cfg.lightColor}, 0)`);
-            ctx.fillStyle = glow;
+            ctx.rotate(spinAngle);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.55;
             ctx.beginPath();
-            ctx.arc(0, 0, 15, 0, Math.PI * 2);
-            ctx.fill();
-
-            const armReach = 8.8;
-            const arms = [
-                [-armReach, -armReach],
-                [armReach, -armReach],
-                [armReach, armReach],
-                [-armReach, armReach]
-            ];
-
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 1.8;
-            arms.forEach(([ax, ay]) => {
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(ax, ay);
-                ctx.stroke();
-            });
-
-            const rotorPhase = t * 34 + cfg.offset;
-            arms.forEach(([ax, ay], idx) => {
-                const spinWidth = 4.6;
-                const spinHeight = 1.4 + 3.1 * Math.abs(Math.sin(rotorPhase + idx * 1.1));
-                ctx.save();
-                ctx.translate(ax, ay);
-                ctx.rotate(idx * (Math.PI / 4));
-
-                ctx.fillStyle = `rgba(${cfg.lightColor}, 0.16)`;
-                ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.65)`;
-                ctx.lineWidth = 0.85;
-                ctx.beginPath();
-                ctx.ellipse(0, 0, spinWidth, spinHeight, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = '#f8fafc';
-                ctx.beginPath();
-                ctx.arc(0, 0, 1.5, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            });
-
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.75)';
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.moveTo(-3.2, -5.2);
-            ctx.lineTo(3.2, -5.2);
-            ctx.moveTo(-3.2, 5.2);
-            ctx.lineTo(3.2, 5.2);
-            ctx.stroke();
-
-            ctx.fillStyle = '#0f172a';
-            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.95)`;
-            ctx.lineWidth = 1.35;
-            ctx.beginPath();
-            ctx.roundRect(-4.8, -3.4, 9.6, 6.8, 2.2);
-            ctx.fill();
+            ctx.moveTo(-radiusX, 0);
+            ctx.lineTo(radiusX, 0);
+            ctx.moveTo(0, -radiusY * 0.85);
+            ctx.lineTo(0, radiusY * 0.85);
             ctx.stroke();
 
             ctx.fillStyle = '#38bdf8';
             ctx.beginPath();
-            ctx.arc(4.2, 0, 1.5, 0, Math.PI * 2);
+            ctx.arc(0, 0, 1.5, 0, Math.PI * 2);
             ctx.fill();
 
-            const strobeOn = Math.sin(t * 7 + cfg.offset) > 0.35;
-            if (strobeOn) {
-                ctx.fillStyle = '#ffffff';
+            ctx.restore();
+        }
+
+        function drawQuadcopterUav(pt, cfg, t, uavAngle) {
+            const hoverY = Math.sin(t * 4.2 + cfg.offset) * 3.0;
+            const hoverX = Math.cos(t * 2.3 + cfg.offset) * 2.0;
+            const flightBank = Math.sin(t * 2.3 + cfg.offset) * 0.16;
+
+            ctx.save();
+            ctx.translate(pt.x + hoverX, pt.y + hoverY);
+            ctx.scale(cfg.scale, cfg.scale);
+
+            const beamLen = 58 + Math.sin(t * 3.0 + cfg.offset) * 4;
+            const halfWidth = 24;
+
+            ctx.save();
+            ctx.rotate(flightBank * 0.4);
+            const triGrad = ctx.createLinearGradient(0, 3, 0, beamLen);
+            triGrad.addColorStop(0.0, `rgba(${cfg.lightColor}, 0.68)`);
+            triGrad.addColorStop(0.58, `rgba(${cfg.lightColor}, 0.28)`);
+            triGrad.addColorStop(1.0, `rgba(${cfg.lightColor}, 0.06)`);
+
+            ctx.fillStyle = triGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, 3);
+            ctx.lineTo(-halfWidth, beamLen);
+            ctx.lineTo(halfWidth, beamLen);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.75)`;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(0, 3);
+            ctx.lineTo(-halfWidth, beamLen);
+            ctx.moveTo(0, 3);
+            ctx.lineTo(halfWidth, beamLen);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.save();
+            ctx.rotate(flightBank);
+
+            const bodyHalo = ctx.createRadialGradient(0, 0, 1, 0, 0, 19);
+            bodyHalo.addColorStop(0, `rgba(${cfg.lightColor}, 0.36)`);
+            bodyHalo.addColorStop(1, `rgba(${cfg.lightColor}, 0)`);
+            ctx.fillStyle = bodyHalo;
+            ctx.beginPath();
+            ctx.arc(0, 0, 19, 0, Math.PI * 2);
+            ctx.fill();
+
+            const armEnds = [
+                { x: -11.5, y: -5.5 },
+                { x: 11.5, y: -5.5 },
+                { x: -10.0, y: 2.5 },
+                { x: 10.0, y: 2.5 }
+            ];
+
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.65;
+            armEnds.forEach(arm => {
                 ctx.beginPath();
-                ctx.arc(-2.2, 0, 1.3, 0, Math.PI * 2);
-                ctx.fill();
-            }
+                ctx.moveTo(0, -1);
+                ctx.lineTo(arm.x, arm.y);
+                ctx.stroke();
+            });
+
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = `rgba(${cfg.lightColor}, 0.98)`;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.roundRect(-5.2, -3.5, 10.4, 6.5, 2.5);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.arc(0, -0.5, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            armEnds.forEach((arm, idx) => {
+                const dir = idx % 2 === 0 ? 1 : -1;
+                const spinAngle = t * cfg.fanSpeed * dir + idx * 1.15;
+                drawSpinningFanBlade(arm.x, arm.y - 1.6, 7.2, 2.5, spinAngle, cfg.lightColor);
+            });
 
             ctx.restore();
             ctx.restore();
         }
 
         function drawSphericalRasterGlobe(cx, cy, radius, rotY, t) {
-            const outerAtmo = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.22);
-            outerAtmo.addColorStop(0, 'rgba(125, 211, 252, 0.35)');
-            outerAtmo.addColorStop(0.45, 'rgba(56, 189, 248, 0.14)');
+            const outerAtmo = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.26);
+            outerAtmo.addColorStop(0, 'rgba(125, 211, 252, 0.42)');
+            outerAtmo.addColorStop(0.45, 'rgba(56, 189, 248, 0.18)');
             outerAtmo.addColorStop(1, 'rgba(2, 6, 23, 0)');
             ctx.fillStyle = outerAtmo;
             ctx.beginPath();
-            ctx.arc(cx, cy, radius * 1.22, 0, Math.PI * 2);
+            ctx.arc(cx, cy, radius * 1.26, 0, Math.PI * 2);
             ctx.fill();
 
             outerCelestialTracks.forEach(trk => {
                 ctx.save();
                 ctx.strokeStyle = trk.color;
-                ctx.lineWidth = 1;
+                ctx.lineWidth = 1.1;
                 if (trk.dash.length) ctx.setLineDash(trk.dash);
                 ctx.beginPath();
                 ctx.arc(cx, cy, radius * trk.rFactor, 0, Math.PI * 2);
@@ -1926,7 +2070,7 @@
                 ctx.translate(cx, cy);
                 ctx.rotate(ring.tilt);
                 ctx.strokeStyle = ring.color;
-                ctx.lineWidth = 1.15;
+                ctx.lineWidth = 1.25;
                 ctx.beginPath();
                 ctx.ellipse(0, 0, radius * ring.rxFactor, radius * ring.ryFactor, 0, 0, Math.PI * 2);
                 ctx.stroke();
@@ -1980,7 +2124,7 @@
                 const ly = Math.sin(uavAngle) * ry;
                 const ux = cx + lx * Math.cos(cfg.tilt) - ly * Math.sin(cfg.tilt);
                 const uy = cy + lx * Math.sin(cfg.tilt) + ly * Math.cos(cfg.tilt);
-                drawQuadcopterUav({ x: ux, y: uy }, cfg, t, cx, cy, radius);
+                drawQuadcopterUav({ x: ux, y: uy }, cfg, t, uavAngle);
             });
         }
 
@@ -1988,7 +2132,7 @@
             const t = (timeMs || 0) * 0.001;
             ctx.clearRect(0, 0, width, height);
 
-            const bgGrad = ctx.createRadialGradient(width * 0.78, height * 0.45, 30, width * 0.62, height * 0.5, Math.max(width, height));
+            const bgGrad = ctx.createRadialGradient(width * 0.84, height * 0.45, 30, width * 0.62, height * 0.5, Math.max(width, height));
             bgGrad.addColorStop(0, '#07172e');
             bgGrad.addColorStop(0.6, '#030a18');
             bgGrad.addColorStop(1, '#020617');
@@ -1997,12 +2141,13 @@
 
             stars.forEach(s => drawNaturalStar(s, t));
 
+            const isDesktopWide = width >= 1180;
             const isMobile = width < 860;
-            const cx = isMobile ? width * 0.5 : width * 0.78;
-            const cy = isMobile ? height * 0.46 : height * 0.46;
+            const cx = isMobile ? width * 0.5 : (isDesktopWide ? width * 0.845 : width * 0.78);
+            const cy = isMobile ? height * 0.46 : height * 0.44;
             const radius = isMobile
-                ? Math.min(width, height) * 0.255
-                : Math.min(width * 0.155, height * 0.29);
+                ? Math.min(width, height) * 0.30
+                : Math.min(width * 0.178, height * 0.34);
             const rotY = t * 0.32;
 
             drawSphericalRasterGlobe(cx, cy, radius, rotY, t);
@@ -2053,18 +2198,10 @@
                     { label: "18. Proposed Wet Weather Channel Map", src: "18. Proposed Wet Weather Channel Map.jpg" },
                     { label: "19. Proposed Waste Water Treatment Loc Map", src: "19. Proposed Waste Water Treatment Loc Map.jpg" },
                     { label: "20. Proposed Land Use Plan Map", src: "20. Proposed Land Use Plan Map.jpg" },
-                    { label: "22. Proposed Hydraulic Profile Map", src: "22. Proposed Hydraulic Profile Map.jpg" },
-                    { label: "Field Data 10", src: "Field Data 10.jpeg" },
-                    { label: "Field Data 11", src: "Field Data 11.jpeg" },
-                    { label: "Field Data 13", src: "Field Data 13.jpeg" },
-                    { label: "Field Data 17", src: "Field Data 17.jpeg" },
-                    { label: "Field Data 18", src: "Field Data 18.jpeg" },
-                    { label: "Field Data 19", src: "Field Data 19.jpeg" },
-                    { label: "Field Data 21", src: "Field Data 21.jpeg" },
-                    { label: "Field Data 22", src: "Field Data 22.jpeg" }
+                    { label: "22. Proposed Hydraulic Profile Map", src: "22. Proposed Hydraulic Profile Map.jpg" }
                 ],
-                scope: "Master plan cartography including existing settlements, regional & detailed surface geology, regional soil, slope, seismic zoning, general geographical map, proposed phases, zoning map, cities map, sectors, primary & secondary roads, transit service, drainage network, wet weather channel, WWTP location, land use plan, hydraulic profile, and field survey records.",
-                formats: "Master Plan Map Series, Land Use & Engineering Zoning Visuals, Field Data (.JPEG)."
+                scope: "Master plan cartography including existing settlements, regional & detailed surface geology, regional soil, slope, seismic zoning, general geographical map, proposed phases, zoning map, cities map, sectors, primary & secondary roads, transit service, drainage network, wet weather channel, WWTP location, land use plan, and hydraulic profile.",
+                formats: "Master Plan Map Series, Land Use & Engineering Zoning Visuals."
             },
             p13: {
                 title: "Agro-Climatic Biofuel Crop Suitability (Jatropha & Pongamia)",
@@ -2388,6 +2525,7 @@
 
         function openModal(id) {
             const p = projectData[id];
+            if (!p) return;
             document.getElementById('mTitle').innerText = p.title;
             document.getElementById('mMeta').innerText = p.meta;
             setModalImage(p.img);
@@ -2467,11 +2605,16 @@
             document.getElementById('projectModal').style.display = 'flex';
             resetZoom();
         }
+
         function closeModal() {
             document.querySelectorAll('#mVideosWrap video').forEach(v => v.pause());
             document.getElementById('projectModal').style.display = 'none';
         }
-        function closeModalOnBg(e) { if (e.target.id === 'projectModal') closeModal(); }
+
+        function closeModalOnBg(e) {
+            if (e.target.id === 'projectModal') closeModal();
+        }
+
         function zoomMap(step) {
             const viewport = document.getElementById('mViewport');
             const prevZoom = currentZoom;
@@ -2489,6 +2632,7 @@
                 });
             }
         }
+
         function resetZoom() {
             currentZoom = 1;
             applyMapDimensions();
