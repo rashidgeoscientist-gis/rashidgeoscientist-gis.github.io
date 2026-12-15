@@ -1152,7 +1152,7 @@
     <section id="projects">
         <div class="section-header">
             <h2 class="section-title">Interactive Geological & Geospatial Project Gallery</h2>
-            <p class="section-subtitle">Inspect geological & geospatial deliverables with multi-map switching, direct KML/KMZ, PPTX & ZIP downloads, and zoom + scroll controls (37+ successful global projects).</p>
+            <p class="section-subtitle">Inspect geological & geospatial deliverables with multi-map switching, direct KML/KMZ, PPTX, PDF, DOC & TXT downloads, and zoom + scroll controls (37+ successful global projects).</p>
         </div>
 
         <div class="filter-buttons">
@@ -1273,7 +1273,7 @@
                     <h3>Hydrothermal Alteration & Mineral Identification</h3>
                     <p>Remote sensing & GIS mineral identification (PCA, band ratios, Landsat-8 & Sentinel-2, Li pegmatites, DEM, geology, spatial layers & report) for 27.06 km² AOI.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + KMZ Download</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + KMZ & PDF</span></div>
             </div>
 
             <div class="project-card" data-category="terrain" onclick="openModal('p7')">
@@ -1386,7 +1386,7 @@
                     <h3>EnMAP-Box Hyperspectral Data Workflows & Mineral Mapping</h3>
                     <p>End-to-end hyperspectral workflows in EnMAP-Box covering data preprocessing, mineral mapping via spectral libraries and spectral matching, and pixel-based classification.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + Zoom</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + PDF Report</span></div>
             </div>
 
             <div class="project-card" data-category="infra" onclick="openModal('p5')">
@@ -1408,7 +1408,7 @@
                     <h3>Manuscript Assessment & Blog Post Analysis</h3>
                     <p>Assessment of manuscript and blog post for factual accuracy, conceptual coherence, introduction, and Omdena documentation.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Preview + Zoom</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Preview + DOC/DOCX</span></div>
             </div>
 
             <div class="project-card" data-category="rs" onclick="openModal('p6')">
@@ -1429,7 +1429,7 @@
                     <h3>6-Year Spatiotemporal Hail Weather Analysis</h3>
                     <p>Spatiotemporal analysis of hail and high-wind events in New Mexico including event locations, yearly distribution, trend analysis, graphs, KDE hotspots, and dataset.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>10 Maps + Zoom</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>10 Maps + PDF Report</span></div>
             </div>
 
             <div class="project-card" data-category="mineral" onclick="openModal('p8')">
@@ -1471,7 +1471,7 @@
                     <h3>Remote Sensing & Mineral Exploration – Online Training</h3>
                     <p>Designed and delivered a client-based online training course with PowerPoint presentations, learning guides, and hands-on workflows in preprocessing, band ratios, PCA, Crosta, and spectral analysis across ArcGIS, QGIS, and ENVI.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Visuals + PPTX Download</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>PPTX + PDF + TXT</span></div>
             </div>
 
             <div class="project-card" data-category="rs" onclick="openModal('p11')">
@@ -1492,7 +1492,7 @@
                     <h3>Google Earth Engine: Snow Cover Duration & Hydrology</h3>
                     <p>Executed custom GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + Zoom</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + TXT Script</span></div>
             </div>
         </div>
     </section>
@@ -2592,10 +2592,11 @@
                     "Different_Minerals.kmz",
                     "Gold_Deposits.kmz",
                     "Important lithology.kmz",
-                    "Project_Boundary.kmz"
+                    "Project_Boundary.kmz",
+                    "Mineral_Alteration_Technical_Report.pdf"
                 ],
-                scope: "Conducted remote sensing and GIS-based hydrothermal alteration, mineral exploration, and lithological mapping (band ratios, PCA, Landsat-8 & Sentinel-2 composites, Li pegmatites, gold/copper/lepidolite/spodumene targets, DEM, and geology) for the 27.06 km² AOI, complete with downloadable KMZ layers.",
-                formats: "Thematic Maps (.JPG / .PNG), KMZ Layers."
+                scope: "Conducted remote sensing and GIS-based hydrothermal alteration, mineral exploration, and lithological mapping (band ratios, PCA, Landsat-8 & Sentinel-2 composites, Li pegmatites, gold/copper/lepidolite/spodumene targets, DEM, and geology) for the 27.06 km² AOI, complete with downloadable KMZ layers and technical report.",
+                formats: "Thematic Maps (.JPG / .PNG), KMZ Layers, Technical Report (.PDF)."
             },
             p7: {
                 title: "Historic Waterfront Map Georeferencing",
@@ -2670,7 +2671,7 @@
                 meta: "Hyperspectral Remote Sensing | Mineral Exploration",
                 img: "Enmap box.jpg",
                 maps: [{ label: "EnMAP-Box Mineral Map (Enmap box.jpg)", src: "Enmap box.jpg" }],
-                files: [],
+                files: ["EnMAP-Box_Hyperspectral_Mineral_Report.pdf"],
                 scope: "EnMAP-Box and hyperspectral data workflows supporting the full process, including data preprocessing, mineral mapping using spectral libraries and spectral matching techniques, and pixel-based classification.",
                 formats: "EnMAP-Box Map (.JPG), Technical Report (.PDF), Spectral Signatures."
             },
@@ -2679,9 +2680,9 @@
                 meta: "Peer Review & Omdena | Technical Writing",
                 img: "Blog Post.jpeg",
                 maps: [{ label: "Blog Post", src: "Blog Post.jpeg" }],
-                files: [],
+                files: ["Manuscript_Blog_Assessment.docx", "Omdena_Documentation.doc"],
                 scope: "Assessed manuscript and blog post for factual and conceptual accuracy, argument coherence, introduction draft, and Omdena project documentation.",
-                formats: "Blog Post Visual (.JPEG), Word Documents (.DOCX)."
+                formats: "Blog Post Visual (.JPEG), Word Documents (.DOCX / .DOC)."
             },
             p6: {
                 title: "6-Year Spatiotemporal Hail Weather Analysis",
@@ -2699,9 +2700,9 @@
                     { label: "Yearly Spatial Distribution (Hail)", src: "Yearly Spatial Distribution of Hail Events of New Mexico.jpg" },
                     { label: "Graph", src: "Graph.jpeg" }
                 ],
-                files: [],
+                files: ["Hail_Weather_Analysis_Summary.pdf"],
                 scope: "6-year spatiotemporal and trend analysis of hail and high-wind severe weather events across New Mexico, including event distribution maps, yearly spatial patterns, magnitude-based trends, statistical graphs, Kernel Density Estimation (KDE) hotspots, and storm dataset.",
-                formats: "Thematic Maps (.JPG / .JPEG), Storm Dataset (Strom Data.csv)."
+                formats: "Thematic Maps (.JPG / .JPEG), Storm Dataset (Strom Data.csv), Analysis Report (.PDF)."
             },
             p8: {
                 title: "Gold Placer Searching Points & Regional Mapping",
@@ -2727,17 +2728,19 @@
                 ],
                 files: [
                     "Chapter01_IntroGIS.pptx",
-                    "Electromagnetic Radiation_DataModels_Introduction.pptx"
+                    "Electromagnetic Radiation_DataModels_Introduction.pptx",
+                    "Remote_Sensing_Mineral_Exploration_Guide.pdf",
+                    "Training_Syllabus_Notes.txt"
                 ],
                 scope: "Designed and delivered a comprehensive online training course, including downloadable PowerPoint presentations (Chapter01_IntroGIS.pptx and Electromagnetic Radiation_DataModels_Introduction.pptx), instructional materials, and practical guidance on remote sensing fundamentals, satellite image preprocessing, band ratios, PCA, Crosta technique, and spectral analysis using ArcGIS, QGIS, and ENVI.",
-                formats: "Visuals (.JPEG), PowerPoint Presentations (.PPTX), Instructional Guides."
+                formats: "Visuals (.JPEG), PowerPoint Presentations (.PPTX), Instructional Guides (.PDF / .TXT)."
             },
             p11: {
                 title: "Google Earth Engine: Snow Cover & Hydrology",
                 meta: "British Columbia, Canada (~1000 km²) | GEE",
                 img: "Snow Cover.jpeg",
                 maps: [{ label: "Snow Cover Map (Snow Cover.jpeg)", src: "Snow Cover.jpeg" }],
-                files: [],
+                files: ["Snow_Cover_Hydrology_GEE_Script.txt"],
                 scope: "Executed GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).",
                 formats: "Snow Cover Map (.JPEG), GEE Script (.TXT), GeoTIFFs, Hydrographs."
             }
@@ -2898,13 +2901,16 @@
 
             const downloadableFiles = (p.files || []).filter(fileName => {
                 const ext = fileName.split('.').pop().toLowerCase();
-                return ['kml', 'kmz', 'ppt', 'pptx', 'zip'].includes(ext);
+                return ['kml', 'kmz', 'ppt', 'pptx', 'zip', 'pdf', 'doc', 'docx', 'txt'].includes(ext);
             });
 
             if (downloadableFiles.length > 0) {
                 const typesPresent = [];
                 if (downloadableFiles.some(f => ['kml', 'kmz'].includes(f.split('.').pop().toLowerCase()))) typesPresent.push('KML/KMZ');
                 if (downloadableFiles.some(f => ['ppt', 'pptx'].includes(f.split('.').pop().toLowerCase()))) typesPresent.push('PPTX');
+                if (downloadableFiles.some(f => f.split('.').pop().toLowerCase() === 'pdf')) typesPresent.push('PDF');
+                if (downloadableFiles.some(f => ['doc', 'docx'].includes(f.split('.').pop().toLowerCase()))) typesPresent.push('DOC/DOCX');
+                if (downloadableFiles.some(f => f.split('.').pop().toLowerCase() === 'txt')) typesPresent.push('TXT');
                 if (downloadableFiles.some(f => f.split('.').pop().toLowerCase() === 'zip')) typesPresent.push('ZIP');
 
                 filesHeading.innerText = `Project Files (${typesPresent.join(' • ')} Download)`;
