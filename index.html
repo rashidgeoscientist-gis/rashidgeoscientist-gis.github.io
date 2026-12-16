@@ -1184,7 +1184,7 @@
     <section id="projects">
         <div class="section-header">
             <h2 class="section-title">Interactive Geological & Geospatial Project Gallery</h2>
-            <p class="section-subtitle">Inspect geological & geospatial deliverables with multi-map switching, read-only PDF/DOC/TXT viewers (no download), KML/KMZ/PPTX/ZIP downloads, and zoom + scroll controls (37+ successful global projects).</p>
+            <p class="section-subtitle">Inspect geological & geospatial deliverables with multi-map switching, read-only PDF/DOC/TXT viewers (no download), KML/KMZ/PPTX/ZIP/ECW/CSV downloads, and zoom + scroll controls (37+ successful global projects).</p>
         </div>
 
         <div class="filter-buttons">
@@ -1327,7 +1327,7 @@
                     <h3>Historic Waterfront Map Georeferencing</h3>
                     <p>Georeferencing historic Newport maps (1850–1950) with visual overlays, historical comparison maps, downloadable KMZ layers, PPTX presentation, ECW ZIP archive, and videos.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>KMZ + PPTX + ZIP</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>KMZ + PPTX + ECW ZIP</span></div>
             </div>
 
             <div class="project-card" data-category="mineral" onclick="openModal('p1')">
@@ -1461,7 +1461,7 @@
                     <h3>6-Year Spatiotemporal Hail Weather Analysis</h3>
                     <p>Spatiotemporal analysis of hail and high-wind events in New Mexico including event locations, yearly distribution, trend analysis, graphs, KDE hotspots, and dataset.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>10 Maps + Read-Only PDF</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>10 Maps + CSV Download</span></div>
             </div>
 
             <div class="project-card" data-category="mineral" onclick="openModal('p8')">
@@ -1503,7 +1503,7 @@
                     <h3>Remote Sensing & Mineral Exploration – Online Training</h3>
                     <p>Designed and delivered a client-based online training course with PowerPoint presentations, learning guides, and hands-on workflows in preprocessing, band ratios, PCA, Crosta, and spectral analysis across ArcGIS, QGIS, and ENVI.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>PPTX + Read-Only PDF/TXT</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>3 Visuals + PPTX Download</span></div>
             </div>
 
             <div class="project-card" data-category="rs" onclick="openModal('p11')">
@@ -1590,7 +1590,7 @@
     </section>
 
     <footer>
-        <p>© 2026 Rashid Menhas | Geologist & GIS/Remote Sensing Specialist • Live View-Only Portfolio</p>
+        <p>© 2026 Rashid Menhas | Geologist & GIS/Remote Sensing Specialist • Geospatial Portfolio</p>
     </footer>
 
     <!-- Expertise 2-Photo Viewer & Upload Modal -->
@@ -1637,7 +1637,6 @@
             <h3 class="modal-title" id="mTitle">Project Title</h3>
             <div class="modal-meta-row">
                 <div class="modal-meta" id="mMeta">Location & Category</div>
-                <span class="view-only-pill">Live View-Only Inspection</span>
             </div>
 
             <div class="map-switcher" id="mMapSwitcher"></div>
@@ -2633,7 +2632,7 @@
                     "Gold_Deposits.kmz",
                     "Important lithology.kmz",
                     "Project_Boundary.kmz",
-                    "Mineral_Alteration_Technical_Report.pdf"
+                    "Project Report.pdf"
                 ],
                 scope: "Conducted remote sensing and GIS-based hydrothermal alteration, mineral exploration, and lithological mapping (band ratios, PCA, Landsat-8 & Sentinel-2 composites, Li pegmatites, gold/copper/lepidolite/spodumene targets, DEM, and geology) for the 27.06 km² AOI, complete with downloadable KMZ layers and read-only technical report.",
                 formats: "Thematic Maps (.JPG / .PNG), KMZ Layers, Read-Only Technical Report (.PDF)."
@@ -2711,7 +2710,7 @@
                 meta: "Hyperspectral Remote Sensing | Mineral Exploration",
                 img: "Enmap box.jpg",
                 maps: [{ label: "EnMAP-Box Mineral Map (Enmap box.jpg)", src: "Enmap box.jpg" }],
-                files: ["EnMAP-Box_Hyperspectral_Mineral_Report.pdf"],
+                files: ["Report.pdf"],
                 scope: "EnMAP-Box and hyperspectral data workflows supporting the full process, including data preprocessing, mineral mapping using spectral libraries and spectral matching techniques, and pixel-based classification.",
                 formats: "EnMAP-Box Map (.JPG), Read-Only Technical Report (.PDF), Spectral Signatures."
             },
@@ -2720,9 +2719,9 @@
                 meta: "Peer Review & Omdena | Technical Writing",
                 img: "Blog Post.jpeg",
                 maps: [{ label: "Blog Post", src: "Blog Post.jpeg" }],
-                files: ["Manuscript_Blog_Assessment.docx", "Omdena_Documentation.doc"],
+                files: ["Introduction.docx", "Omdena_01_Doc.docx"],
                 scope: "Assessed manuscript and blog post for factual and conceptual accuracy, argument coherence, introduction draft, and Omdena project documentation.",
-                formats: "Blog Post Visual (.JPEG), Read-Only Word Documents (.DOCX / .DOC)."
+                formats: "Blog Post Visual (.JPEG), Read-Only Word Documents (.DOCX)."
             },
             p6: {
                 title: "6-Year Spatiotemporal Hail Weather Analysis",
@@ -2740,9 +2739,9 @@
                     { label: "Yearly Spatial Distribution (Hail)", src: "Yearly Spatial Distribution of Hail Events of New Mexico.jpg" },
                     { label: "Graph", src: "Graph.jpeg" }
                 ],
-                files: ["Hail_Weather_Analysis_Summary.pdf"],
+                files: ["Storm Data.csv"],
                 scope: "6-year spatiotemporal and trend analysis of hail and high-wind severe weather events across New Mexico, including event distribution maps, yearly spatial patterns, magnitude-based trends, statistical graphs, Kernel Density Estimation (KDE) hotspots, and storm dataset.",
-                formats: "Thematic Maps (.JPG / .JPEG), Storm Dataset (Strom Data.csv), Read-Only Analysis Report (.PDF)."
+                formats: "Thematic Maps (.JPG / .JPEG), Storm Dataset (Storm Data.csv)."
             },
             p8: {
                 title: "Gold Placer Searching Points & Regional Mapping",
@@ -2768,29 +2767,26 @@
                 ],
                 files: [
                     "Chapter01_IntroGIS.pptx",
-                    "Electromagnetic Radiation_DataModels_Introduction.pptx",
-                    "Remote_Sensing_Mineral_Exploration_Guide.pdf",
-                    "Training_Syllabus_Notes.txt"
+                    "Electromagnetic Radiation_DataModels_Introduction.pptx"
                 ],
-                scope: "Designed and delivered a comprehensive online training course, including downloadable PowerPoint presentations (Chapter01_IntroGIS.pptx and Electromagnetic Radiation_DataModels_Introduction.pptx), read-only learning guides, and practical guidance on remote sensing fundamentals, satellite image preprocessing, band ratios, PCA, Crosta technique, and spectral analysis using ArcGIS, QGIS, and ENVI.",
-                formats: "Visuals (.JPEG), PowerPoint Presentations (.PPTX), Read-Only Guides (.PDF / .TXT)."
+                scope: "Designed and delivered a comprehensive online training course, including downloadable PowerPoint presentations (Chapter01_IntroGIS.pptx and Electromagnetic Radiation_DataModels_Introduction.pptx) and practical guidance on remote sensing fundamentals, satellite image preprocessing, band ratios, PCA, Crosta technique, and spectral analysis using ArcGIS, QGIS, and ENVI.",
+                formats: "Visuals (.JPEG), PowerPoint Presentations (.PPTX)."
             },
             p11: {
                 title: "Google Earth Engine: Snow Cover & Hydrology",
                 meta: "British Columbia, Canada (~1000 km²) | GEE",
                 img: "Snow Cover.jpeg",
                 maps: [{ label: "Snow Cover Map (Snow Cover.jpeg)", src: "Snow Cover.jpeg" }],
-                files: ["Snow_Cover_Hydrology_GEE_Script.txt"],
+                files: ["Snow_Cover_GEE001.txt"],
                 scope: "Executed GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).",
                 formats: "Snow Cover Map (.JPEG), Read-Only GEE Script (.TXT), GeoTIFFs, Hydrographs."
             }
         };
 
         const readOnlyTextNotes = {
-            "Manuscript_Blog_Assessment.docx": "MANUSCRIPT & BLOG POST EVALUATION (READ-ONLY PREVIEW)\n\n• Factual & Conceptual Accuracy: Verified technical claims across remote sensing, spatial modeling, and environmental assessment sections.\n• Structural & Narrative Flow: Refined introduction framing, problem statement clarity, and section transitions.\n• Omdena Documentation Alignment: Standardized terminology and technical summaries for collaborative reporting.\n\n(Download disabled for DOC/DOCX files — View & Read only.)",
-            "Omdena_Documentation.doc": "OMDENA TECHNICAL DOCUMENTATION REVIEW (READ-ONLY PREVIEW)\n\n• Reviewed project methodology notes, dataset descriptions, and analytical findings for consistency.\n• Recommended clear distinction between raw satellite inputs, processed indices, and validation observations.\n\n(Download disabled for DOC/DOCX files — View & Read only.)",
-            "Training_Syllabus_Notes.txt": "REMOTE SENSING & MINERAL EXPLORATION — SYLLABUS NOTES (READ-ONLY PREVIEW)\n\nModule 1: Satellite Sensor Fundamentals & Preprocessing (Landsat 8/9, Sentinel-2, ASTER)\nModule 2: Band Ratios & Hydrothermal Alteration Indices (Iron oxide, Clay/OH, Carbonate)\nModule 3: Principal Component Analysis (PCA) & Crosta Feature Selection\nModule 4: Spectral Library Matching, Classification & Map Layout in ArcGIS, QGIS & ENVI\n\n(Download disabled for TXT/Notepad files — View & Read only.)",
-            "Snow_Cover_Hydrology_GEE_Script.txt": "GOOGLE EARTH ENGINE — SNOW COVER & HYDROLOGY WORKFLOW (READ-ONLY PREVIEW)\n\n• AOI: British Columbia, Canada (~1,000 km²)\n• Time Span: 2015–2020\n• Datasets Used: MOD10A1 (Snow Cover), CHIRPS (Precipitation), MODIS NDVI, SRTM DEM\n• Outputs: Snow cover persistence metrics, seasonal trends, and hydrological response indicators.\n\n(Download disabled for TXT/Notepad files — View & Read only.)"
+            "Introduction.docx": "INTRODUCTION & MANUSCRIPT DRAFT (READ-ONLY PREVIEW)\n\n• Reviewed introductory framing, research context, and technical clarity across geospatial and earth-science sections.\n• Ensured consistent terminology across methodology, study area, and analytical workflows.\n\n(Download disabled for DOC/DOCX files — View & Read only.)",
+            "Omdena_01_Doc.docx": "OMDENA TECHNICAL DOCUMENTATION (READ-ONLY PREVIEW)\n\n• Structured project documentation covering geospatial workflows, spatial datasets, analytical steps, and technical findings.\n• Standardized section organization for collaborative review and reporting.\n\n(Download disabled for DOC/DOCX files — View & Read only.)",
+            "Snow_Cover_GEE001.txt": "GOOGLE EARTH ENGINE — SNOW COVER & HYDROLOGY SCRIPT (READ-ONLY PREVIEW)\n\n• AOI: British Columbia, Canada (~1,000 km²)\n• Time Span: 2015–2020\n• Datasets: MOD10A1 (Snow Cover), CHIRPS (Precipitation), MODIS NDVI, SRTM DEM\n• Workflow: Snow cover persistence metrics, seasonal trend analysis, and hydrological evaluation.\n\n(Download disabled for TXT/Notepad files — View & Read only.)"
         };
 
         let currentZoom = 1;
@@ -2854,9 +2850,9 @@
 
         function escapeHtml(str) {
             return String(str)
-                .replace(/&/g, '&')
-                .replace(/</g, '<')
-                .replace(/>/g, '>');
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
         }
 
         function isReadOnlyNoDownloadExt(ext) {
@@ -2865,7 +2861,6 @@
 
         function triggerDownload(fileName) {
             const ext = fileName.split('.').pop().toLowerCase();
-            // Strictly block download for PDF, DOC/DOCX, and TXT/Notepad files
             if (isReadOnlyNoDownloadExt(ext)) return;
 
             const encodedUrl = encodeURI(fileName);
@@ -2877,11 +2872,55 @@
             document.body.removeChild(link);
         }
 
+        function extractReadableTextFromDocxBuffer(arrayBuffer) {
+            try {
+                const bytes = new Uint8Array(arrayBuffer);
+                const target = 'word/document.xml';
+
+                for (let i = 0; i < bytes.length - 30; i++) {
+                    if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x03 && bytes[i + 3] === 0x04) {
+                        const compMethod = bytes[i + 8] | (bytes[i + 9] << 8);
+                        const compSize = (bytes[i + 18]) | (bytes[i + 19] << 8) | (bytes[i + 20] << 16) | (bytes[i + 21] << 24);
+                        const nameLen = bytes[i + 26] | (bytes[i + 27] << 8);
+                        const extraLen = bytes[i + 28] | (bytes[i + 29] << 8);
+                        const nameStart = i + 30;
+                        const nameEnd = nameStart + nameLen;
+                        if (nameEnd <= bytes.length) {
+                            const fname = new TextDecoder().decode(bytes.slice(nameStart, nameEnd));
+                            if (fname === target) {
+                                const dataStart = nameEnd + extraLen;
+                                const dataEnd = dataStart + compSize;
+                                const slice = bytes.slice(dataStart, dataEnd);
+                                if (compMethod === 0) {
+                                    return Promise.resolve(parseWordXmlText(new TextDecoder().decode(slice)));
+                                } else if (compMethod === 8 && typeof DecompressionStream !== 'undefined') {
+                                    return new Response(new Blob([slice]).stream().pipeThrough(new DecompressionStream('deflate-raw')))
+                                        .text()
+                                        .then(parseWordXmlText);
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (_) {}
+            return Promise.resolve('');
+        }
+
+        function parseWordXmlText(xmlStr) {
+            const withBreaks = xmlStr
+                .replace(/<\/w:p>/g, '\n')
+                .replace(/<w:tab\/>/g, '\t')
+                .replace(/<[^>]+>/g, '');
+            const tmp = document.createElement('textarea');
+            tmp.innerHTML = withBreaks;
+            return tmp.value.replace(/\n{3,}/g, '\n\n').trim();
+        }
+
         function renderReadOnlyFileViewer(fileName, ext, stage) {
             const encodedUrl = encodeURI(fileName);
 
             if (ext === 'pdf') {
-                // Embedded PDF reader without download attribute/button; if local file is missing or blocked, shows fallback note
                 stage.innerHTML = `
                     <div style="color:#99f6e4; font-size:0.78rem; font-weight:700; margin-bottom:8px;">
                         Read-Only PDF Reader • Download Disabled
@@ -2899,9 +2938,8 @@
                 return;
             }
 
-            // TXT / Notepad or DOC / DOCX read-only text reader
             const fallbackText = readOnlyTextNotes[fileName] ||
-                `READ-ONLY DOCUMENT PREVIEW\n\nFile: ${fileName}\nFormat: ${ext.toUpperCase()}\n\nView & read mode enabled. Direct downloading is disabled for PDF, DOC/DOCX, and Notepad (.TXT) files.`;
+                `READ-ONLY DOCUMENT VIEWER\n\nFile: ${fileName}\nFormat: ${ext.toUpperCase()}\n\nView & read mode enabled for PDF, DOC/DOCX, and Notepad (.TXT) files; download is disabled.`;
 
             stage.innerHTML = `
                 <div style="color:#99f6e4; font-size:0.78rem; font-weight:700; margin-bottom:8px;">
@@ -2922,9 +2960,36 @@
                             box.textContent = rawText;
                         }
                     })
-                    .catch(() => {
-                        // Keep fallback text if opened via file:// or file not yet placed alongside HTML
-                    });
+                    .catch(() => {});
+            } else if (ext === 'docx') {
+                fetch(encodedUrl)
+                    .then(res => {
+                        if (!res.ok) throw new Error('Not found');
+                        return res.arrayBuffer();
+                    })
+                    .then(extractReadableTextFromDocxBuffer)
+                    .then(extracted => {
+                        const box = document.getElementById('mReadOnlyTextBox');
+                        if (box && extracted && extracted.length > 0) {
+                            box.textContent = extracted;
+                        }
+                    })
+                    .catch(() => {});
+            } else if (ext === 'doc') {
+                fetch(encodedUrl)
+                    .then(res => {
+                        if (!res.ok) throw new Error('Not found');
+                        return res.arrayBuffer();
+                    })
+                    .then(buf => {
+                        const raw = new TextDecoder('latin1').decode(new Uint8Array(buf));
+                        const cleaned = raw.replace(/[^\x20-\x7E\r\n\t]+/g, ' ').replace(/ {2,}/g, ' ').trim();
+                        const box = document.getElementById('mReadOnlyTextBox');
+                        if (box && cleaned.length > 40) {
+                            box.textContent = cleaned.slice(0, 12000);
+                        }
+                    })
+                    .catch(() => {});
             }
         }
 
@@ -3015,14 +3080,14 @@
 
             const supportedFiles = (p.files || []).filter(fileName => {
                 const ext = fileName.split('.').pop().toLowerCase();
-                return ['kml', 'kmz', 'ppt', 'pptx', 'zip', 'pdf', 'doc', 'docx', 'txt'].includes(ext);
+                return ['kml', 'kmz', 'ppt', 'pptx', 'zip', 'ecw', 'csv', 'pdf', 'doc', 'docx', 'txt'].includes(ext);
             });
 
             if (supportedFiles.length > 0) {
                 const labelsPresent = [];
                 if (supportedFiles.some(f => ['kml', 'kmz'].includes(f.split('.').pop().toLowerCase()))) labelsPresent.push('KML/KMZ Download');
                 if (supportedFiles.some(f => ['ppt', 'pptx'].includes(f.split('.').pop().toLowerCase()))) labelsPresent.push('PPTX Download');
-                if (supportedFiles.some(f => f.split('.').pop().toLowerCase() === 'zip')) labelsPresent.push('ZIP Download');
+                if (supportedFiles.some(f => ['zip', 'ecw', 'csv'].includes(f.split('.').pop().toLowerCase()))) labelsPresent.push('ZIP/ECW/CSV Download');
                 if (supportedFiles.some(f => ['pdf', 'doc', 'docx', 'txt'].includes(f.split('.').pop().toLowerCase()))) labelsPresent.push('PDF/DOC/TXT Read-Only');
 
                 filesHeading.innerText = `Project Files (${labelsPresent.join(' • ')})`;
