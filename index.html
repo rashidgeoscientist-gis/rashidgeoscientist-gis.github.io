@@ -47,7 +47,7 @@
             pointer-events: none;
         }
 
-        nav, header, section, .stats-bar, footer, .modal-overlay {
+        nav, header, section, .stats-bar, footer, .modal-overlay, .scroll-explore-wrap, .section-rail-nav {
             position: relative;
             z-index: 1;
         }
@@ -105,7 +105,7 @@
             grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.85fr);
             gap: 28px;
             align-items: center;
-            padding: 44px 5% 28px;
+            padding: 44px 5% 18px;
             max-width: 1380px;
             margin: 0 auto;
         }
@@ -134,16 +134,26 @@
 
         .home-inner-grid {
             display: grid;
-            grid-template-columns: 210px minmax(0, 1fr);
+            grid-template-columns: minmax(220px, 0.88fr) minmax(0, 1.12fr);
             gap: 24px;
-            align-items: start;
+            align-items: stretch;
         }
 
+        .intro-left-col {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* Red square matching full-bleed photo frame */
         .profile-photo-frame {
             border-radius: 16px;
             overflow: hidden;
             border: 1px solid var(--line-light);
             background: var(--bg-navy);
+            width: 100%;
+            flex: 1 1 auto;
+            min-height: 235px;
             aspect-ratio: 1 / 1;
         }
 
@@ -157,6 +167,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center top;
             display: block;
         }
 
@@ -204,6 +215,149 @@
         .hero-summary {
             color: var(--ink-secondary);
             font-size: 0.95rem;
+        }
+
+        /* Scroll to Explore indicator matching video */
+        .scroll-explore-wrap {
+            max-width: 1380px;
+            margin: 6px auto 14px;
+            padding: 0 5%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .scroll-explore-btn {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            color: var(--ink-muted);
+            cursor: pointer;
+            padding: 6px 14px;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .scroll-explore-btn:hover {
+            color: var(--accent-sky);
+            transform: translateY(2px);
+        }
+
+        .scroll-explore-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .scroll-mouse-shell {
+            width: 22px;
+            height: 36px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(148, 163, 184, 0.55);
+            display: flex;
+            justify-content: center;
+            padding-top: 6px;
+            background: rgba(5, 20, 42, 0.45);
+        }
+
+        .scroll-mouse-dot {
+            width: 4px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--accent-teal);
+            animation: scrollDotPulse 1.7s ease-in-out infinite;
+        }
+
+        @keyframes scrollDotPulse {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            75% {
+                transform: translateY(10px);
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Right-edge vertical section navigation dots matching video */
+        .section-rail-nav {
+            position: fixed;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 45;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 6px;
+            border-radius: 999px;
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            backdrop-filter: blur(8px);
+        }
+
+        .rail-dot-btn {
+            position: relative;
+            width: 12px;
+            height: 12px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rail-dot-circle {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            border: 1.4px solid rgba(148, 163, 184, 0.7);
+            background: transparent;
+            transition: all 0.22s ease;
+        }
+
+        .rail-dot-btn.active .rail-dot-circle {
+            width: 9px;
+            height: 9px;
+            background: var(--ink-primary);
+            border-color: var(--accent-sky);
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+        }
+
+        .rail-dot-btn:hover .rail-dot-circle {
+            border-color: var(--accent-teal);
+            transform: scale(1.25);
+        }
+
+        .rail-dot-tooltip {
+            position: absolute;
+            right: 22px;
+            white-space: nowrap;
+            background: rgba(5, 20, 42, 0.94);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-light);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(4px);
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+
+        .rail-dot-btn:hover .rail-dot-tooltip {
+            opacity: 1;
+            transform: translateX(0);
         }
 
         .globe-spacer-col {
@@ -1035,7 +1189,7 @@
                 margin: 0 auto;
             }
             .home-inner-grid {
-                grid-template-columns: 185px minmax(0, 1fr);
+                grid-template-columns: minmax(195px, 0.9fr) minmax(0, 1.1fr);
             }
         }
 
@@ -1044,6 +1198,9 @@
                 font-size: 1.55rem;
             }
             nav ul {
+                display: none;
+            }
+            .section-rail-nav {
                 display: none;
             }
             .modal-details-grid {
@@ -1056,7 +1213,9 @@
                 grid-template-columns: 1fr;
             }
             .profile-photo-frame {
-                max-width: 220px;
+                width: 100%;
+                max-width: none;
+                min-height: 260px;
                 margin: 0 auto 8px;
             }
             .intro-mini-id {
@@ -1085,6 +1244,37 @@
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
+
+    <aside class="section-rail-nav" aria-label="Section navigation">
+        <button type="button" class="rail-dot-btn active" data-target="home" onclick="scrollToSection('home')" aria-label="Home">
+            <span class="rail-dot-tooltip">Home</span>
+            <span class="rail-dot-circle"></span>
+        </button>
+        <button type="button" class="rail-dot-btn" data-target="profile" onclick="scrollToSection('profile')" aria-label="Profile">
+            <span class="rail-dot-tooltip">Profile</span>
+            <span class="rail-dot-circle"></span>
+        </button>
+        <button type="button" class="rail-dot-btn" data-target="projects" onclick="scrollToSection('projects')" aria-label="Deliverables">
+            <span class="rail-dot-tooltip">Deliverables</span>
+            <span class="rail-dot-circle"></span>
+        </button>
+        <button type="button" class="rail-dot-btn" data-target="expertise" onclick="scrollToSection('expertise')" aria-label="Expertise">
+            <span class="rail-dot-tooltip">Expertise</span>
+            <span class="rail-dot-circle"></span>
+        </button>
+        <button type="button" class="rail-dot-btn" data-target="hardware" onclick="scrollToSection('hardware')" aria-label="Hardware & UAV">
+            <span class="rail-dot-tooltip">Hardware & UAV</span>
+            <span class="rail-dot-circle"></span>
+        </button>
+        <button type="button" class="rail-dot-btn" data-target="skills" onclick="scrollToSection('skills')" aria-label="Skills">
+            <span class="rail-dot-tooltip">Skills</span>
+            <span class="rail-dot-circle"></span>
+        </button>
+        <button type="button" class="rail-dot-btn" data-target="contact" onclick="scrollToSection('contact')" aria-label="Contact">
+            <span class="rail-dot-tooltip">Contact</span>
+            <span class="rail-dot-circle"></span>
+        </button>
+    </aside>
 
     <header id="home" class="home-hero-wrap">
         <article class="home-red-card">
@@ -1119,6 +1309,15 @@
 
         <div class="globe-spacer-col" aria-hidden="true"></div>
     </header>
+
+    <div class="scroll-explore-wrap">
+        <button type="button" class="scroll-explore-btn" onclick="scrollToSection('profile')" aria-label="Scroll to explore">
+            <span class="scroll-explore-label">SCROLL TO EXPLORE</span>
+            <span class="scroll-mouse-shell">
+                <span class="scroll-mouse-dot"></span>
+            </span>
+        </button>
+    </div>
 
     <section id="profile" class="second-page-section">
         <div class="profile-cards-grid">
@@ -1667,6 +1866,37 @@
     </div>
 
     <script>
+        function scrollToSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (!target) return;
+            const navHeight = document.querySelector('nav') ? document.querySelector('nav').offsetHeight : 64;
+            const y = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+
+        function updateActiveSectionDot() {
+            const dots = document.querySelectorAll('.rail-dot-btn');
+            if (!dots.length) return;
+            const navHeight = document.querySelector('nav') ? document.querySelector('nav').offsetHeight : 64;
+            const markerY = window.scrollY + navHeight + window.innerHeight * 0.28;
+
+            let currentId = 'home';
+            dots.forEach(dot => {
+                const id = dot.getAttribute('data-target');
+                const el = document.getElementById(id);
+                if (el && el.offsetTop <= markerY) {
+                    currentId = id;
+                }
+            });
+
+            dots.forEach(dot => {
+                dot.classList.toggle('active', dot.getAttribute('data-target') === currentId);
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveSectionDot, { passive: true });
+        window.addEventListener('load', updateActiveSectionDot);
+
         function handleProfilePicError(imgEl) {
             imgEl.style.display = 'none';
             document.getElementById('profileFallback').style.display = 'flex';
