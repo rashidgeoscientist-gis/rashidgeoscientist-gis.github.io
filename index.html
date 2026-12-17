@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rashid Menhas | Geoscientist & GIS/Remote Sensing Specialist</title>
+    <title>Rashid Menhas | Geospatial Intelligence Studio</title>
     <style>
         :root {
             --bg-void: #020617;
             --bg-navy: #05142a;
             --bg-card: rgba(7, 23, 46, 0.88);
+            --bg-studio: rgba(4, 15, 33, 0.92);
             --ink-primary: #f8fafc;
             --ink-secondary: #e2e8f0;
             --ink-muted: #94a3b8;
@@ -17,7 +18,8 @@
             --accent-teal: #2dd4bf;
             --accent-amber: #fbbf24;
             --line-dark: #1e3a5f;
-            --line-light: rgba(56, 189, 248, 0.32);
+            --line-light: rgba(56, 189, 248, 0.34);
+            --line-studio: rgba(45, 212, 191, 0.28);
         }
 
         * {
@@ -52,17 +54,24 @@
             z-index: 1;
         }
 
+        /* Geospatial Intelligence Studio Top Bar */
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 5%;
-            background: rgba(2, 6, 23, 0.78);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+            padding: 14px 5%;
+            background: rgba(2, 6, 23, 0.84);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
             position: sticky;
             top: 0;
             z-index: 50;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .logo {
@@ -70,10 +79,11 @@
             align-items: center;
             gap: 8px;
             font-weight: 800;
-            letter-spacing: 0.08em;
-            font-size: 0.95rem;
+            letter-spacing: 0.09em;
+            font-size: 0.92rem;
             color: var(--accent-sky);
             cursor: pointer;
+            text-transform: uppercase;
         }
 
         .logo span {
@@ -81,67 +91,102 @@
             height: 9px;
             border-radius: 50%;
             background: var(--accent-teal);
+            box-shadow: 0 0 10px rgba(45, 212, 191, 0.85);
             display: inline-block;
+        }
+
+        .studio-pill {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-teal);
+            background: rgba(45, 212, 191, 0.09);
+            border: 1px solid var(--line-studio);
+            padding: 3px 9px;
+            border-radius: 6px;
         }
 
         nav ul {
             display: flex;
             align-items: center;
             list-style: none;
-            gap: 20px;
+            gap: 18px;
         }
 
         nav a {
             color: var(--ink-secondary);
             text-decoration: none;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 600;
-            padding: 4px 8px;
+            padding: 5px 9px;
             border-radius: 6px;
             transition: color 0.2s ease, background 0.2s ease;
         }
 
         nav a:hover, nav a.active-link {
             color: var(--accent-sky);
-            background: rgba(56, 189, 248, 0.1);
+            background: rgba(56, 189, 248, 0.12);
         }
 
+        /* Hero Studio Panel */
         .home-hero-wrap {
             display: grid;
             grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.85fr);
             gap: 28px;
             align-items: center;
-            padding: 44px 5% 18px;
+            padding: 40px 5% 18px;
             max-width: 1380px;
             margin: 0 auto;
             scroll-margin-top: 76px;
         }
 
         .home-red-card {
-            background: var(--bg-card);
+            background: linear-gradient(165deg, rgba(8, 28, 56, 0.9), rgba(4, 14, 31, 0.92));
             border: 1px solid var(--line-light);
             border-radius: 22px;
             padding: 28px;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(125, 211, 252, 0.14);
+        }
+
+        .studio-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
         }
 
         .badge-hero {
-            display: inline-block;
-            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.73rem;
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.07em;
             text-transform: uppercase;
             color: var(--accent-teal);
             background: rgba(45, 212, 191, 0.1);
-            border: 1px solid rgba(45, 212, 191, 0.3);
+            border: 1px solid rgba(45, 212, 191, 0.32);
             padding: 4px 12px;
             border-radius: 999px;
-            margin-bottom: 18px;
+        }
+
+        .coord-tag {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            color: var(--accent-sky);
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            padding: 3px 10px;
+            border-radius: 6px;
         }
 
         .home-inner-grid {
             display: grid;
-            grid-template-columns: minmax(210px, 240px) minmax(0, 1fr);
+            grid-template-columns: minmax(210px, 236px) minmax(0, 1fr);
             gap: 24px;
             align-items: start;
         }
@@ -191,22 +236,27 @@
 
         .intro-mini-id {
             margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(56, 189, 248, 0.16);
         }
 
         .intro-mini-id h3 {
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             color: var(--ink-primary);
         }
 
         .intro-mini-id p {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--ink-muted);
         }
 
         .intro-right-col h1 {
-            font-size: 2rem;
-            line-height: 1.2;
+            font-size: 2.05rem;
+            line-height: 1.18;
             margin-bottom: 6px;
+            letter-spacing: -0.01em;
         }
 
         .hero-subtitle {
@@ -221,6 +271,24 @@
             font-size: 0.95rem;
         }
 
+        .studio-capabilities-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .studio-chip {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #bae6fd;
+            background: rgba(14, 116, 144, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        /* Scroll Cue */
         .scroll-explore-wrap {
             max-width: 1380px;
             margin: 8px auto 16px;
@@ -288,6 +356,7 @@
             }
         }
 
+        /* Right Rail Navigation */
         .section-rail-nav {
             position: fixed;
             right: 16px;
@@ -300,8 +369,8 @@
             gap: 10px;
             padding: 10px 6px;
             border-radius: 999px;
-            background: rgba(2, 6, 23, 0.6);
-            border: 1px solid rgba(56, 189, 248, 0.18);
+            background: rgba(2, 6, 23, 0.68);
+            border: 1px solid rgba(56, 189, 248, 0.22);
             backdrop-filter: blur(8px);
         }
 
@@ -332,7 +401,7 @@
             height: 10px;
             background: var(--ink-primary);
             border-color: var(--accent-sky);
-            box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
         }
 
         .rail-dot-btn:hover .rail-dot-circle {
@@ -384,7 +453,7 @@
             position: relative;
             border-radius: 22px;
             border: 1px solid var(--line-light);
-            background: var(--bg-card);
+            background: var(--bg-studio);
             min-height: 360px;
             display: flex;
             flex-direction: column;
@@ -457,17 +526,34 @@
         }
 
         .red-rect-competency-box {
-            background: var(--bg-card);
+            background: var(--bg-studio);
             border: 1px solid var(--line-light);
             border-radius: 22px;
             padding: 26px;
+        }
+
+        .comp-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
         .comp-card-heading {
             font-size: 1.15rem;
             font-weight: 800;
             color: var(--accent-sky);
-            margin-bottom: 14px;
+        }
+
+        .comp-meta-tag {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.7rem;
+            color: var(--accent-teal);
+            background: rgba(45, 212, 191, 0.1);
+            border: 1px solid var(--line-studio);
+            padding: 2px 8px;
+            border-radius: 6px;
         }
 
         .vertical-competencies {
@@ -485,10 +571,11 @@
         }
 
         .vertical-competencies li::before {
-            content: "•";
+            content: "▸";
             color: var(--accent-teal);
             position: absolute;
             left: 0;
+            font-size: 0.78rem;
         }
 
         .stats-bar {
@@ -501,8 +588,9 @@
         }
 
         .stat-item {
-            background: var(--bg-card);
+            background: var(--bg-studio);
             border: 1px solid var(--line-dark);
+            border-top: 2px solid var(--accent-sky);
             border-radius: 16px;
             padding: 20px;
             text-align: center;
@@ -520,6 +608,8 @@
 
         .section-header {
             margin-bottom: 24px;
+            border-left: 3px solid var(--accent-teal);
+            padding-left: 14px;
         }
 
         .section-title {
@@ -549,6 +639,7 @@
             font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
+            transition: all 0.18s ease;
         }
 
         .filter-btn.active,
@@ -565,7 +656,7 @@
         }
 
         .project-card {
-            background: var(--bg-card);
+            background: var(--bg-studio);
             border: 1px solid var(--line-dark);
             border-radius: 18px;
             overflow: hidden;
@@ -573,12 +664,13 @@
             flex-direction: column;
             justify-content: space-between;
             cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .project-card:hover {
             transform: translateY(-3px);
             border-color: var(--accent-sky);
+            box-shadow: 0 12px 28px rgba(2, 132, 199, 0.16);
         }
 
         .project-card-top {
@@ -588,7 +680,7 @@
         }
 
         .project-graphic-rail {
-            background: #041022;
+            background: #030d1c;
             padding: 10px;
             display: flex;
             flex-direction: column;
@@ -603,6 +695,7 @@
         }
 
         .project-code-tag {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.68rem;
             font-weight: 800;
             color: var(--accent-sky);
@@ -621,7 +714,8 @@
         }
 
         .project-coord-label {
-            font-size: 0.64rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.62rem;
             font-weight: 700;
             color: var(--ink-muted);
             letter-spacing: 0.04em;
@@ -639,7 +733,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(2, 6, 23, 0.85), rgba(2, 6, 23, 0.1));
+            background: linear-gradient(to top, rgba(2, 6, 23, 0.86), rgba(2, 6, 23, 0.1));
         }
 
         .project-loc {
@@ -648,7 +742,8 @@
             font-size: 0.74rem;
             font-weight: 700;
             color: #e0f2fe;
-            background: rgba(2, 6, 23, 0.72);
+            background: rgba(2, 6, 23, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.25);
             padding: 3px 8px;
             border-radius: 6px;
         }
@@ -671,7 +766,7 @@
             display: flex;
             justify-content: space-between;
             padding: 10px 16px;
-            background: rgba(4, 16, 34, 0.85);
+            background: rgba(4, 16, 34, 0.9);
             border-top: 1px solid var(--line-dark);
             font-size: 0.78rem;
             font-weight: 700;
@@ -685,7 +780,7 @@
         }
 
         .card {
-            background: var(--bg-card);
+            background: var(--bg-studio);
             border: 1px solid var(--line-dark);
             border-radius: 18px;
             padding: 24px;
@@ -701,8 +796,8 @@
         .expertise-click-item {
             padding: 12px 14px;
             border-radius: 12px;
-            border: 1px solid rgba(56, 189, 248, 0.16);
-            background: rgba(4, 16, 34, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            background: rgba(4, 16, 34, 0.72);
             margin-bottom: 12px;
             cursor: pointer;
             transition: border-color 0.2s ease, background 0.2s ease;
@@ -714,7 +809,7 @@
 
         .expertise-click-item:hover {
             border-color: var(--accent-teal);
-            background: rgba(13, 39, 73, 0.8);
+            background: rgba(13, 39, 73, 0.85);
         }
 
         .expertise-click-item h4 {
@@ -816,7 +911,7 @@
             color: var(--ink-primary);
         }
 
-        /* Contact area sized to red square box */
+        /* Compact Contact Area sized to red square box */
         .contact-banner {
             max-width: 780px;
             margin: 0 auto;
@@ -867,7 +962,7 @@
             padding: 24px 5% 36px;
             color: var(--ink-muted);
             font-size: 0.82rem;
-            border-top: 1px solid rgba(56, 189, 248, 0.12);
+            border-top: 1px solid rgba(56, 189, 248, 0.14);
         }
 
         .modal-overlay {
@@ -1216,6 +1311,9 @@
         }
 
         @media (max-width: 768px) {
+            .studio-pill {
+                display: none;
+            }
             .intro-right-col h1 {
                 font-size: 1.55rem;
             }
@@ -1254,7 +1352,10 @@
     <canvas id="geoCanvas"></canvas>
 
     <nav>
-        <div class="logo" onclick="scrollToSection('home')"><span></span>GEOSCIENTIST</div>
+        <div class="brand-cluster">
+            <div class="logo" onclick="scrollToSection('home')"><span></span>GEOSCIENTIST</div>
+            <span class="studio-pill">Geospatial Intelligence Studio</span>
+        </div>
         <ul>
             <li><a href="#home" data-sec="home" class="active-link" onclick="handleNavClick(event, 'home')">Home</a></li>
             <li><a href="#profile" data-sec="profile" onclick="handleNavClick(event, 'profile')">Profile</a></li>
@@ -1294,7 +1395,10 @@
 
     <header id="home" class="home-hero-wrap">
         <article class="home-red-card">
-            <div class="badge-hero">Integrated Geoscience & Spatial Intelligence</div>
+            <div class="studio-topbar">
+                <div class="badge-hero">Geospatial Intelligence Studio</div>
+                <span class="coord-tag">CRS: WGS84 / UTM • EARTH OBS & GIS</span>
+            </div>
 
             <div class="home-inner-grid">
                 <div class="intro-left-col">
@@ -1319,6 +1423,12 @@
                     <p class="hero-summary">
                         Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
                     </p>
+                    <div class="studio-capabilities-strip">
+                        <span class="studio-chip">Mineral & Spectral RS</span>
+                        <span class="studio-chip">UAV & LiDAR Terrain</span>
+                        <span class="studio-chip">Master Plan & Cadastral GIS</span>
+                        <span class="studio-chip">Google Earth Engine</span>
+                    </div>
                 </div>
             </div>
         </article>
@@ -1349,7 +1459,10 @@
             </div>
 
             <article class="red-rect-competency-box">
-                <div class="comp-card-heading">Core Competencies</div>
+                <div class="comp-card-header">
+                    <div class="comp-card-heading">Core Competencies</div>
+                    <span class="comp-meta-tag">13 SPECIALTIES</span>
+                </div>
                 <ul class="vertical-competencies">
                     <li>GIS Analysis, Spatial Modelling & Data Management</li>
                     <li>Professional Cartography & Map Design</li>
@@ -1785,7 +1898,7 @@
     </section>
 
     <footer>
-        <p>© 2026 Rashid Menhas | Geologist & GIS/Remote Sensing Specialist • Geospatial Portfolio</p>
+        <p>© 2026 Rashid Menhas | Geospatial Intelligence Studio • Geologist & GIS/Remote Sensing Specialist</p>
     </footer>
 
     <!-- Expertise 2-Photo Viewer & Upload Modal -->
