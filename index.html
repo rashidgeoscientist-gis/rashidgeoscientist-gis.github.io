@@ -2161,6 +2161,256 @@ textarea:focus-visible, select:focus-visible {
   }
 }
 
+
+
+/* ============================================================
+   ENTERPRISE CORPORATE EDITION
+   Inspired by the restrained visual systems of global
+   engineering, consulting and technology organizations.
+   Additive styling only: original content, markup, assets,
+   IDs, links, controls and JavaScript are retained.
+   ============================================================ */
+:root {
+  --ent-primary: #123b5d;
+  --ent-primary-strong: #0b2d49;
+  --ent-secondary: #356b86;
+  --ent-accent: #b58a48;
+  --ent-text: #243746;
+  --ent-muted: #647582;
+  --ent-line: #dce4e9;
+  --ent-surface: #ffffff;
+  --ent-background: #f4f7f9;
+  --ent-soft: #edf3f6;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+body {
+  color: var(--ent-text) !important;
+  background: var(--ent-background) !important;
+  background-image: linear-gradient(180deg,#f8fafb 0%,#f1f5f7 100%) !important;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif !important;
+  letter-spacing: 0;
+}
+::selection { background: rgba(53,107,134,.2); color: var(--ent-primary-strong); }
+
+/* Corporate navigation */
+nav {
+  min-height: 74px;
+  background: rgba(255,255,255,.98) !important;
+  border-bottom: 1px solid var(--ent-line) !important;
+  box-shadow: 0 2px 12px rgba(18,59,93,.045) !important;
+}
+.logo {
+  color: var(--ent-primary-strong) !important;
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+.logo span { background: var(--ent-secondary) !important; }
+nav a {
+  color: #4b5d69 !important;
+  font-weight: 550;
+  letter-spacing: .005em;
+}
+nav a:hover, nav a.active-link { color: var(--ent-primary) !important; }
+nav a::after { background: var(--ent-secondary) !important; }
+
+/* Executive profile / introduction */
+.home-hero-wrap {
+  padding-top: clamp(34px,5vw,66px);
+}
+.home-red-card {
+  background: #fff !important;
+  border: 1px solid var(--ent-line) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 28px rgba(18,59,93,.055) !important;
+}
+.home-red-card::before { display: none !important; }
+.home-red-card:after {
+  border-color: rgba(53,107,134,.11) !important;
+  box-shadow: 0 0 0 18px rgba(53,107,134,.018) !important;
+}
+.intro-right-col h1 {
+  color: var(--ent-primary-strong) !important;
+  font-weight: 760 !important;
+  letter-spacing: -.052em !important;
+  line-height: 1.04 !important;
+}
+.hero-subtitle {
+  color: var(--ent-secondary) !important;
+  font-weight: 650 !important;
+}
+.hero-summary {
+  color: #536570 !important;
+  line-height: 1.8 !important;
+}
+.badge-hero {
+  color: var(--ent-primary) !important;
+  background: #edf3f6 !important;
+  border: 1px solid #d8e4ea !important;
+  border-radius: 4px !important;
+}
+.profile-photo-frame {
+  border-radius: 10px !important;
+  border: 1px solid var(--ent-line);
+  box-shadow: 0 8px 22px rgba(18,59,93,.11) !important;
+}
+.profile-photo-frame:hover { transform: none !important; }
+
+/* Section hierarchy */
+.section-title {
+  color: var(--ent-primary-strong) !important;
+  font-weight: 740 !important;
+  letter-spacing: -.04em !important;
+}
+.section-subtitle { color: var(--ent-muted) !important; }
+.section-header::after {
+  width: 42px !important;
+  height: 3px !important;
+  border-radius: 0 !important;
+  background: var(--ent-secondary) !important;
+}
+
+/* Enterprise cards and content panels */
+.portfolio-video-box,
+.red-rect-competency-box,
+.card,
+.project-card,
+.detail-box {
+  background: var(--ent-surface) !important;
+  border: 1px solid var(--ent-line) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 3px 13px rgba(18,59,93,.035) !important;
+}
+.portfolio-video-box:hover,
+.red-rect-competency-box:hover,
+.card:hover,
+.project-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: #c5d5df !important;
+  box-shadow: 0 10px 24px rgba(18,59,93,.075) !important;
+}
+.comp-card-heading, .card > h3 {
+  color: var(--ent-primary) !important;
+}
+.vertical-competencies {
+  color: #4d5f6a;
+  line-height: 1.78;
+}
+.vertical-competencies li::marker { color: var(--ent-secondary); }
+
+/* Corporate metrics band */
+.stats-bar {
+  background: var(--ent-primary-strong) !important;
+  border: 1px solid #1c4967 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 22px rgba(11,45,73,.12) !important;
+}
+.stats-bar::before { display: none !important; }
+.stat-item h3 {
+  color: #e2c89d !important;
+  font-weight: 760 !important;
+}
+.stat-item p { color: rgba(255,255,255,.84) !important; }
+
+/* Portfolio / project presentation */
+.filter-btn {
+  color: #536571 !important;
+  background: #fff !important;
+  border: 1px solid #d5e0e6 !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+.filter-btn.active {
+  color: #fff !important;
+  background: var(--ent-primary) !important;
+  border-color: var(--ent-primary) !important;
+}
+.project-card {
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+.project-graphic-rail {
+  background: var(--ent-soft) !important;
+  border-right: 1px solid var(--ent-line);
+}
+.project-code-tag { color: var(--ent-secondary) !important; }
+.project-loc { color: var(--ent-muted) !important; }
+.inspect-hint { color: var(--ent-secondary) !important; }
+
+/* Expertise and contact */
+.expertise-click-item {
+  background: #fff !important;
+  border: 1px solid var(--ent-line) !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+}
+.expertise-click-item:hover {
+  background: #f7fafc !important;
+  border-color: #bfd0da !important;
+  transform: translateX(2px) !important;
+}
+.contact-banner {
+  background: var(--ent-primary-strong) !important;
+  border: 1px solid #1e4b68 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 26px rgba(11,45,73,.13) !important;
+}
+.contact-banner::after { opacity: .22; }
+.contact-links a {
+  border: 1px solid rgba(255,255,255,.28) !important;
+  border-radius: 5px !important;
+}
+.contact-links a:hover {
+  background: rgba(255,255,255,.09) !important;
+  transform: translateY(-1px) !important;
+}
+footer {
+  color: #74828b !important;
+  border-top: 1px solid var(--ent-line) !important;
+}
+
+/* Modals, controls and accessibility */
+.modal-overlay {
+  background: rgba(11,32,48,.58) !important;
+  backdrop-filter: blur(4px);
+}
+.modal-box {
+  background: #fff !important;
+  border: 1px solid var(--ent-line) !important;
+  border-radius: 11px !important;
+  box-shadow: 0 22px 64px rgba(11,32,48,.22) !important;
+}
+button:focus-visible, a:focus-visible,
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(53,107,134,.4) !important;
+  outline-offset: 3px !important;
+}
+button, a, .filter-btn, .expertise-click-item,
+.project-card, .portfolio-video-box, .red-rect-competency-box, .card {
+  transition: color .18s ease, background-color .18s ease,
+              border-color .18s ease, box-shadow .18s ease,
+              transform .18s ease !important;
+}
+@media (min-width: 1200px) {
+  .home-hero-wrap { max-width: 1240px; margin-inline: auto; }
+}
+@media (max-width: 768px) {
+  .home-red-card { border-radius: 9px !important; }
+  .filter-buttons { gap: 7px; }
+  .filter-btn { padding-inline: 12px !important; }
+  .contact-banner { border-radius: 9px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
 <body oncontextmenu="return false;">
