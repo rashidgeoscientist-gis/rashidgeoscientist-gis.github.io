@@ -91,19 +91,17 @@
             gap: 20px;
         }
 
-        nav a, .nav-all-btn {
+        nav a {
             color: var(--ink-secondary);
             text-decoration: none;
             font-size: 0.86rem;
             font-weight: 600;
-            background: transparent;
-            border: none;
-            cursor: pointer;
             padding: 4px 8px;
             border-radius: 6px;
+            transition: color 0.2s ease, background 0.2s ease;
         }
 
-        nav a:hover, nav a.active-link, .nav-all-btn:hover {
+        nav a:hover, nav a.active-link {
             color: var(--accent-sky);
             background: rgba(56, 189, 248, 0.1);
         }
@@ -116,6 +114,7 @@
             padding: 44px 5% 18px;
             max-width: 1380px;
             margin: 0 auto;
+            scroll-margin-top: 76px;
         }
 
         .home-red-card {
@@ -153,7 +152,6 @@
             width: 100%;
         }
 
-        /* Red square matching full-bleed square photo frame */
         .profile-photo-frame {
             border-radius: 14px;
             overflow: hidden;
@@ -223,7 +221,6 @@
             font-size: 0.95rem;
         }
 
-        /* Scroll to Explore indicator */
         .scroll-explore-wrap {
             max-width: 1380px;
             margin: 8px auto 16px;
@@ -291,7 +288,6 @@
             }
         }
 
-        /* Right-edge vertical section navigation dots */
         .section-rail-nav {
             position: fixed;
             right: 16px;
@@ -374,10 +370,7 @@
             padding: 36px 5%;
             max-width: 1380px;
             margin: 0 auto;
-        }
-
-        .section-hidden {
-            display: none !important;
+            scroll-margin-top: 76px;
         }
 
         .profile-cards-grid {
@@ -696,6 +689,7 @@
             border: 1px solid var(--line-dark);
             border-radius: 18px;
             padding: 24px;
+            scroll-margin-top: 76px;
         }
 
         .card > h3 {
@@ -822,20 +816,34 @@
             color: var(--ink-primary);
         }
 
+        /* Contact area sized to red square box */
         .contact-banner {
+            max-width: 780px;
+            margin: 0 auto;
             background: linear-gradient(135deg, rgba(15, 41, 74, 0.92), rgba(5, 20, 42, 0.95));
             border: 1px solid var(--line-light);
-            border-radius: 22px;
-            padding: 36px 28px;
+            border-radius: 18px;
+            padding: 24px 28px;
             text-align: center;
+        }
+
+        .contact-banner h2 {
+            font-size: 1.3rem;
+            line-height: 1.3;
+        }
+
+        .contact-banner p {
+            color: var(--ink-muted);
+            font-size: 0.86rem;
+            margin-top: 6px;
         }
 
         .contact-links {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             justify-content: center;
-            gap: 12px;
-            margin-top: 20px;
+            gap: 8px;
+            margin-top: 16px;
         }
 
         .contact-links a {
@@ -843,10 +851,11 @@
             color: var(--ink-primary);
             background: #0d2749;
             border: 1px solid var(--line-light);
-            padding: 9px 16px;
-            border-radius: 10px;
-            font-size: 0.86rem;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 0.78rem;
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .contact-links a:hover {
@@ -1201,6 +1210,9 @@
             .home-inner-grid {
                 grid-template-columns: minmax(180px, 210px) minmax(0, 1fr);
             }
+            .contact-links {
+                flex-wrap: wrap;
+            }
         }
 
         @media (max-width: 768px) {
@@ -1242,7 +1254,7 @@
     <canvas id="geoCanvas"></canvas>
 
     <nav>
-        <div class="logo" onclick="showOnlySection('home')"><span></span>GEOSCIENTIST</div>
+        <div class="logo" onclick="scrollToSection('home')"><span></span>GEOSCIENTIST</div>
         <ul>
             <li><a href="#home" data-sec="home" class="active-link" onclick="handleNavClick(event, 'home')">Home</a></li>
             <li><a href="#profile" data-sec="profile" onclick="handleNavClick(event, 'profile')">Profile</a></li>
@@ -1250,32 +1262,31 @@
             <li><a href="#hardware" data-sec="hardware" onclick="handleNavClick(event, 'hardware')">Hardware & UAV</a></li>
             <li><a href="#skills" data-sec="skills" onclick="handleNavClick(event, 'skills')">Skills</a></li>
             <li><a href="#contact" data-sec="contact" onclick="handleNavClick(event, 'contact')">Contact</a></li>
-            <li><button type="button" class="nav-all-btn" onclick="showAllSections()">All Sections</button></li>
         </ul>
     </nav>
 
     <aside class="section-rail-nav" aria-label="Section navigation">
-        <button type="button" class="rail-dot-btn active" data-target="home" onclick="showOnlySection('home')" aria-label="Home">
+        <button type="button" class="rail-dot-btn active" data-target="home" onclick="scrollToSection('home')" aria-label="Home">
             <span class="rail-dot-tooltip">Home</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="profile" onclick="showOnlySection('profile')" aria-label="Profile">
+        <button type="button" class="rail-dot-btn" data-target="profile" onclick="scrollToSection('profile')" aria-label="Profile">
             <span class="rail-dot-tooltip">Profile</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="projects" onclick="showOnlySection('projects')" aria-label="Deliverables">
+        <button type="button" class="rail-dot-btn" data-target="projects" onclick="scrollToSection('projects')" aria-label="Deliverables">
             <span class="rail-dot-tooltip">Deliverables</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="hardware" onclick="showOnlySection('hardware')" aria-label="Hardware & UAV">
+        <button type="button" class="rail-dot-btn" data-target="hardware" onclick="scrollToSection('hardware')" aria-label="Hardware & UAV">
             <span class="rail-dot-tooltip">Hardware & UAV</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="skills" onclick="showOnlySection('skills')" aria-label="Skills">
+        <button type="button" class="rail-dot-btn" data-target="skills" onclick="scrollToSection('skills')" aria-label="Skills">
             <span class="rail-dot-tooltip">Skills</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="contact" onclick="showOnlySection('contact')" aria-label="Contact">
+        <button type="button" class="rail-dot-btn" data-target="contact" onclick="scrollToSection('contact')" aria-label="Contact">
             <span class="rail-dot-tooltip">Contact</span>
             <span class="rail-dot-circle"></span>
         </button>
@@ -1316,7 +1327,7 @@
     </header>
 
     <div class="scroll-explore-wrap" id="scrollExploreWrap">
-        <button type="button" class="scroll-explore-btn" onclick="showOnlySection('profile')" aria-label="Scroll to explore">
+        <button type="button" class="scroll-explore-btn" onclick="scrollToSection('profile')" aria-label="Scroll to explore">
             <span class="scroll-explore-label">SCROLL TO EXPLORE</span>
             <span class="scroll-mouse-shell">
                 <span class="scroll-mouse-dot"></span>
@@ -1762,7 +1773,7 @@
     <section id="contact">
         <div class="contact-banner">
             <h2>Connect for Global Research & Geospatial Collaborations</h2>
-            <p style="color: var(--ink-muted); margin-top: 8px;">Available for PhD Research Opportunities, International GIS/Geology Roles, and Consultancy.</p>
+            <p>Available for PhD Research Opportunities, International GIS/Geology Roles, and Consultancy.</p>
             <div class="contact-links">
                 <a href="mailto:rashidgeologist55@gmail.com">rashidgeologist55@gmail.com</a>
                 <a href="https://www.linkedin.com/in/rashid-menhas-669397158" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -1871,11 +1882,7 @@
     </div>
 
     <script>
-        let singleSectionMode = false;
-        let currentFocusedSection = 'home';
-
         function syncActiveIndicators(sectionId) {
-            currentFocusedSection = sectionId;
             document.querySelectorAll('nav a[data-sec]').forEach(a => {
                 a.classList.toggle('active-link', a.getAttribute('data-sec') === sectionId);
             });
@@ -1884,89 +1891,32 @@
             });
         }
 
-        function showOnlySection(sectionId) {
-            singleSectionMode = true;
+        function scrollToSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (!target) return;
             syncActiveIndicators(sectionId);
-
-            const homeEl = document.getElementById('home');
-            const scrollEl = document.getElementById('scrollExploreWrap');
-            const profileEl = document.getElementById('profile');
-            const statsEl = document.getElementById('statsBar');
-            const projectsEl = document.getElementById('projects');
-            const expertiseEl = document.getElementById('expertise');
-            const hardwareCard = document.getElementById('hardware');
-            const skillsCard = document.getElementById('skills');
-            const contactEl = document.getElementById('contact');
-
-            [homeEl, scrollEl, profileEl, statsEl, projectsEl, expertiseEl, contactEl].forEach(el => {
-                if (el) el.classList.add('section-hidden');
-            });
-
-            if (sectionId === 'home') {
-                if (homeEl) homeEl.classList.remove('section-hidden');
-                if (scrollEl) scrollEl.classList.remove('section-hidden');
-            } else if (sectionId === 'profile') {
-                if (profileEl) profileEl.classList.remove('section-hidden');
-                if (statsEl) statsEl.classList.remove('section-hidden');
-            } else if (sectionId === 'projects') {
-                if (projectsEl) projectsEl.classList.remove('section-hidden');
-            } else if (sectionId === 'hardware') {
-                if (expertiseEl) expertiseEl.classList.remove('section-hidden');
-                if (hardwareCard) hardwareCard.style.display = 'block';
-                if (skillsCard) skillsCard.style.display = 'none';
-            } else if (sectionId === 'skills') {
-                if (expertiseEl) expertiseEl.classList.remove('section-hidden');
-                if (skillsCard) skillsCard.style.display = 'block';
-                if (hardwareCard) hardwareCard.style.display = 'none';
-            } else if (sectionId === 'contact') {
-                if (contactEl) contactEl.classList.remove('section-hidden');
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function showAllSections() {
-            singleSectionMode = false;
-            const homeEl = document.getElementById('home');
-            const scrollEl = document.getElementById('scrollExploreWrap');
-            const profileEl = document.getElementById('profile');
-            const statsEl = document.getElementById('statsBar');
-            const projectsEl = document.getElementById('projects');
-            const expertiseEl = document.getElementById('expertise');
-            const hardwareCard = document.getElementById('hardware');
-            const skillsCard = document.getElementById('skills');
-            const contactEl = document.getElementById('contact');
-
-            [homeEl, scrollEl, profileEl, statsEl, projectsEl, expertiseEl, contactEl].forEach(el => {
-                if (el) el.classList.remove('section-hidden');
-            });
-            if (hardwareCard) hardwareCard.style.display = 'block';
-            if (skillsCard) skillsCard.style.display = 'block';
-
-            updateActiveSectionDot();
+            const navHeight = document.querySelector('nav') ? document.querySelector('nav').offsetHeight : 64;
+            const topPos = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navHeight - 8);
+            window.scrollTo({ top: topPos, behavior: 'smooth' });
         }
 
         function handleNavClick(event, sectionId) {
             event.preventDefault();
-            showOnlySection(sectionId);
+            scrollToSection(sectionId);
         }
 
         function updateActiveSectionDot() {
-            if (singleSectionMode) {
-                syncActiveIndicators(currentFocusedSection);
-                return;
-            }
             const dots = document.querySelectorAll('.rail-dot-btn');
             if (!dots.length) return;
             const navHeight = document.querySelector('nav') ? document.querySelector('nav').offsetHeight : 64;
-            const markerY = window.scrollY + navHeight + window.innerHeight * 0.25;
+            const markerY = window.scrollY + navHeight + window.innerHeight * 0.28;
 
             const sectionOrder = ['home', 'profile', 'projects', 'hardware', 'skills', 'contact'];
             let activeId = 'home';
 
             sectionOrder.forEach(id => {
                 const el = document.getElementById(id);
-                if (el && !el.classList.contains('section-hidden')) {
+                if (el) {
                     const top = el.getBoundingClientRect().top + window.scrollY;
                     if (top <= markerY) {
                         activeId = id;
