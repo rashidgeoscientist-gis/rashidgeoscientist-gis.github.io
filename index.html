@@ -1778,6 +1778,181 @@ footer {
   }
 }
 
+
+
+/* =========================================================
+   SIGNATURE FINISH — third additive styling layer
+   Preserves all original content, structure and interactions.
+   ========================================================= */
+:root {
+  --signature-ink: #172b27;
+  --signature-muted: #64736c;
+  --signature-line: rgba(25,66,54,.13);
+  --signature-paper: #fbfcf8;
+  --signature-metal: #b58a4b;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+::selection { background: rgba(195,154,91,.24); color: #123d33; }
+:focus-visible {
+  outline: 3px solid rgba(181,138,75,.72) !important;
+  outline-offset: 4px !important;
+}
+body {
+  color: var(--signature-ink);
+  background-image:
+    linear-gradient(rgba(18,61,51,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18,61,51,.018) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 8%, rgba(195,154,91,.075), transparent 28rem),
+    radial-gradient(ellipse at 92% 35%, rgba(23,107,91,.055), transparent 32rem),
+    linear-gradient(180deg,#f8faf6,#f2f6f1);
+  background-size: 44px 44px,44px 44px,auto,auto,auto;
+  background-attachment: fixed;
+}
+body, button, input, textarea, select { -webkit-font-smoothing: antialiased; }
+a { text-underline-offset: 4px; }
+button, .filter-btn, .exp-slot-btn, .zoom-btn, .video-change-btn,
+.exp-btn-primary, .exp-btn-secondary, .scroll-explore-btn {
+  transition: transform .2s cubic-bezier(.2,.75,.25,1),
+              box-shadow .2s ease, background .2s ease,
+              border-color .2s ease, color .2s ease;
+}
+button:hover, .exp-slot-btn:hover, .zoom-btn:hover,
+.video-change-btn:hover, .exp-btn-primary:hover, .exp-btn-secondary:hover {
+  transform: translateY(-2px);
+}
+button:active, .filter-btn:active, .exp-slot-btn:active { transform: translateY(0) scale(.985); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #edf2ec; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,#8ca99a,#527b68);
+  border: 2px solid #edf2ec;
+  border-radius: 20px;
+}
+::-webkit-scrollbar-thumb:hover { background: #315f4e; }
+
+.section-rail-nav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.65);
+  box-shadow: 0 12px 35px rgba(21,48,39,.1);
+}
+.rail-dot-btn { transition: transform .22s ease, opacity .22s ease; }
+.rail-dot-btn:hover { transform: scale(1.12); }
+.intro-mini-id {
+  letter-spacing: .16em;
+  color: #8a704d !important;
+}
+.intro-right-col h1 {
+  line-height: .98;
+  text-wrap: balance;
+}
+.hero-summary {
+  color: #53645b !important;
+  line-height: 1.85 !important;
+}
+.scroll-explore-btn { border-color: rgba(18,61,51,.2) !important; }
+.scroll-explore-btn:hover {
+  box-shadow: 0 8px 22px rgba(18,61,51,.1);
+  border-color: rgba(181,138,75,.6) !important;
+}
+.profile-cards-grid { align-items: stretch; }
+.profile-cards-grid > * { min-width: 0; }
+.portfolio-video-box, .red-rect-competency-box, .card,
+.detail-box, .project-card {
+  background-color: rgba(255,255,255,.88);
+  border: 1px solid var(--signature-line);
+}
+.portfolio-video-placeholder {
+  background:
+    radial-gradient(circle at 80% 15%,rgba(195,154,91,.12),transparent 34%),
+    linear-gradient(135deg,#eef4ed,#f8f7f1) !important;
+}
+.video-upload-icon { filter: drop-shadow(0 5px 9px rgba(18,61,51,.12)); }
+.vertical-competencies { line-height: 1.8; }
+.vertical-competencies li { padding-left: 3px; }
+.stats-bar { border-radius: 22px !important; }
+.stat-item h3 { letter-spacing: -.045em; }
+.filter-buttons { gap: 10px; }
+.filter-btn {
+  border: 1px solid rgba(18,61,51,.13) !important;
+  border-radius: 999px !important;
+  padding-inline: 17px !important;
+}
+.filter-btn.active {
+  box-shadow: 0 7px 18px rgba(18,61,51,.16);
+}
+.project-card {
+  overflow: hidden;
+  isolation: isolate;
+}
+.project-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(145deg,rgba(255,255,255,.18),transparent 42%);
+}
+.project-banner { position: relative; }
+.project-banner::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,rgba(181,138,75,.5),transparent);
+}
+.project-body { padding-top: 20px; }
+.project-loc { color: #6b7b72 !important; }
+.inspect-hint { color: #8a704d !important; }
+.expertise-click-item {
+  border: 1px solid rgba(18,61,51,.1) !important;
+  background: rgba(255,255,255,.76) !important;
+  border-radius: 14px !important;
+}
+.expertise-click-item:hover {
+  background: #fff !important;
+  box-shadow: 0 10px 24px rgba(18,61,51,.08);
+}
+.contact-banner { border-radius: 26px !important; }
+.contact-links a {
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.modal-overlay {
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.modal-box {
+  border: 1px solid rgba(195,154,91,.24) !important;
+  box-shadow: 0 30px 90px rgba(8,30,24,.28) !important;
+}
+.modal-close { transition: transform .2s ease, background .2s ease; }
+.modal-close:hover { transform: rotate(90deg); }
+footer { color: #718078; }
+
+@media (min-width: 1200px) {
+  .home-hero-wrap { max-width: 1280px; margin-inline: auto; }
+  .second-page-section { padding-top: clamp(70px,8vw,112px); padding-bottom: clamp(70px,8vw,112px); }
+}
+@media (max-width: 768px) {
+  html { scroll-padding-top: 72px; }
+  body { background-size: 32px 32px,32px 32px,auto,auto,auto; }
+  .intro-right-col h1 { line-height: 1.04; }
+  .filter-buttons { justify-content: flex-start; overflow-x: auto; padding: 4px 2px 10px; }
+  .filter-btn { flex: 0 0 auto; }
+  .contact-links a { padding: 9px 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
 <body oncontextmenu="return false;">
