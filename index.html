@@ -73,6 +73,7 @@
             letter-spacing: 0.08em;
             font-size: 0.95rem;
             color: var(--accent-sky);
+            cursor: pointer;
         }
 
         .logo span {
@@ -85,19 +86,26 @@
 
         nav ul {
             display: flex;
+            align-items: center;
             list-style: none;
-            gap: 22px;
+            gap: 20px;
         }
 
-        nav a {
+        nav a, .nav-all-btn {
             color: var(--ink-secondary);
             text-decoration: none;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
         }
 
-        nav a:hover {
+        nav a:hover, nav a.active-link, .nav-all-btn:hover {
             color: var(--accent-sky);
+            background: rgba(56, 189, 248, 0.1);
         }
 
         .home-hero-wrap {
@@ -134,26 +142,24 @@
 
         .home-inner-grid {
             display: grid;
-            grid-template-columns: minmax(220px, 0.88fr) minmax(0, 1.12fr);
+            grid-template-columns: minmax(210px, 240px) minmax(0, 1fr);
             gap: 24px;
-            align-items: stretch;
+            align-items: start;
         }
 
         .intro-left-col {
             display: flex;
             flex-direction: column;
-            height: 100%;
+            width: 100%;
         }
 
-        /* Red square matching full-bleed photo frame */
+        /* Red square matching full-bleed square photo frame */
         .profile-photo-frame {
-            border-radius: 16px;
+            border-radius: 14px;
             overflow: hidden;
             border: 1px solid var(--line-light);
             background: var(--bg-navy);
             width: 100%;
-            flex: 1 1 auto;
-            min-height: 235px;
             aspect-ratio: 1 / 1;
         }
 
@@ -217,10 +223,10 @@
             font-size: 0.95rem;
         }
 
-        /* Scroll to Explore indicator matching video */
+        /* Scroll to Explore indicator */
         .scroll-explore-wrap {
             max-width: 1380px;
-            margin: 6px auto 14px;
+            margin: 8px auto 16px;
             padding: 0 5%;
             display: flex;
             justify-content: center;
@@ -233,7 +239,7 @@
             gap: 8px;
             background: transparent;
             border: none;
-            color: var(--ink-muted);
+            color: var(--ink-secondary);
             cursor: pointer;
             padding: 6px 14px;
             transition: color 0.2s ease, transform 0.2s ease;
@@ -255,11 +261,11 @@
             width: 22px;
             height: 36px;
             border-radius: 999px;
-            border: 1.5px solid rgba(148, 163, 184, 0.55);
+            border: 1.5px solid rgba(148, 163, 184, 0.65);
             display: flex;
             justify-content: center;
             padding-top: 6px;
-            background: rgba(5, 20, 42, 0.45);
+            background: rgba(5, 20, 42, 0.55);
         }
 
         .scroll-mouse-dot {
@@ -285,7 +291,7 @@
             }
         }
 
-        /* Right-edge vertical section navigation dots matching video */
+        /* Right-edge vertical section navigation dots */
         .section-rail-nav {
             position: fixed;
             right: 16px;
@@ -298,15 +304,15 @@
             gap: 10px;
             padding: 10px 6px;
             border-radius: 999px;
-            background: rgba(2, 6, 23, 0.55);
-            border: 1px solid rgba(56, 189, 248, 0.16);
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.18);
             backdrop-filter: blur(8px);
         }
 
         .rail-dot-btn {
             position: relative;
-            width: 12px;
-            height: 12px;
+            width: 14px;
+            height: 14px;
             padding: 0;
             border: none;
             background: transparent;
@@ -320,17 +326,17 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            border: 1.4px solid rgba(148, 163, 184, 0.7);
+            border: 1.5px solid rgba(148, 163, 184, 0.75);
             background: transparent;
-            transition: all 0.22s ease;
+            transition: all 0.2s ease;
         }
 
         .rail-dot-btn.active .rail-dot-circle {
-            width: 9px;
-            height: 9px;
+            width: 10px;
+            height: 10px;
             background: var(--ink-primary);
             border-color: var(--accent-sky);
-            box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
         }
 
         .rail-dot-btn:hover .rail-dot-circle {
@@ -340,9 +346,9 @@
 
         .rail-dot-tooltip {
             position: absolute;
-            right: 22px;
+            right: 24px;
             white-space: nowrap;
-            background: rgba(5, 20, 42, 0.94);
+            background: rgba(5, 20, 42, 0.95);
             color: var(--ink-primary);
             border: 1px solid var(--line-light);
             font-size: 0.72rem;
@@ -368,6 +374,10 @@
             padding: 36px 5%;
             max-width: 1380px;
             margin: 0 auto;
+        }
+
+        .section-hidden {
+            display: none !important;
         }
 
         .profile-cards-grid {
@@ -1189,7 +1199,7 @@
                 margin: 0 auto;
             }
             .home-inner-grid {
-                grid-template-columns: minmax(195px, 0.9fr) minmax(0, 1.1fr);
+                grid-template-columns: minmax(180px, 210px) minmax(0, 1fr);
             }
         }
 
@@ -1214,8 +1224,7 @@
             }
             .profile-photo-frame {
                 width: 100%;
-                max-width: none;
-                min-height: 260px;
+                max-width: 260px;
                 margin: 0 auto 8px;
             }
             .intro-mini-id {
@@ -1233,44 +1242,40 @@
     <canvas id="geoCanvas"></canvas>
 
     <nav>
-        <div class="logo"><span></span>GEOSCIENTIST</div>
+        <div class="logo" onclick="showOnlySection('home')"><span></span>GEOSCIENTIST</div>
         <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#profile">Profile</a></li>
-            <li><a href="#projects">Deliverables</a></li>
-            <li><a href="#expertise">Expertise</a></li>
-            <li><a href="#hardware">Hardware & UAV</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#home" data-sec="home" class="active-link" onclick="handleNavClick(event, 'home')">Home</a></li>
+            <li><a href="#profile" data-sec="profile" onclick="handleNavClick(event, 'profile')">Profile</a></li>
+            <li><a href="#projects" data-sec="projects" onclick="handleNavClick(event, 'projects')">Deliverables</a></li>
+            <li><a href="#hardware" data-sec="hardware" onclick="handleNavClick(event, 'hardware')">Hardware & UAV</a></li>
+            <li><a href="#skills" data-sec="skills" onclick="handleNavClick(event, 'skills')">Skills</a></li>
+            <li><a href="#contact" data-sec="contact" onclick="handleNavClick(event, 'contact')">Contact</a></li>
+            <li><button type="button" class="nav-all-btn" onclick="showAllSections()">All Sections</button></li>
         </ul>
     </nav>
 
     <aside class="section-rail-nav" aria-label="Section navigation">
-        <button type="button" class="rail-dot-btn active" data-target="home" onclick="scrollToSection('home')" aria-label="Home">
+        <button type="button" class="rail-dot-btn active" data-target="home" onclick="showOnlySection('home')" aria-label="Home">
             <span class="rail-dot-tooltip">Home</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="profile" onclick="scrollToSection('profile')" aria-label="Profile">
+        <button type="button" class="rail-dot-btn" data-target="profile" onclick="showOnlySection('profile')" aria-label="Profile">
             <span class="rail-dot-tooltip">Profile</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="projects" onclick="scrollToSection('projects')" aria-label="Deliverables">
+        <button type="button" class="rail-dot-btn" data-target="projects" onclick="showOnlySection('projects')" aria-label="Deliverables">
             <span class="rail-dot-tooltip">Deliverables</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="expertise" onclick="scrollToSection('expertise')" aria-label="Expertise">
-            <span class="rail-dot-tooltip">Expertise</span>
-            <span class="rail-dot-circle"></span>
-        </button>
-        <button type="button" class="rail-dot-btn" data-target="hardware" onclick="scrollToSection('hardware')" aria-label="Hardware & UAV">
+        <button type="button" class="rail-dot-btn" data-target="hardware" onclick="showOnlySection('hardware')" aria-label="Hardware & UAV">
             <span class="rail-dot-tooltip">Hardware & UAV</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="skills" onclick="scrollToSection('skills')" aria-label="Skills">
+        <button type="button" class="rail-dot-btn" data-target="skills" onclick="showOnlySection('skills')" aria-label="Skills">
             <span class="rail-dot-tooltip">Skills</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="contact" onclick="scrollToSection('contact')" aria-label="Contact">
+        <button type="button" class="rail-dot-btn" data-target="contact" onclick="showOnlySection('contact')" aria-label="Contact">
             <span class="rail-dot-tooltip">Contact</span>
             <span class="rail-dot-circle"></span>
         </button>
@@ -1310,8 +1315,8 @@
         <div class="globe-spacer-col" aria-hidden="true"></div>
     </header>
 
-    <div class="scroll-explore-wrap">
-        <button type="button" class="scroll-explore-btn" onclick="scrollToSection('profile')" aria-label="Scroll to explore">
+    <div class="scroll-explore-wrap" id="scrollExploreWrap">
+        <button type="button" class="scroll-explore-btn" onclick="showOnlySection('profile')" aria-label="Scroll to explore">
             <span class="scroll-explore-label">SCROLL TO EXPLORE</span>
             <span class="scroll-mouse-shell">
                 <span class="scroll-mouse-dot"></span>
@@ -1353,7 +1358,7 @@
         </div>
     </section>
 
-    <div class="stats-bar">
+    <div class="stats-bar" id="statsBar">
         <div class="stat-item"><h3>10+</h3><p>Years Experience</p></div>
         <div class="stat-item"><h3>37+</h3><p>Projects Delivered</p></div>
         <div class="stat-item"><h3>20+</h3><p>Global Assignments</p></div>
@@ -1866,32 +1871,110 @@
     </div>
 
     <script>
-        function scrollToSection(sectionId) {
-            const target = document.getElementById(sectionId);
-            if (!target) return;
-            const navHeight = document.querySelector('nav') ? document.querySelector('nav').offsetHeight : 64;
-            const y = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
-            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        let singleSectionMode = false;
+        let currentFocusedSection = 'home';
+
+        function syncActiveIndicators(sectionId) {
+            currentFocusedSection = sectionId;
+            document.querySelectorAll('nav a[data-sec]').forEach(a => {
+                a.classList.toggle('active-link', a.getAttribute('data-sec') === sectionId);
+            });
+            document.querySelectorAll('.rail-dot-btn').forEach(dot => {
+                dot.classList.toggle('active', dot.getAttribute('data-target') === sectionId);
+            });
+        }
+
+        function showOnlySection(sectionId) {
+            singleSectionMode = true;
+            syncActiveIndicators(sectionId);
+
+            const homeEl = document.getElementById('home');
+            const scrollEl = document.getElementById('scrollExploreWrap');
+            const profileEl = document.getElementById('profile');
+            const statsEl = document.getElementById('statsBar');
+            const projectsEl = document.getElementById('projects');
+            const expertiseEl = document.getElementById('expertise');
+            const hardwareCard = document.getElementById('hardware');
+            const skillsCard = document.getElementById('skills');
+            const contactEl = document.getElementById('contact');
+
+            [homeEl, scrollEl, profileEl, statsEl, projectsEl, expertiseEl, contactEl].forEach(el => {
+                if (el) el.classList.add('section-hidden');
+            });
+
+            if (sectionId === 'home') {
+                if (homeEl) homeEl.classList.remove('section-hidden');
+                if (scrollEl) scrollEl.classList.remove('section-hidden');
+            } else if (sectionId === 'profile') {
+                if (profileEl) profileEl.classList.remove('section-hidden');
+                if (statsEl) statsEl.classList.remove('section-hidden');
+            } else if (sectionId === 'projects') {
+                if (projectsEl) projectsEl.classList.remove('section-hidden');
+            } else if (sectionId === 'hardware') {
+                if (expertiseEl) expertiseEl.classList.remove('section-hidden');
+                if (hardwareCard) hardwareCard.style.display = 'block';
+                if (skillsCard) skillsCard.style.display = 'none';
+            } else if (sectionId === 'skills') {
+                if (expertiseEl) expertiseEl.classList.remove('section-hidden');
+                if (skillsCard) skillsCard.style.display = 'block';
+                if (hardwareCard) hardwareCard.style.display = 'none';
+            } else if (sectionId === 'contact') {
+                if (contactEl) contactEl.classList.remove('section-hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showAllSections() {
+            singleSectionMode = false;
+            const homeEl = document.getElementById('home');
+            const scrollEl = document.getElementById('scrollExploreWrap');
+            const profileEl = document.getElementById('profile');
+            const statsEl = document.getElementById('statsBar');
+            const projectsEl = document.getElementById('projects');
+            const expertiseEl = document.getElementById('expertise');
+            const hardwareCard = document.getElementById('hardware');
+            const skillsCard = document.getElementById('skills');
+            const contactEl = document.getElementById('contact');
+
+            [homeEl, scrollEl, profileEl, statsEl, projectsEl, expertiseEl, contactEl].forEach(el => {
+                if (el) el.classList.remove('section-hidden');
+            });
+            if (hardwareCard) hardwareCard.style.display = 'block';
+            if (skillsCard) skillsCard.style.display = 'block';
+
+            updateActiveSectionDot();
+        }
+
+        function handleNavClick(event, sectionId) {
+            event.preventDefault();
+            showOnlySection(sectionId);
         }
 
         function updateActiveSectionDot() {
+            if (singleSectionMode) {
+                syncActiveIndicators(currentFocusedSection);
+                return;
+            }
             const dots = document.querySelectorAll('.rail-dot-btn');
             if (!dots.length) return;
             const navHeight = document.querySelector('nav') ? document.querySelector('nav').offsetHeight : 64;
-            const markerY = window.scrollY + navHeight + window.innerHeight * 0.28;
+            const markerY = window.scrollY + navHeight + window.innerHeight * 0.25;
 
-            let currentId = 'home';
-            dots.forEach(dot => {
-                const id = dot.getAttribute('data-target');
+            const sectionOrder = ['home', 'profile', 'projects', 'hardware', 'skills', 'contact'];
+            let activeId = 'home';
+
+            sectionOrder.forEach(id => {
                 const el = document.getElementById(id);
-                if (el && el.offsetTop <= markerY) {
-                    currentId = id;
+                if (el && !el.classList.contains('section-hidden')) {
+                    const top = el.getBoundingClientRect().top + window.scrollY;
+                    if (top <= markerY) {
+                        activeId = id;
+                    }
                 }
             });
 
-            dots.forEach(dot => {
-                dot.classList.toggle('active', dot.getAttribute('data-target') === currentId);
-            });
+            syncActiveIndicators(activeId);
         }
 
         window.addEventListener('scroll', updateActiveSectionDot, { passive: true });
