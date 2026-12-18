@@ -95,18 +95,6 @@
             display: inline-block;
         }
 
-        .studio-pill {
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent-teal);
-            background: rgba(45, 212, 191, 0.09);
-            border: 1px solid var(--line-studio);
-            padding: 3px 9px;
-            border-radius: 6px;
-        }
-
         nav ul {
             display: flex;
             align-items: center;
@@ -172,16 +160,6 @@
             border: 1px solid rgba(45, 212, 191, 0.32);
             padding: 4px 12px;
             border-radius: 999px;
-        }
-
-        .coord-tag {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.72rem;
-            color: var(--accent-sky);
-            background: rgba(2, 6, 23, 0.65);
-            border: 1px solid rgba(56, 189, 248, 0.22);
-            padding: 3px 10px;
-            border-radius: 6px;
         }
 
         .home-inner-grid {
@@ -250,6 +228,7 @@
         .intro-mini-id p {
             font-size: 0.76rem;
             color: var(--ink-muted);
+            line-height: 1.45;
         }
 
         .intro-right-col h1 {
@@ -269,23 +248,7 @@
         .hero-summary {
             color: var(--ink-secondary);
             font-size: 0.95rem;
-        }
-
-        .studio-capabilities-strip {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 16px;
-        }
-
-        .studio-chip {
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: #bae6fd;
-            background: rgba(14, 116, 144, 0.18);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            padding: 4px 10px;
-            border-radius: 999px;
+            text-align: justify;
         }
 
         /* Scroll Cue */
@@ -1311,9 +1274,6 @@
         }
 
         @media (max-width: 768px) {
-            .studio-pill {
-                display: none;
-            }
             .intro-right-col h1 {
                 font-size: 1.55rem;
             }
@@ -1354,13 +1314,12 @@
     <nav>
         <div class="brand-cluster">
             <div class="logo" onclick="scrollToSection('home')"><span></span>GEOSCIENTIST</div>
-            <span class="studio-pill">Geospatial Intelligence Studio</span>
         </div>
         <ul>
             <li><a href="#home" data-sec="home" class="active-link" onclick="handleNavClick(event, 'home')">Home</a></li>
             <li><a href="#profile" data-sec="profile" onclick="handleNavClick(event, 'profile')">Profile</a></li>
             <li><a href="#projects" data-sec="projects" onclick="handleNavClick(event, 'projects')">Deliverables</a></li>
-            <li><a href="#hardware" data-sec="hardware" onclick="handleNavClick(event, 'hardware')">Hardware & UAV</a></li>
+            <li><a href="#hardware" data-sec="hardware" onclick="handleNavClick(event, 'hardware')">Hardware &amp; UAV</a></li>
             <li><a href="#skills" data-sec="skills" onclick="handleNavClick(event, 'skills')">Skills</a></li>
             <li><a href="#contact" data-sec="contact" onclick="handleNavClick(event, 'contact')">Contact</a></li>
         </ul>
@@ -1379,8 +1338,8 @@
             <span class="rail-dot-tooltip">Deliverables</span>
             <span class="rail-dot-circle"></span>
         </button>
-        <button type="button" class="rail-dot-btn" data-target="hardware" onclick="scrollToSection('hardware')" aria-label="Hardware & UAV">
-            <span class="rail-dot-tooltip">Hardware & UAV</span>
+        <button type="button" class="rail-dot-btn" data-target="hardware" onclick="scrollToSection('hardware')" aria-label="Hardware &amp; UAV">
+            <span class="rail-dot-tooltip">Hardware &amp; UAV</span>
             <span class="rail-dot-circle"></span>
         </button>
         <button type="button" class="rail-dot-btn" data-target="skills" onclick="scrollToSection('skills')" aria-label="Skills">
@@ -1397,7 +1356,6 @@
         <article class="home-red-card">
             <div class="studio-topbar">
                 <div class="badge-hero">Geospatial Intelligence Studio</div>
-                <span class="coord-tag">CRS: WGS84 / UTM • EARTH OBS & GIS</span>
             </div>
 
             <div class="home-inner-grid">
@@ -1413,22 +1371,16 @@
                     </div>
                     <div class="intro-mini-id">
                         <h3>Rashid Menhas</h3>
-                        <p>MPhil GIS & Remote Sensing • BS Applied Geology</p>
+                        <p>MPhil GIS &amp; Remote Sensing<br>BS Applied Geology</p>
                     </div>
                 </div>
 
                 <div class="intro-right-col">
                     <h1>Rashid Menhas</h1>
-                    <div class="hero-subtitle">Geoscientist • GIS & Remote Sensing Specialist • 10+ Years Experience</div>
+                    <div class="hero-subtitle">Geoscientist • GIS &amp; Remote Sensing Specialist • 10+ Years Experience</div>
                     <p class="hero-summary">
-                        Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS & Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
+                        Over 10 years of professional experience in geospatial analysis, geological mapping, environmental assessment, land surveying, infrastructure development, and natural resource management. Holding a BS in Applied Geology and an MPhil in GIS &amp; Remote Sensing, with specialized research and Geo-Services in satellite-based mineral identification, terrain modelling, and spatial decision support.
                     </p>
-                    <div class="studio-capabilities-strip">
-                        <span class="studio-chip">Mineral & Spectral RS</span>
-                        <span class="studio-chip">UAV & LiDAR Terrain</span>
-                        <span class="studio-chip">Master Plan & Cadastral GIS</span>
-                        <span class="studio-chip">Google Earth Engine</span>
-                    </div>
                 </div>
             </div>
         </article>
@@ -1464,19 +1416,19 @@
                     <span class="comp-meta-tag">13 SPECIALTIES</span>
                 </div>
                 <ul class="vertical-competencies">
-                    <li>GIS Analysis, Spatial Modelling & Data Management</li>
-                    <li>Professional Cartography & Map Design</li>
-                    <li>Property, Parcel, Cadastral & Feature Digitization</li>
-                    <li>KML/KMZ, Google Earth & Historical Map Georeferencing</li>
-                    <li>Satellite Imagery & Remote Sensing Analysis</li>
-                    <li>Geological, Mineral & Lithological Mapping</li>
-                    <li>UAV/Drone, LiDAR & Point-Cloud Processing</li>
-                    <li>DEM, DSM, DTM, Contours & Terrain Analysis</li>
-                    <li>Orthomosaics, 3D Models & Volume Calculations</li>
-                    <li>Geological & Infrastructure Analysis</li>
-                    <li>Environmental Assessment & Land Suitability</li>
-                    <li>Geodatabases & Data Quality Control</li>
-                    <li>CAD/GIS Integration & 2D/3D Terrain Modelling</li>
+                    <li>GIS Analysis, Spatial Modelling &amp; Data Management</li>
+                    <li>Professional Cartography &amp; Map Design</li>
+                    <li>Property, Parcel, Cadastral &amp; Feature Digitization</li>
+                    <li>KML/KMZ, Google Earth &amp; Historical Map Georeferencing</li>
+                    <li>Satellite Imagery &amp; Remote Sensing Analysis</li>
+                    <li>Geological, Mineral &amp; Lithological Mapping</li>
+                    <li>UAV/Drone, LiDAR &amp; Point-Cloud Processing</li>
+                    <li>DEM, DSM, DTM, Contours &amp; Terrain Analysis</li>
+                    <li>Orthomosaics, 3D Models &amp; Volume Calculations</li>
+                    <li>Geological &amp; Infrastructure Analysis</li>
+                    <li>Environmental Assessment &amp; Land Suitability</li>
+                    <li>Geodatabases &amp; Data Quality Control</li>
+                    <li>CAD/GIS Integration &amp; 2D/3D Terrain Modelling</li>
                 </ul>
             </article>
         </div>
@@ -1486,21 +1438,21 @@
         <div class="stat-item"><h3>10+</h3><p>Years Experience</p></div>
         <div class="stat-item"><h3>37+</h3><p>Projects Delivered</p></div>
         <div class="stat-item"><h3>20+</h3><p>Global Assignments</p></div>
-        <div class="stat-item"><h3>MPhil</h3><p>GIS & Remote Sensing</p></div>
+        <div class="stat-item"><h3>MPhil</h3><p>GIS &amp; Remote Sensing</p></div>
     </div>
 
     <section id="projects">
         <div class="section-header">
-            <h2 class="section-title">Interactive Geological & Geospatial Project Gallery</h2>
-            <p class="section-subtitle">Inspect geological & geospatial deliverables with multi-map switching, read-only PDF/DOC/TXT viewers (no download), KML/KMZ/PPTX/ZIP/ECW/CSV downloads, and zoom + scroll controls (37+ successful global projects).</p>
+            <h2 class="section-title">Interactive Geological &amp; Geospatial Project Gallery</h2>
+            <p class="section-subtitle">Inspect geological &amp; geospatial deliverables with multi-map switching, read-only PDF/DOC/TXT viewers (no download), KML/KMZ/PPTX/ZIP/ECW/CSV downloads, and zoom + scroll controls (37+ successful global projects).</p>
         </div>
 
         <div class="filter-buttons">
             <button class="filter-btn active" onclick="filterProjects('all', this)">All Deliverables</button>
-            <button class="filter-btn" onclick="filterProjects('mineral', this)">Mineral & Groundwater</button>
-            <button class="filter-btn" onclick="filterProjects('rs', this)">Remote Sensing & GEE</button>
-            <button class="filter-btn" onclick="filterProjects('terrain', this)">UAV, LiDAR & Terrain</button>
-            <button class="filter-btn" onclick="filterProjects('infra', this)">Urban & Environmental</button>
+            <button class="filter-btn" onclick="filterProjects('mineral', this)">Mineral &amp; Groundwater</button>
+            <button class="filter-btn" onclick="filterProjects('rs', this)">Remote Sensing &amp; GEE</button>
+            <button class="filter-btn" onclick="filterProjects('terrain', this)">UAV, LiDAR &amp; Terrain</button>
+            <button class="filter-btn" onclick="filterProjects('infra', this)">Urban &amp; Environmental</button>
         </div>
 
         <div class="projects-grid">
@@ -1518,14 +1470,14 @@
                         <span class="project-coord-label">INFRA / GIS</span>
                     </div>
                     <div class="project-banner" style="background: url('RUDA_IRRIGATION.jpg') center/cover no-repeat;">
-                        <span class="project-loc">Cholistan, RUDA & CBD Punjab</span>
+                        <span class="project-loc">Cholistan, RUDA &amp; CBD Punjab</span>
                     </div>
                 </div>
                 <div class="project-body">
-                    <h3>Green Initiative Cholistan, RUDA & CBD Punjab Mapping</h3>
-                    <p>RUDA master plan elevation, irrigation, packages & channels, CBD topographic survey, crop mapping, aquatic system degradation, erosion & accretion, and forest change detection.</p>
+                    <h3>Green Initiative Cholistan, RUDA &amp; CBD Punjab Mapping</h3>
+                    <p>RUDA master plan elevation, irrigation, packages &amp; channels, CBD topographic survey, crop mapping, aquatic system degradation, erosion &amp; accretion, DEMs, soil/texture analysis, LULC, spectral indices, and IRS pilot reports.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>11 Maps + Zoom</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>27 Maps + Read-Only PDFs</span></div>
             </div>
 
             <div class="project-card" data-category="infra" onclick="openModal('p14')">
@@ -1546,7 +1498,7 @@
                 </div>
                 <div class="project-body">
                     <h3>Ravi Riverfront Urban Development Master Plan Maps</h3>
-                    <p>Comprehensive planning maps including existing settlements, regional & detailed surface geology, regional soil, slope, seismic zoning, phases, zoning map, cities, sectors, roads, transit, drainage, wet weather channel, WWTP, land use plan, and hydraulic profile.</p>
+                    <p>Comprehensive planning maps including existing settlements, regional &amp; detailed surface geology, regional soil, slope, seismic zoning, phases, zoning map, cities, sectors, roads, transit, drainage, wet weather channel, WWTP, land use plan, and hydraulic profile.</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>20 Maps + Read-Only PDFs</span></div>
             </div>
@@ -1563,11 +1515,11 @@
                         <span class="project-coord-label">AGRO-SUITABILITY</span>
                     </div>
                     <div class="project-banner" style="background: url('Site_Suitablility_Indonesia.jpg') center/cover no-repeat;">
-                        <span class="project-loc">Malaysia, Thailand & Indonesia</span>
+                        <span class="project-loc">Malaysia, Thailand &amp; Indonesia</span>
                     </div>
                 </div>
                 <div class="project-body">
-                    <h3>Agro-Climatic Biofuel Crop Suitability (Jatropha & Pongamia)</h3>
+                    <h3>Agro-Climatic Biofuel Crop Suitability (Jatropha &amp; Pongamia)</h3>
                     <p>Topsoil analysis for farming, rainy/dry season zoning, existing and potential plantation mapping for biofuel crops (Jatropha, Pongamia) across SE Asia.</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + Zoom</span></div>
@@ -1590,7 +1542,7 @@
                 </div>
                 <div class="project-body">
                     <h3>Natural Resource Identification (Granite, Marble, Quartzite)</h3>
-                    <p>Remote sensing & terrain analysis for identifying Granite, Marble, Quartzite, and Elevation in Brazil with visual maps and downloadable KMZ layers.</p>
+                    <p>Remote sensing &amp; terrain analysis for identifying Granite, Marble, Quartzite, and Elevation in Brazil with visual maps and downloadable KMZ layers.</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + KMZ Download</span></div>
             </div>
@@ -1606,14 +1558,14 @@
                         <span class="project-coord-label">27.06 KM² AOI</span>
                     </div>
                     <div class="project-banner" style="background: url('Band Ratios_Alteration.jpg') center/cover no-repeat;">
-                        <span class="project-loc">Sharmarke & Stedsmarkering Uten Navn (27.06 km²)</span>
+                        <span class="project-loc">Sharmarke &amp; Stedsmarkering Uten Navn (27.06 km²)</span>
                     </div>
                 </div>
                 <div class="project-body">
-                    <h3>Hydrothermal Alteration & Mineral Identification</h3>
-                    <p>Remote sensing & GIS mineral identification (PCA, band ratios, Landsat-8 & Sentinel-2, Li pegmatites, DEM, geology, spatial layers & report) for 27.06 km² AOI.</p>
+                    <h3>Hydrothermal Alteration &amp; Mineral Identification</h3>
+                    <p>Remote sensing &amp; GIS mineral identification (PCA, band ratios, Landsat-8 &amp; Sentinel-2, Li pegmatites, DEM, geology, spatial layers &amp; report) for 27.06 km² AOI.</p>
                 </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + KMZ & Read-Only PDF</span></div>
+                <div class="inspect-hint"><span>Inspect Deliverable</span><span>16 Maps + KMZ &amp; Read-Only PDF</span></div>
             </div>
 
             <div class="project-card" data-category="terrain" onclick="openModal('p7')">
@@ -1654,7 +1606,7 @@
                     </div>
                 </div>
                 <div class="project-body">
-                    <h3>Comprehensive Exploration Analysis & Groundwater Potential</h3>
+                    <h3>Comprehensive Exploration Analysis &amp; Groundwater Potential</h3>
                     <p>Multi-source data analysis, actionable spatial insights, groundwater potential mapping, and best recommended drilling points.</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + ZIP Download</span></div>
@@ -1672,12 +1624,12 @@
                         <span class="project-coord-label">1M / 5M CONTOUR</span>
                     </div>
                     <div class="project-banner" style="background: url('Geographical Map with Image.jpg') center/cover no-repeat;">
-                        <span class="project-loc">Site & Regional Survey Area</span>
+                        <span class="project-loc">Site &amp; Regional Survey Area</span>
                     </div>
                 </div>
                 <div class="project-body">
-                    <h3>Boundary Georeferencing & Multi-Radius Contours</h3>
-                    <p>1-meter contour generation within site, 5m contour on 7-10km radius, 20km radius georeferenced aerials, buildings, rivers & lakes on QGIS projects.</p>
+                    <h3>Boundary Georeferencing &amp; Multi-Radius Contours</h3>
+                    <p>1-meter contour generation within site, 5m contour on 7-10km radius, 20km radius georeferenced aerials, buildings, rivers &amp; lakes on QGIS projects.</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + ZIP Download</span></div>
             </div>
@@ -1723,7 +1675,7 @@
                     </div>
                 </div>
                 <div class="project-body">
-                    <h3>EnMAP-Box Hyperspectral Data Workflows & Mineral Mapping</h3>
+                    <h3>EnMAP-Box Hyperspectral Data Workflows &amp; Mineral Mapping</h3>
                     <p>End-to-end hyperspectral workflows in EnMAP-Box covering data preprocessing, mineral mapping via spectral libraries and spectral matching, and pixel-based classification.</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + Read-Only PDF</span></div>
@@ -1741,11 +1693,11 @@
                         <span class="project-coord-label">PEER REVIEW</span>
                     </div>
                     <div class="project-banner" style="background: url('Blog Post.jpeg') center/cover no-repeat;">
-                        <span class="project-loc">Technical Peer Evaluation & Omdena</span>
+                        <span class="project-loc">Technical Peer Evaluation &amp; Omdena</span>
                     </div>
                 </div>
                 <div class="project-body">
-                    <h3>Manuscript Assessment & Blog Post Analysis</h3>
+                    <h3>Manuscript Assessment &amp; Blog Post Analysis</h3>
                     <p>Assessment of manuscript and blog post for factual accuracy, conceptual coherence, introduction, and Omdena documentation.</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>Preview + Read-Only DOC/DOCX</span></div>
@@ -1762,7 +1714,7 @@
                         <span class="project-coord-label">6-YR CLIMATE</span>
                     </div>
                     <div class="project-banner" style="background: url('Hail Events Location.jpg') center/cover no-repeat;">
-                        <span class="project-loc">New Mexico, USA | Remote Sensing & Climate</span>
+                        <span class="project-loc">New Mexico, USA | Remote Sensing &amp; Climate</span>
                     </div>
                 </div>
                 <div class="project-body">
@@ -1783,11 +1735,11 @@
                         <span class="project-coord-label">GOLD PLACER</span>
                     </div>
                     <div class="project-banner" style="background: url('Central African Republic.jpg') center/cover no-repeat;">
-                        <span class="project-loc">Central African Republic | Gold Placer & Mineral GIS</span>
+                        <span class="project-loc">Central African Republic | Gold Placer &amp; Mineral GIS</span>
                     </div>
                 </div>
                 <div class="project-body">
-                    <h3>Gold Placer Searching Points & Regional Mapping</h3>
+                    <h3>Gold Placer Searching Points &amp; Regional Mapping</h3>
                     <p>Geospatial mapping for Central African Republic including gold placer points, deep searching points layers, and regional/AOI maps.</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>Maps + KMZ Download</span></div>
@@ -1808,7 +1760,7 @@
                     </div>
                 </div>
                 <div class="project-body">
-                    <h3>Remote Sensing & Mineral Exploration – Online Training</h3>
+                    <h3>Remote Sensing &amp; Mineral Exploration – Online Training</h3>
                     <p>Designed and delivered a client-based online training course with PowerPoint presentations, learning guides, and hands-on workflows in preprocessing, band ratios, PCA, Crosta, and spectral analysis across ArcGIS, QGIS, and ENVI.</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>3 Visuals + PPTX Download</span></div>
@@ -1829,7 +1781,7 @@
                     </div>
                 </div>
                 <div class="project-body">
-                    <h3>Google Earth Engine: Snow Cover Duration & Hydrology</h3>
+                    <h3>Google Earth Engine: Snow Cover Duration &amp; Hydrology</h3>
                     <p>Executed GEE code utilizing MOD10A1, CHIRPS, MODIS NDVI, and SRTM datasets for snow cover duration and hydrological impact modeling (2015–2020).</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>Map + Read-Only TXT</span></div>
@@ -1839,12 +1791,12 @@
 
     <section id="expertise">
         <div class="section-header">
-            <h2 class="section-title">Core Expertise & Technical Competencies</h2>
+            <h2 class="section-title">Core Expertise &amp; Technical Competencies</h2>
             <p class="section-subtitle">Click any competency below to view or upload its 2 performance pictures.</p>
         </div>
         <div class="grid-2">
             <div class="card" id="hardware">
-                <h3>Hardware, UAV & LiDAR Systems</h3>
+                <h3>Hardware, UAV &amp; LiDAR Systems</h3>
 
                 <div class="expertise-click-item" onclick="openExpertiseModal('uav')">
                     <h4>High-Precision UAV / Drone Surveys</h4>
@@ -1852,18 +1804,18 @@
                 </div>
 
                 <div class="expertise-click-item" onclick="openExpertiseModal('lidar')">
-                    <h4>LiDAR & Point-Cloud Processing</h4>
+                    <h4>LiDAR &amp; Point-Cloud Processing</h4>
                     <p>Processing 3D point clouds, bare-earth extraction, digital surface/terrain models (DSM/DTM), and high-accuracy contour generation.</p>
                 </div>
 
                 <div class="expertise-click-item" onclick="openExpertiseModal('geophys')">
-                    <h4>Geophysical & Geotechnical Instruments</h4>
+                    <h4>Geophysical &amp; Geotechnical Instruments</h4>
                     <p>Electrical Resistivity Tomography (ERT/ERS), seismic refraction equipment, SPT/CPT geotechnical integration, and Field Density Test (FDT) quality control apparatus.</p>
                 </div>
             </div>
 
             <div class="card" id="skills">
-                <h3>Advanced Skills & Software Stack</h3>
+                <h3>Advanced Skills &amp; Software Stack</h3>
 
                 <div class="expertise-click-item" onclick="openExpertiseModal('software')">
                     <h4>Geospatial Software Proficiency</h4>
@@ -1871,12 +1823,12 @@
                 </div>
 
                 <div class="expertise-click-item" onclick="openExpertiseModal('spectral')">
-                    <h4>Remote Sensing & Spectral Analysis</h4>
-                    <p>Multispectral & Hyperspectral processing, Landsat 8/9, Sentinel-2, ASTER, MOD10A1, CHIRPS, SRTM, Principal Component Analysis (PCA), Crosta technique, and band ratios.</p>
+                    <h4>Remote Sensing &amp; Spectral Analysis</h4>
+                    <p>Multispectral &amp; Hyperspectral processing, Landsat 8/9, Sentinel-2, ASTER, MOD10A1, CHIRPS, SRTM, Principal Component Analysis (PCA), Crosta technique, and band ratios.</p>
                 </div>
 
                 <div class="expertise-click-item" onclick="openExpertiseModal('geoenv')">
-                    <h4>Geological & Environmental Engineering</h4>
+                    <h4>Geological &amp; Environmental Engineering</h4>
                     <p>Mineral exploration, hydrothermal alteration mapping, landslide hazard assessment, IEE reporting, cadastral governance, and COGO parcel mapping.</p>
                 </div>
             </div>
@@ -1885,7 +1837,7 @@
 
     <section id="contact">
         <div class="contact-banner">
-            <h2>Connect for Global Research & Geospatial Collaborations</h2>
+            <h2>Connect for Global Research &amp; Geospatial Collaborations</h2>
             <p>Available for PhD Research Opportunities, International GIS/Geology Roles, and Consultancy.</p>
             <div class="contact-links">
                 <a href="mailto:rashidgeologist55@gmail.com">rashidgeologist55@gmail.com</a>
@@ -1898,7 +1850,7 @@
     </section>
 
     <footer>
-        <p>© 2026 Rashid Menhas | Geospatial Intelligence Studio • Geologist & GIS/Remote Sensing Specialist</p>
+        <p>© 2026 Rashid Menhas | Geospatial Intelligence Studio • Geologist &amp; GIS/Remote Sensing Specialist</p>
     </footer>
 
     <!-- Expertise 2-Photo Viewer & Upload Modal -->
@@ -1944,7 +1896,7 @@
 
             <h3 class="modal-title" id="mTitle">Project Title</h3>
             <div class="modal-meta-row">
-                <div class="modal-meta" id="mMeta">Location & Category</div>
+                <div class="modal-meta" id="mMeta">Location &amp; Category</div>
             </div>
 
             <div class="map-switcher" id="mMapSwitcher"></div>
@@ -1955,7 +1907,7 @@
                         <img id="mImg" src="RUDA_IRRIGATION.jpg" alt="Map Preview" draggable="false" onload="handleMapLoad()" onerror="handleMapError()">
                         <div class="missing-file-note" id="mMissingNote">
                             File not found at: <strong id="mMissingPath"></strong><br>
-                            Check that this exact filename & extension (.jpg / .png / .jpeg) is uploaded in the repository root.
+                            Check that this exact filename &amp; extension (.jpg / .png / .jpeg) is uploaded in the repository root.
                         </div>
                     </div>
                 </div>
@@ -1971,11 +1923,11 @@
 
             <div class="modal-details-grid">
                 <div class="detail-box">
-                    <h4>Technical Deliverables & Scope</h4>
+                    <h4>Technical Deliverables &amp; Scope</h4>
                     <p id="mScope">Scope here...</p>
                 </div>
                 <div class="detail-box">
-                    <h4>Geospatial Formats & Data</h4>
+                    <h4>Geospatial Formats &amp; Data</h4>
                     <p id="mFormats">Formats here...</p>
                 </div>
             </div>
@@ -2131,7 +2083,7 @@
                 current[key][slotIndex] = dataUrl;
                 localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(current));
             } catch (err) {
-                alert("Image size is large for browser storage. Please choose a slightly smaller image file.");
+                console.warn("Image size is large for browser storage. Please choose a slightly smaller image file.");
             }
         }
 
@@ -2879,10 +2831,31 @@
                     { label: "2020-2021 Crops", src: "2020-2021 crops.jpg" },
                     { label: "Aquatic System Degradation", src: "Degradation of Aquatic system Map.jpg" },
                     { label: "Erosion & Accretion", src: "Erosion & Accretion Map.jpg" },
-                    { label: "RUDA Amended Elevation", src: "RUDA Amended Master Plan_Elevation.jpg" }
+                    { label: "RUDA Amended Elevation", src: "RUDA Amended Master Plan_Elevation.jpg" },
+                    { label: "Chanda DEM", src: "Chanda_DEM.jpeg" },
+                    { label: "EC", src: "EC.jpeg" },
+                    { label: "IRS Soil", src: "IRS Soil.jpeg" },
+                    { label: "Khajik DEM", src: "Khajik_DEM.jpeg" },
+                    { label: "Landcover Map", src: "Landcover_map.png" },
+                    { label: "LULC", src: "LULC.jpeg" },
+                    { label: "MSI", src: "MSI.jpeg" },
+                    { label: "NIR", src: "NIR.jpeg" },
+                    { label: "PH", src: "PH.jpeg" },
+                    { label: "Saturation", src: "Saturation.jpeg" },
+                    { label: "SAVI", src: "SAVI.jpeg" },
+                    { label: "Shito Soil Analysis", src: "Shito Soil analysis.jpeg" },
+                    { label: "Shito", src: "Shito.jpeg" },
+                    { label: "Tali Texture", src: "Tali Texture.jpeg" },
+                    { label: "Tali DEM-DM", src: "Tali DEM-DM.jpeg" },
+                    { label: "Texture Chanda", src: "Texture Chanda.jpeg" }
                 ],
-                scope: "RUDA master plan elevation, irrigation, packages & channels, CBD topographic survey, crop mapping, aquatic system degradation, erosion & accretion, and forest change detection.",
-                formats: "Thematic Map Atlases, Elevation & Hydrological Overlays."
+                files: [
+                    "IRS (1-7).pdf",
+                    "IRS (8-15).pdf",
+                    "IRS Report Pilot Project area.pdf"
+                ],
+                scope: "RUDA master plan elevation, irrigation, packages & channels, CBD topographic survey, crop mapping, aquatic system degradation, erosion & accretion, DEMs (Chanda, Khajik, Tali), soil/texture/EC/pH/saturation layers, LULC & landcover maps, spectral indices (MSI, NIR, SAVI, IRS 1–15), and pilot project reports.",
+                formats: "Thematic Map Atlases (.JPG / .JPEG / .PNG), Elevation & Hydrological Overlays, Read-Only Reports (.PDF)."
             },
             p14: {
                 title: "Ravi Riverfront Urban Development (RUDA) Master Plan Maps",
@@ -3206,9 +3179,9 @@
 
         function escapeHtml(str) {
             return String(str)
-                .replace(/&/g, '&')
-                .replace(/</g, '<')
-                .replace(/>/g, '>');
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
         }
 
         function isReadOnlyNoDownloadExt(ext) {
@@ -3288,7 +3261,7 @@
                         oncopy="return false;"
                     ></iframe>
                     <div style="color:var(--ink-muted); font-size:0.75rem; margin-top:6px;">
-                        Document: <code>${escapeHtml(fileName)}</code> (View & read mode only).
+                        Document: <code>${escapeHtml(fileName)}</code> (View &amp; read mode only).
                     </div>
                 `;
                 return;
