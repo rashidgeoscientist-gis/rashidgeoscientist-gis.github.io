@@ -1036,51 +1036,6 @@
             justify-content: center;
             background: #020914;
             border-radius: 8px;
-            position: relative;
-        }
-
-        .map-scroll-inner {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 120px;
-            min-height: 120px;
-        }
-
-        #mImg {
-            max-width: none;
-            cursor: grab;
-            border-radius: 4px;
-            transition: opacity 0.18s ease;
-        }
-
-        #mImg.map-loading {
-            opacity: 0.2;
-        }
-
-        #mImg.dragging {
-            cursor: grabbing;
-        }
-
-        .map-loader-spinner {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 36px;
-            height: 36px;
-            margin: -18px 0 0 -18px;
-            border: 3px solid rgba(56, 189, 248, 0.22);
-            border-top-color: var(--accent-teal);
-            border-radius: 50%;
-            animation: mapSpin 0.7s linear infinite;
-            display: none;
-            z-index: 5;
-            pointer-events: none;
-        }
-
-        @keyframes mapSpin {
-            to { transform: rotate(360deg); }
         }
 
         .map-scroll-inner {
@@ -1416,7 +1371,7 @@
                 <div class="intro-left-col">
                     <div class="profile-photo-frame">
                         <div class="profile-photo-inner">
-                            <img id="profilePic" src="Resize.png" alt="Rashid Menhas" draggable="false" loading="eager" decoding="async" onerror="handleProfilePicError(this)">
+                            <img id="profilePic" src="Resize.png" alt="Rashid Menhas" draggable="false" onerror="handleProfilePicError(this)">
                             <div class="profile-fallback" id="profileFallback">
                                 <strong>Rashid Menhas</strong>
                                 <span><code>Resize.png</code></span>
@@ -1923,7 +1878,7 @@
             </div>
 
             <div class="exp-modal-stage">
-                <img id="expModalImg" src="" alt="Competency performance picture" decoding="async">
+                <img id="expModalImg" src="" alt="Competency performance picture">
                 <div class="missing-file-note" id="expMissingNote">
                     No picture found at <strong id="expMissingPath"></strong> yet.<br>
                     Click <strong>"Upload Photo"</strong> below to attach your performance picture for this slot.
@@ -1958,8 +1913,7 @@
             <div class="map-stage-wrapper">
                 <div class="map-viewport" id="mViewport">
                     <div class="map-scroll-inner" id="mScrollInner">
-                        <div class="map-loader-spinner" id="mLoaderSpinner" aria-hidden="true"></div>
-                        <img id="mImg" src="RUDA_IRRIGATION.jpg" alt="Map Preview" draggable="false" decoding="async" onload="handleMapLoad()" onerror="handleMapError()">
+                        <img id="mImg" src="RUDA_IRRIGATION.jpg" alt="Map Preview" draggable="false" onload="handleMapLoad()" onerror="handleMapError()">
                         <div class="missing-file-note" id="mMissingNote">
                             File not found at: <strong id="mMissingPath"></strong><br>
                             Check that this exact filename &amp; extension (.jpg / .png / .jpeg) is uploaded in the repository root.
@@ -3180,35 +3134,6 @@
         let currentZoom = 1;
         let baseImgWidth = 0;
         let baseImgHeight = 0;
-        const preloadedImageCache = new Set();
-
-        function preloadImageSrc(src) {
-            if (!src || preloadedImageCache.has(src)) return;
-            preloadedImageCache.add(src);
-            const preImg = new Image();
-            preImg.decoding = 'async';
-            preImg.src = src;
-        }
-
-        function preloadProjectMaps(projectId, limit) {
-            const p = projectData[projectId];
-            if (!p || !p.maps || !p.maps.length) return;
-            const maxCount = typeof limit === 'number' ? Math.min(limit, p.maps.length) : p.maps.length;
-            for (let i = 0; i < maxCount; i++) {
-                preloadImageSrc(p.maps[i].src);
-            }
-        }
-
-        (function setupCardHoverPreload() {
-            document.querySelectorAll('.project-card[onclick^="openModal("]').forEach(card => {
-                const match = (card.getAttribute('onclick') || '').match(/openModal\('([^']+)'\)/);
-                if (!match) return;
-                const projectId = match[1];
-                const warmFirstThree = () => preloadProjectMaps(projectId, 3);
-                card.addEventListener('mouseenter', warmFirstThree, { passive: true });
-                card.addEventListener('touchstart', warmFirstThree, { passive: true });
-            });
-        })();
 
         function applyMapDimensions() {
             const img = document.getElementById('mImg');
@@ -3234,15 +3159,10 @@
 
         function handleMapLoad() {
             const img = document.getElementById('mImg');
-            const spinner = document.getElementById('mLoaderSpinner');
-            if (spinner) spinner.style.display = 'none';
-            if (img) {
-                img.classList.remove('map-loading');
-                if (img.naturalWidth && img.naturalHeight) {
-                    baseImgWidth = img.naturalWidth;
-                    baseImgHeight = img.naturalHeight;
-                    applyMapDimensions();
-                }
+            if (img && img.naturalWidth && img.naturalHeight) {
+                baseImgWidth = img.naturalWidth;
+                baseImgHeight = img.naturalHeight;
+                applyMapDimensions();
             }
         }
 
@@ -3250,34 +3170,15 @@
             const img = document.getElementById('mImg');
             const note = document.getElementById('mMissingNote');
             const pathEl = document.getElementById('mMissingPath');
-            const spinner = document.getElementById('mLoaderSpinner');
             note.style.display = 'none';
             img.style.display = 'block';
             pathEl.innerText = src;
-
-            const alreadyCached = preloadedImageCache.has(src) || (img.getAttribute('src') === src && img.complete && img.naturalWidth > 0);
-            if (!alreadyCached) {
-                if (spinner) spinner.style.display = 'block';
-                img.classList.add('map-loading');
-            } else {
-                if (spinner) spinner.style.display = 'none';
-                img.classList.remove('map-loading');
-            }
-
-            preloadedImageCache.add(src);
             img.src = src;
-
-            if (img.complete && img.naturalWidth > 0) {
-                handleMapLoad();
-            }
         }
 
         function handleMapError() {
             const img = document.getElementById('mImg');
             const note = document.getElementById('mMissingNote');
-            const spinner = document.getElementById('mLoaderSpinner');
-            if (spinner) spinner.style.display = 'none';
-            img.classList.remove('map-loading');
             img.style.display = 'none';
             note.style.display = 'block';
         }
@@ -3552,7 +3453,6 @@
 
             document.getElementById('projectModal').style.display = 'flex';
             resetZoom();
-            requestAnimationFrame(() => preloadProjectMaps(id));
         }
 
         function closeModal() {
