@@ -614,7 +614,7 @@
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
         }
 
@@ -1253,6 +1253,12 @@
             }
         }
 
+        @media (max-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
         @media (max-width: 920px) {
             .profile-cards-grid,
             .stats-bar,
@@ -1274,6 +1280,9 @@
         }
 
         @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
             .intro-right-col h1 {
                 font-size: 1.55rem;
             }
@@ -1479,10 +1488,6 @@
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>25 Maps + Read-Only PDFs</span></div>
             </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>22 Maps + Read-Only PDFs</span></div>
-            </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>17 Maps + Read-Only PDFs</span></div>
-            </div>
 
             <div class="project-card" data-category="infra" onclick="openModal('p14')">
                 <div class="project-card-top">
@@ -1505,8 +1510,6 @@
                     <p>Comprehensive planning maps including existing settlements, regional &amp; detailed surface geology, regional soil, slope, seismic &amp; seismic hazard zoning, phases, zoning map, cities, sectors, roads, transit, drainage, wet weather channel, WWTP, land use plan, hydraulic profile, and CBD Walton-IEE report.</p>
                 </div>
                 <div class="inspect-hint"><span>Inspect Deliverable</span><span>21 Maps + Read-Only PDFs</span></div>
-            </div>
-                <div class="inspect-hint"><span>Inspect Deliverable</span><span>20 Maps + Read-Only PDFs</span></div>
             </div>
 
             <div class="project-card" data-category="rs" onclick="openModal('p13')">
@@ -2856,9 +2859,13 @@
                 files: [
                     "ERS (1-7).pdf",
                     "ERS (8-13).pdf",
-                    "ERS Report-Pilot Project area.pdf"
+                    "ERS Report-Pilot Project area.pdf",
+                    "Cholistan - PC-01_Final CMPLT_R01.pdf",
+                    "Consolidated Reports pages.pdf",
+                    "Consolidated Reports pages-17.pdf",
+                    "Consolidated Reports pages-26.pdf"
                 ],
-                scope: "RUDA master plan elevation, irrigation, packages & channels, CBD topographic survey, crop mapping, aquatic system degradation, erosion & accretion, Chandia, Khajak & Talli DEMs, Sibbi soil & texture analysis, Tali texture, Landcover map, MSI, NBR, SAVI, pH, saturation & ERS Talli layers, ERS (1–13) reports, and pilot project area report.",
+                scope: "RUDA master plan elevation, irrigation, packages & channels, CBD topographic survey, crop mapping, aquatic system degradation, erosion & accretion, Chandia, Khajak & Talli DEMs, Sibbi soil & texture analysis, Tali texture, Landcover map, MSI, NBR, SAVI, pH, saturation & ERS Talli layers, ERS (1–13) reports, pilot project area report, Cholistan PC-01 final report, and consolidated reports.",
                 formats: "Thematic Map Atlases (.JPG / .JPEG / .PNG), DEM, Landcover & Spectral Overlays, Read-Only Reports (.PDF)."
             },
             p14: {
